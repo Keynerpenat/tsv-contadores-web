@@ -3,35 +3,46 @@
 @tailwind utilities;
 
 :root {
-  --font-bodoni: "Bodoni Moda", Georgia, serif;
-  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-outfit: "Outfit", "Semplicita Pro", system-ui, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
-    color: #093e67;
+    background-color: #faf7f2;
+    color: #07375c;
   }
 
   ::selection {
-    background-color: #0096d6;
+    background-color: #00a3e0;
     color: #ffffff;
   }
 }
 
 @layer utilities {
-  .subtle-grid {
-    background-size: 56px 56px;
-    background-image: linear-gradient(
-        to right,
-        rgba(9, 62, 103, 0.045) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        rgba(9, 62, 103, 0.045) 1px,
-        transparent 1px
-      );
+  .architectural-dots {
+    background-image: radial-gradient(rgba(7, 55, 92, 0.085) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(circle at 82% 22%, rgba(0, 163, 224, 0.16) 0%, transparent 48%),
+      radial-gradient(circle at 12% 78%, rgba(214, 198, 173, 0.36) 0%, transparent 52%),
+      linear-gradient(180deg, #ffffff 0%, #faf7f2 100%);
+  }
+
+  @keyframes floatSlow {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  .animate-float-slow {
+    animation: floatSlow 3.6s ease-in-out infinite;
   }
 }

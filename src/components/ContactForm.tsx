@@ -51,57 +51,63 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
   };
 
   return (
-    <section id="contacto" className="py-24 bg-[#EBF6FC] border-t border-[#093E67]/10">
+    <section id="contacto" className="py-24 bg-[#EBF7FD] border-t border-[#07375C]/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Información de contacto */}
           <div className="lg:col-span-5 space-y-6">
-            <span className="inline-block text-xs font-extrabold tracking-[0.22em] uppercase text-[#0096D6]">
+            <span className="inline-block font-display text-xs font-medium tracking-[0.22em] uppercase text-[#00A3E0]">
               Atención Ejecutiva Directa
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#093E67] leading-tight">
-              Agende una consultoría confidencial con nuestra firma.
+            <h2 className="font-display text-3xl sm:text-4xl font-light text-[#07375C] leading-tight">
+              Agende una <span className="font-normal">consultoría confidencial</span> con nuestra firma.
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p className="text-[#2B4C65] text-sm sm:text-base leading-relaxed">
               Analizamos la situación contable, tributaria y financiera de su organización en Cartagena, Barranquilla o Santa Marta con absoluta reserva profesional.
             </p>
 
-            <div className="bg-white rounded-2xl p-6 border border-[#093E67]/10 space-y-5 shadow-sm">
+            <div className="bg-white rounded-3xl p-7 border border-[#07375C]/10 space-y-5 shadow-sm">
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[#EBF6FC] text-[#0096D6] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#093E67]">
+                  <div className="font-display text-xs font-medium uppercase tracking-wider text-[#07375C]">
                     Sede Principal Cartagena
                   </div>
-                  <div className="text-sm text-slate-600 mt-0.5">
+                  <div className="text-sm text-[#2B4C65] mt-0.5">
                     Centro Banco Cafetero, Oficina 602 • Cartagena de Indias, Colombia
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[#EBF6FC] text-[#0096D6] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#093E67]">
-                    Línea Directa &amp; WhatsApp
+                  <div className="font-display text-xs font-medium uppercase tracking-wider text-[#07375C]">
+                    WhatsApp Ejecutivo Directo
                   </div>
-                  <div className="text-sm text-slate-600 mt-0.5">+57 300 712 8788</div>
+                  <a
+                    href="https://wa.me/573013546932"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-[#00A3E0] hover:underline mt-0.5 inline-block"
+                  >
+                    +57 301 354 6932
+                  </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[#EBF6FC] text-[#0096D6] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#093E67]">
+                  <div className="font-display text-xs font-medium uppercase tracking-wider text-[#07375C]">
                     Correo Institucional
                   </div>
-                  <div className="text-sm text-slate-600 mt-0.5 break-all">
+                  <div className="text-sm text-[#2B4C65] mt-0.5 break-all">
                     tsvcontadorespublicossas2@gmail.com
                   </div>
                 </div>
@@ -109,23 +115,22 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
             </div>
           </div>
 
-          {/* Formulario */}
-          <div className="lg:col-span-7 bg-white rounded-2xl p-7 sm:p-10 border border-[#093E67]/10 shadow-sm">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-[#07375C]/10 shadow-sm">
             {status === "sent" ? (
               <div className="py-12 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-[#093E67]">
+                <h3 className="font-display text-2xl font-normal text-[#07375C]">
                   Solicitud Recibida Correctamente
                 </h3>
-                <p className="text-slate-600 text-sm max-w-md mx-auto">
+                <p className="text-[#2B4C65] text-sm max-w-md mx-auto">
                   Un socio de <strong>TSV — Thomas Santoya Contadores Públicos S.A.S.</strong> revisará su requerimiento y se pondrá en contacto a la brevedad.
                 </p>
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="text-xs font-bold uppercase tracking-widest text-[#0096D6] hover:underline pt-2"
+                  className="font-display text-xs font-medium uppercase tracking-widest text-[#00A3E0] hover:underline pt-2"
                 >
                   Enviar otra consulta
                 </button>
@@ -134,7 +139,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#093E67] mb-2">
+                    <label className="block font-display text-xs font-medium uppercase tracking-wider text-[#07375C] mb-2">
                       Nombre Completo *
                     </label>
                     <input
@@ -143,11 +148,11 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ej. Carlos Mendoza"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#093E67] focus:outline-none focus:border-[#0096D6]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#093E67] mb-2">
+                    <label className="block font-display text-xs font-medium uppercase tracking-wider text-[#07375C] mb-2">
                       Empresa / Razón Social
                     </label>
                     <input
@@ -155,14 +160,14 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Nombre de su compañía"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#093E67] focus:outline-none focus:border-[#0096D6]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#093E67] mb-2">
+                    <label className="block font-display text-xs font-medium uppercase tracking-wider text-[#07375C] mb-2">
                       Correo Corporativo *
                     </label>
                     <input
@@ -171,11 +176,11 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="gerencia@empresa.com"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#093E67] focus:outline-none focus:border-[#0096D6]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#093E67] mb-2">
+                    <label className="block font-display text-xs font-medium uppercase tracking-wider text-[#07375C] mb-2">
                       Teléfono / WhatsApp *
                     </label>
                     <input
@@ -183,21 +188,21 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+57 300 000 0000"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#093E67] focus:outline-none focus:border-[#0096D6]"
+                      placeholder="+57 301 000 0000"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#093E67] mb-2">
+                    <label className="block font-display text-xs font-medium uppercase tracking-wider text-[#07375C] mb-2">
                       Ciudad de Operación
                     </label>
                     <select
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#093E67] bg-white focus:outline-none focus:border-[#0096D6]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#07375C] bg-white focus:outline-none focus:border-[#00A3E0]"
                     >
                       <option>Cartagena de Indias</option>
                       <option>Barranquilla</option>
@@ -206,13 +211,13 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#093E67] mb-2">
+                    <label className="block font-display text-xs font-medium uppercase tracking-wider text-[#07375C] mb-2">
                       Área de Interés
                     </label>
                     <select
                       value={service}
                       onChange={(e) => setService(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#093E67] bg-white focus:outline-none focus:border-[#0096D6]"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#07375C] bg-white focus:outline-none focus:border-[#00A3E0]"
                     >
                       <option>Revisoría Fiscal y Auditoría</option>
                       <option>Asesoría Contable y NIIF</option>
@@ -223,7 +228,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#093E67] mb-2">
+                  <label className="block font-display text-xs font-medium uppercase tracking-wider text-[#07375C] mb-2">
                     Detalles de su Requerimiento
                   </label>
                   <textarea
@@ -231,14 +236,14 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Cuéntenos brevemente sobre su empresa y el acompañamiento que necesita..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#093E67] focus:outline-none focus:border-[#0096D6]"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0096D6] hover:bg-[#093E67] text-white text-xs font-extrabold tracking-[0.16em] uppercase py-4 rounded-xl transition-all shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-2.5 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.16em] uppercase py-4 rounded-xl transition-all shadow-sm"
                 >
                   <Send className="w-4 h-4" />
                   {status === "sending" ? "Enviando solicitud..." : "Solicitar Diagnóstico Confidencial"}
