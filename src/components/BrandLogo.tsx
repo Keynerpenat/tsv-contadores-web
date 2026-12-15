@@ -1,63 +1,89 @@
+"use client";
+
 import React from "react";
 
 interface BrandLogoProps {
-  variant?: "light" | "dark";
+  variant?: "light" | "blue";
+  size?: "sm" | "md" | "lg";
+  showText?: boolean;
   className?: string;
 }
 
-export const BrandLogo: React.FC<BrandLogoProps> = ({
-  variant = "dark",
+export function BrandLogo({
+  variant = "light",
+  size = "md",
+  showText = true,
   className = "",
-}) => {
-  const isDarkBg = variant === "dark";
+}: BrandLogoProps) {
+  const dimensions = {
+    sm: { box: 40, title: "text-sm", sub: "text-[7px]" },
+    md: { box: 48, title: "text-[17px]", sub: "text-[8px]" },
+    lg: { box: 64, title: "text-xl md:text-2xl", sub: "text-[9.5px]" },
+  }[size];
 
-  const tColor = isDarkBg ? "#FFFFFF" : "#2D124D";
-  const sPrimaryColor = isDarkBg ? "#38BDF8" : "#0284C7";
-  const sAccentColor = isDarkBg ? "#C5A059" : "#2D124D";
-  const vColor = isDarkBg ? "#CBD5E1" : "#64748B";
-  const titleColor = isDarkBg ? "#FFFFFF" : "#18092B";
-  const subtitleColor = isDarkBg ? "#C5A059" : "#475569";
+  // En fondo blanco: THOMAS en Azul Marino (#093E67), SANTOYA en Azul Cian (#0096D6), descriptor en Gris Pizarra (#334155)
+  // En fondo azul: THOMAS y CONTADORES PÚBLICOS S.A.S en Blanco Puro (#FFFFFF), SANTOYA en Azul Hielo (#E0F2FE)
+  const thomasColor = variant === "light" ? "text-[#093E67]" : "text-white";
+  const santoyaColor = variant === "light" ? "text-[#0096D6]" : "text-[#E0F2FE]";
+  const subColor = variant === "light" ? "text-[#334155]" : "text-white";
 
   return (
-    <div
-      className={`inline-flex items-center gap-3.5 select-none ${className}`}
-      aria-label="TSV — Thomas Santoya Contadores Públicos"
-    >
+    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
+      {/* Isotipo Original TSV: Cubo Hexagonal Isométrico */}
       <svg
-        width="54"
-        height="42"
-        viewBox="0 0 108 84"
+        width={dimensions.box}
+        height={dimensions.box}
+        viewBox="0 0 100 100"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="shrink-0"
+        aria-label="TSV Isotipo Oficial"
       >
-        <path d="M4 12H38V22H26V72H16V22H4V12Z" fill={tColor} />
-        <rect x="4" y="8" width="34" height="2" fill="#C5A059" />
-        <path
-          d="M44 24C44 16.5 49.5 12 58.5 12H71V21.5H59C55.5 21.5 54 23 54 25.5C54 28 55.8 29.5 60 31L65.5 33C72.5 35.5 75 40 75 47.5C75 56.5 69 62 59.5 62H44V52.5H59C63 52.5 65 50.8 65 47.8C65 45 63.2 43.3 58.8 41.8L53.2 39.8C46.5 37.3 44 32.5 44 24Z"
-          fill={sPrimaryColor}
+        {/* Hexágono base en Azul Marino TSV (#093E67) */}
+        <polygon
+          points="50,6 91,29 91,73 50,96 9,73 9,29"
+          fill="#093E67"
+          stroke={variant === "blue" ? "#FFFFFF" : "#093E67"}
+          strokeWidth={variant === "blue" ? "2.5" : "1.2"}
+          strokeLinejoin="round"
         />
-        <path d="M44 66H74V72H44V66Z" fill={sAccentColor} />
-        <path
-          d="M76 12H86.8L94 52.5L101.2 12H108L98.5 72H89.5L76 12Z"
-          fill={vColor}
+
+        {/* Cara Superior: Letra 'T' en perspectiva isométrica (Azul Cian #00A8E8) */}
+        <polygon
+          points="50,13 77,28 70,32 50,21 30,32 23,28"
+          fill="#00A8E8"
+        />
+        <polygon
+          points="44,23 56,23 56,42 50,45.5 44,42"
+          fill="#00A8E8"
+        />
+
+        {/* Cara Izquierda: Letra 'S' geométrica isométrica en Blanco Puro */}
+        <polygon
+          points="16,35 45,51 45,58 23,46 23,53 45,65 45,86 16,70 16,63 38,75 38,68 16,56"
+          fill="#FFFFFF"
+        />
+
+        {/* Cara Derecha: Letra 'V' geométrica isométrica en Blanco Puro */}
+        <polygon
+          points="55,51 63,46.5 70,71 77,38.5 85,34 74,83 66,87.5"
+          fill="#FFFFFF"
         />
       </svg>
 
-      <div className="flex flex-col leading-none">
-        <span
-          className="font-sans text-[13px] sm:text-[14px] font-bold tracking-[0.16em] uppercase"
-          style={{ color: titleColor }}
-        >
-          THOMAS SANTOYA
-        </span>
-        <span
-          className="mt-1.5 font-sans text-[9px] sm:text-[9.5px] font-light tracking-[0.26em] uppercase"
-          style={{ color: subtitleColor }}
-        >
-          CONTADORES PÚBLICOS
-        </span>
-      </div>
+      {showText && (
+        <div className="flex flex-col leading-none">
+          <div className={`font-sans tracking-[0.02em] uppercase ${dimensions.title}`}>
+            <span className={`font-extrabold ${thomasColor}`}>THOMAS</span>
+            <span className={`font-bold ${santoyaColor}`}>SANTOYA</span>
+          </div>
+          <span
+            className={`font-sans font-semibold tracking-[0.18em] uppercase mt-1 ${dimensions.sub} ${subColor}`}
+          >
+            CONTADORES PÚBLICOS S.A.S
+          </span>
+        </div>
+      )}
     </div>
   );
-};
+}

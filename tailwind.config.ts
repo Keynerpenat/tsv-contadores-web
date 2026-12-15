@@ -10,30 +10,18 @@ const config: Config = {
     extend: {
       colors: {
         tsv: {
-          purple: "#18092B",
-          amethyst: "#2D124D",
-          cyan: "#0284C7",
-          cyanLight: "#38BDF8",
-          gold: "#C5A059",
-          goldLight: "#DFC286",
-          alabaster: "#F8FAFC",
-          slate: "#475569",
-          steel: "#64748B",
+          navy: "#093E67",       // Azul marino del cubo original TSV (tinta principal y autoridad)
+          cyan: "#0096D6",       // Azul corporativo TSV (protagonista de marca)
+          sky: "#00A8E8",        // Azul cielo vibrante del isotipo T
+          ice: "#EBF6FC",        // Fondo azul muy claro luminoso
+          sand: "#F6F3EE",       // Beige arena sutil cálido
+          ink: "#0F172A",        // Tinta profunda de lectura
+          slate: "#475569",      // Gris ejecutivo secundario
         },
       },
       fontFamily: {
-        serif: ["var(--font-cormorant)", "Georgia", "serif"],
-        sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
-      },
-      backgroundImage: {
-        "royal-gradient":
-          "radial-gradient(circle at 80% 10%, rgba(45, 18, 77, 0.95) 0%, rgba(24, 9, 43, 1) 65%)",
-        "gold-hairline":
-          "linear-gradient(90deg, rgba(197,160,89,0) 0%, rgba(197,160,89,0.55) 50%, rgba(197,160,89,0) 100%)",
-      },
-      boxShadow: {
-        luxury: "0 20px 50px -15px rgba(24, 9, 43, 0.14)",
-        "luxury-dark": "0 25px 60px -15px rgba(8, 3, 16, 0.65)",
+        serif: ["var(--font-bodoni)", "Georgia", "serif"],
+        sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
       },
     },
   },

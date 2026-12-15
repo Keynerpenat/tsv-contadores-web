@@ -3,45 +3,34 @@
 @tailwind utilities;
 
 :root {
-  --font-cormorant: "Cormorant Garamond", Georgia, serif;
-  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-bodoni: "Bodoni Moda", Georgia, serif;
+  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f8fafc;
-    color: #18092b;
+    background-color: #ffffff;
+    color: #093e67;
   }
 
   ::selection {
-    background-color: #c5a059;
-    color: #18092b;
+    background-color: #0096d6;
+    color: #ffffff;
   }
 }
 
 @layer utilities {
-  .border-gold-subtle {
-    border-color: rgba(197, 160, 89, 0.28);
-  }
-  .border-gold-strong {
-    border-color: rgba(197, 160, 89, 0.6);
-  }
-  .glass-nav {
-    background: rgba(24, 9, 43, 0.84);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-  .architectural-grid {
-    background-size: 48px 48px;
+  .subtle-grid {
+    background-size: 56px 56px;
     background-image: linear-gradient(
         to right,
-        rgba(197, 160, 89, 0.05) 1px,
+        rgba(9, 62, 103, 0.045) 1px,
         transparent 1px
       ),
       linear-gradient(
         to bottom,
-        rgba(197, 160, 89, 0.05) 1px,
+        rgba(9, 62, 103, 0.045) 1px,
         transparent 1px
       );
   }

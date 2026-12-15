@@ -1,28 +1,21 @@
+"use client";
+
 import React from "react";
 import { MessageCircle } from "lucide-react";
 
-export const WhatsAppFloat: React.FC = () => {
-  const whatsappUrl =
-    "https://wa.me/573007128788?text=" +
-    encodeURIComponent(
-      "Hola equipo TSV — Thomas Santoya Contadores Públicos, deseo agendar una consultoría corporativa."
-    );
-
+export function WhatsAppFloat() {
   return (
     <a
-      href={whatsappUrl}
+      href="https://wa.me/573007128788?text=Hola%20TSV%20Contadores%20P%C3%BAblicos,%20quisiera%20agendar%20una%20consultor%C3%ADa."
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Contactar a TSV Contadores por WhatsApp"
-      className="fixed bottom-6 right-6 z-40 group flex items-center gap-3 rounded-full bg-tsv-purple border border-tsv-gold/60 pl-4 pr-3 py-3 text-white shadow-luxury-dark hover:bg-tsv-amethyst transition-all duration-300"
+      aria-label="Contactar por WhatsApp"
+      className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 bg-[#093E67] hover:bg-[#0096D6] text-white pl-4 pr-3 py-2.5 rounded-full shadow-lg border border-white/20 transition-all"
     >
-      <span className="hidden sm:inline-block text-xs font-semibold tracking-wide text-slate-100 group-hover:text-tsv-gold transition-colors">
-        Línea Directa
-      </span>
-      <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-white shadow-inner">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-30" />
-        <MessageCircle className="w-5 h-5 relative z-10" />
+      <span className="text-xs font-bold tracking-wide">Línea Directa</span>
+      <span className="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center">
+        <MessageCircle className="w-4 h-4" />
       </span>
     </a>
   );
-};
+}

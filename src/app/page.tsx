@@ -1,525 +1,271 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  ArrowRight,
-  Compass,
-  Award,
-  Instagram,
-  Facebook,
-  ArrowUpRight,
-  MapPin,
-  CheckCircle2,
-  ShieldCheck,
-  Phone,
-  Mail,
-} from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { BrandLogo } from "@/components/BrandLogo";
 import { PracticeAreas } from "@/components/PracticeAreas";
 import { FiscalHealthDiagnostic } from "@/components/FiscalHealthDiagnostic";
-import { ContactForm, PrefilledContactData } from "@/components/ContactForm";
+import { ContactForm } from "@/components/ContactForm";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-
-// Activar enlace de Facebook Corporativo cuando la página esté publicada
-const FACEBOOK_CORPORATIVO_ACTIVO = false;
-const FACEBOOK_URL = "https://facebook.com";
-const INSTAGRAM_URL = "https://instagram.com";
+import {
+  ArrowRight,
+  MapPin,
+  Shield,
+  CheckCircle2,
+  Building2,
+  Award,
+  Instagram,
+} from "lucide-react";
 
 export default function HomePage() {
-  const [prefilledContact, setPrefilledContact] =
-    useState<PrefilledContactData | null>(null);
-
-  const handleSelectServiceForContact = (serviceName: string) => {
-    setPrefilledContact({
-      service: serviceName,
-      timestamp: Date.now(),
-    });
-  };
-
-  const handleApplyDiagnostic = (payload: {
-    service: string;
-    details: string;
-  }) => {
-    setPrefilledContact({
-      service: payload.service,
-      details: payload.details,
-      timestamp: Date.now(),
-    });
-  };
+  const [prefilledMessage, setPrefilledMessage] = useState("");
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-white text-[#093E67]">
       <Navbar />
 
-      <main className="flex-grow">
-        <section className="relative bg-royal-gradient text-white pt-36 pb-20 sm:pt-44 sm:pb-24 overflow-hidden architectural-grid">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-24 right-0 w-[520px] h-[520px] rounded-full bg-tsv-cyan/10 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-10 w-[400px] h-[400px] rounded-full bg-tsv-gold/10 blur-3xl"
-          />
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-tsv-gold/40 mb-8">
-                <span className="h-1.5 w-1.5 rounded-full bg-tsv-gold" />
-                <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-tsv-gold">
-                  FIRMA DE AUDITORÍA, TRIBUTARIA Y FINANZAS • CARIBE COLOMBIANO
-                </span>
+      {/* ==================== HERO PRINCIPAL LUMINOSO Y DE ALTO CONTRASTE ==================== */}
+      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-24 bg-gradient-to-b from-white via-[#F7FBFE] to-white subtle-grid overflow-hidden">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Columna Izquierda: Titular de alto contraste */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#EBF6FC] border border-[#0096D6]/30 text-[#093E67] text-xs font-extrabold tracking-[0.16em] uppercase mb-7">
+                <span className="w-2 h-2 rounded-full bg-[#0096D6]" />
+                Firma de Auditoría, Tributaria y Finanzas • Caribe Colombiano
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[66px] font-semibold text-white tracking-[-0.02em] leading-[1.06]">
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[62px] font-semibold text-[#093E67] leading-[1.08] tracking-tight mb-6">
                 Rigor financiero y estrategia tributaria para empresas que{" "}
-                <span className="italic font-normal text-tsv-goldLight">
-                  lideran el Caribe.
-                </span>
+                <span className="text-[#0096D6] italic">lideran el Caribe.</span>
               </h1>
 
-              <p className="mt-7 text-base sm:text-xl text-slate-300 max-w-2xl leading-relaxed font-light">
+              <p className="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl mb-9 font-medium">
                 Blindamos el patrimonio de pequeñas y medianas empresas en{" "}
-                <strong className="font-semibold text-white">
-                  Barranquilla, Cartagena y Santa Marta
+                <strong className="text-[#093E67]">
+                  Cartagena, Barranquilla y Santa Marta
                 </strong>{" "}
-                con la precisión de una firma corporativa.
+                con la precisión técnica de una firma corporativa y cercanía directiva.
               </p>
 
-              <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <a
                   href="#contacto"
-                  className="inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-tsv-gold to-[#DFC286] px-8 py-4 text-xs font-bold uppercase tracking-[0.15em] text-tsv-purple shadow-luxury-dark hover:brightness-105 transition-all"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#0096D6] hover:bg-[#093E67] text-white text-xs font-extrabold tracking-[0.15em] uppercase px-7 py-4 rounded-xl transition-all shadow-sm"
                 >
                   Agendar Consultoría Privada
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="#servicios"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/20 hover:border-tsv-cyanLight/60 px-8 py-4 text-xs font-bold uppercase tracking-[0.15em] text-white transition-all"
+                  href="#diagnostico"
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F6F3EE] text-[#093E67] border border-[#093E67]/20 text-xs font-extrabold tracking-[0.14em] uppercase px-7 py-4 rounded-xl transition-colors"
                 >
-                  Conocer Áreas de Práctica
+                  Evaluar Salud Fiscal
                 </a>
               </div>
             </div>
 
-            <div
-              id="cobertura"
-              className="mt-20 rounded-2xl bg-tsv-amethyst/60 backdrop-blur-md border border-tsv-gold/35 p-6 sm:px-8 sm:py-6"
-            >
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-6 flex items-start sm:items-center gap-3.5 md:border-r md:border-tsv-gold/25 md:pr-6">
-                  <div className="p-2.5 rounded-xl bg-tsv-purple border border-tsv-gold/40 text-tsv-gold shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-white">
-                        CARTAGENA
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-tsv-gold/20 text-tsv-gold text-[10px] font-bold uppercase tracking-wider">
-                        Sede Principal
-                      </span>
+            {/* Columna Derecha: Tarjeta Ejecutiva Azul Corporativo TSV con Logo Blanco */}
+            <div className="lg:col-span-5">
+              <div className="bg-[#0096D6] text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-[#093E67]/10 relative overflow-hidden">
+                <div className="relative z-10 space-y-6">
+                  <BrandLogo variant="blue" size="lg" />
+
+                  <div className="h-px bg-white/25 w-full" />
+
+                  <p className="font-serif text-xl sm:text-2xl leading-snug text-white">
+                    “Transformamos el cumplimiento contable y fiscal en tranquilidad patrimonial y ventaja competitiva.”
+                  </p>
+
+                  <div className="grid grid-cols-2 gap-4 pt-2">
+                    <div className="bg-white/15 backdrop-blur-sm rounded-xl p-4">
+                      <div className="text-2xl font-extrabold text-white">3 Hubs</div>
+                      <div className="text-xs text-white/90 font-medium mt-0.5">
+                        Cartagena, B/quilla y Santa Marta
+                      </div>
                     </div>
-                    <p className="text-xs text-slate-300 mt-1">
-                      Centro Banco Cafetero Of. 602 • Operación Central
-                    </p>
-                  </div>
-                </div>
-
-                <div className="md:col-span-3 flex items-center gap-3 md:border-r md:border-tsv-gold/25 md:px-4">
-                  <span className="h-2 w-2 rounded-full bg-tsv-cyanLight shrink-0" />
-                  <div>
-                    <span className="block text-xs font-bold uppercase tracking-[0.2em] text-white">
-                      BARRANQUILLA
-                    </span>
-                    <span className="text-[11px] text-slate-300">
-                      Hub Industrial & Portuario
-                    </span>
-                  </div>
-                </div>
-
-                <div className="md:col-span-3 flex items-center gap-3 md:pl-4">
-                  <span className="h-2 w-2 rounded-full bg-tsv-cyanLight shrink-0" />
-                  <div>
-                    <span className="block text-xs font-bold uppercase tracking-[0.2em] text-white">
-                      SANTA MARTA
-                    </span>
-                    <span className="text-[11px] text-slate-300">
-                      Hub Logístico & Turístico
-                    </span>
+                    <div className="bg-white/15 backdrop-blur-sm rounded-xl p-4">
+                      <div className="text-2xl font-extrabold text-white">100%</div>
+                      <div className="text-xs text-white/90 font-medium mt-0.5">
+                        Rigor NIIF y Normativa DIAN
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </section>
 
-        <section id="la-firma" className="py-24 sm:py-32 bg-tsv-alabaster">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-              <div className="lg:col-span-5 lg:sticky lg:top-32">
-                <span className="inline-block text-xs font-bold uppercase tracking-[0.22em] text-tsv-cyan mb-3">
-                  La Firma • Identidad & Gobierno
-                </span>
-                <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-tsv-purple tracking-[-0.02em] leading-[1.1]">
-                  Autoridad técnica respaldada por{" "}
-                  <span className="italic font-normal text-tsv-amethyst">
-                    estricta legalidad.
-                  </span>
-                </h2>
-                <p className="mt-6 text-tsv-slate text-base leading-relaxed">
-                  En <strong>Thomas Santoya Contadores Públicos</strong>{" "}
-                  entendemos que detrás de cada balance hay décadas de esfuerzo
-                  empresarial. Operamos como aliados estratégicos de juntas
-                  directivas y gerentes en toda la región Caribe.
-                </p>
-
-                <div className="mt-8 pt-8 border-t border-tsv-gold/30 grid grid-cols-2 gap-6">
-                  <div>
-                    <span className="font-serif text-3xl sm:text-4xl font-bold text-tsv-purple">
-                      3 Hubs
-                    </span>
-                    <p className="text-xs text-tsv-slate mt-1">
-                      Cobertura directa en Bolívar, Atlántico y Magdalena.
-                    </p>
-                  </div>
-                  <div>
-                    <span className="font-serif text-3xl sm:text-4xl font-bold text-tsv-cyan">
-                      100% NIIF
-                    </span>
-                    <p className="text-xs text-tsv-slate mt-1">
-                      Rigor normativo, fiscal y de revisoría estatutaria.
-                    </p>
-                  </div>
-                </div>
+          {/* Barra de Hubs Regionales */}
+          <div className="mt-16 bg-white border border-[#093E67]/12 rounded-2xl p-6 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-[#EBF6FC] text-[#0096D6] flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5" />
               </div>
-
-              <div className="lg:col-span-7 space-y-8">
-                <article className="rounded-3xl bg-white border border-tsv-gold/45 p-8 sm:p-11 shadow-luxury relative">
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-tsv-gold">
-                      <Compass className="w-4 h-4" />
-                      Nuestra Misión
-                    </span>
-                    <span className="font-serif text-sm italic text-tsv-steel">
-                      Compromiso de Servicio
-                    </span>
-                  </div>
-                  <blockquote className="font-serif text-2xl sm:text-[26px] text-tsv-purple leading-relaxed font-medium">
-                    “Ofrecer a nuestros clientes las mejores soluciones y
-                    alternativas a sus necesidades y requerimientos;
-                    asesorándolos en el área contable, auditoría, revisoría
-                    fiscal, planeación tributaria, consultoría laboral y
-                    administrativa de manera efectiva, eficiente y oportuna,
-                    respaldados por profesionales calificados y diligentes.”
-                  </blockquote>
-                </article>
-
-                <article className="lg:ml-10 rounded-3xl bg-tsv-purple text-white border border-tsv-gold/50 p-8 sm:p-11 shadow-luxury-dark relative overflow-hidden">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-tsv-cyan/15 blur-2xl"
-                  />
-                  <div className="flex items-center justify-between mb-6 relative z-10">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-tsv-gold">
-                      <Award className="w-4 h-4 text-tsv-cyanLight" />
-                      Nuestra Visión
-                    </span>
-                    <span className="font-serif text-sm italic text-slate-300">
-                      Liderazgo Regional
-                    </span>
-                  </div>
-                  <blockquote className="font-serif text-2xl sm:text-[26px] text-white leading-relaxed font-medium relative z-10">
-                    “Ser la firma de contadores más representativa del Caribe
-                    colombiano, ofreciendo servicios basados en la confianza,
-                    experiencia, conocimiento, trayectoria y estricta
-                    legalidad.”
-                  </blockquote>
-                  <div className="mt-8 pt-5 border-t border-white/10 flex flex-wrap gap-3 relative z-10">
-                    {[
-                      "Confianza",
-                      "Experiencia",
-                      "Conocimiento",
-                      "Trayectoria",
-                      "Estricta Legalidad",
-                    ].map((pillar) => (
-                      <span
-                        key={pillar}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-tsv-gold/30 text-[11px] font-medium text-tsv-goldLight"
-                      >
-                        <CheckCircle2 className="w-3 h-3 text-tsv-cyanLight" />
-                        {pillar}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <PracticeAreas
-          onSelectServiceForContact={handleSelectServiceForContact}
-        />
-
-        <FiscalHealthDiagnostic onApplyDiagnostic={handleApplyDiagnostic} />
-
-        <section
-          id="comunidad"
-          className="py-24 bg-white border-b border-slate-200/80"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
               <div>
-                <span className="inline-block text-xs font-bold uppercase tracking-[0.22em] text-tsv-cyan mb-3">
-                  Ecosistema Digital TSV
-                </span>
-                <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-tsv-purple tracking-[-0.02em]">
-                  Actualidad tributaria y{" "}
-                  <span className="italic font-normal text-tsv-amethyst">
-                    comunidad ejecutiva.
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-extrabold tracking-widest uppercase text-[#093E67]">
+                    Cartagena
                   </span>
-                </h2>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#0096D6] text-white">
+                    Sede Principal
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 mt-1">
+                  Centro Banco Cafetero Of. 602 • Operación Central
+                </p>
               </div>
-              <p className="text-tsv-slate max-w-md text-sm sm:text-base">
-                Compartimos alertas normativas, vencimientos DIAN y cápsulas de
-                gestión financiera para empresarios del Caribe.
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-3xl bg-tsv-purple text-white border border-tsv-gold/45 p-8 sm:p-10 shadow-luxury hover:border-tsv-gold transition-all flex flex-col justify-between relative overflow-hidden"
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-tsv-cyan/15 blur-2xl group-hover:bg-tsv-cyan/25 transition-all"
-                />
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="inline-flex items-center gap-3">
-                      <div className="p-3 rounded-2xl bg-tsv-amethyst border border-tsv-gold/40 text-tsv-gold">
-                        <Instagram className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <span className="block text-xs font-bold uppercase tracking-[0.18em] text-tsv-cyanLight">
-                          Canal Oficial Activo
-                        </span>
-                        <span className="text-lg font-bold text-white">
-                          @tsvcontadores
-                        </span>
-                      </div>
-                    </div>
-                    <span className="p-2.5 rounded-full bg-white/5 border border-white/15 group-hover:bg-tsv-gold group-hover:text-tsv-purple transition-all">
-                      <ArrowUpRight className="w-5 h-5" />
-                    </span>
-                  </div>
+            <div className="flex items-start gap-3.5 md:border-l md:border-slate-200 md:pl-6">
+              <div className="w-10 h-10 rounded-xl bg-[#F6F3EE] text-[#093E67] flex items-center justify-center shrink-0">
+                <Building2 className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="text-xs font-extrabold tracking-widest uppercase text-[#093E67]">
+                  Barranquilla
+                </span>
+                <p className="text-xs text-slate-600 mt-1">
+                  Hub Industrial, Logístico y Portuario
+                </p>
+              </div>
+            </div>
 
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    Síganos en Instagram para acceder a boletines rápidos sobre
-                    reforma tributaria, fechas clave de información exógena y
-                    recomendaciones financieras para Pymes.
+            <div className="flex items-start gap-3.5 md:border-l md:border-slate-200 md:pl-6">
+              <div className="w-10 h-10 rounded-xl bg-[#F6F3EE] text-[#093E67] flex items-center justify-center shrink-0">
+                <Shield className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="text-xs font-extrabold tracking-widest uppercase text-[#093E67]">
+                  Santa Marta
+                </span>
+                <p className="text-xs text-slate-600 mt-1">
+                  Hub Turístico, Comercial y Marítimo
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== LA FIRMA: MISIÓN, VISIÓN Y LIDERAZGO ==================== */}
+      <section id="firma" className="py-24 bg-white border-t border-[#093E67]/8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <span className="inline-block text-xs font-extrabold tracking-[0.22em] uppercase text-[#0096D6]">
+                Nuestra Identidad Institucional
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#093E67] leading-tight">
+                Confianza, trayectoria y estricto rigor legal.
+              </h2>
+              <p className="text-slate-600 text-base leading-relaxed">
+                En <strong>TSV — Thomas Santoya Contadores Públicos S.A.S.</strong>, combinamos criterio técnico contable con visión estratégica empresarial para acompañar las decisiones más importantes de nuestros clientes.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                <div className="bg-[#F6F3EE] rounded-2xl p-6 border border-[#093E67]/10">
+                  <div className="text-xs font-extrabold tracking-widest uppercase text-[#0096D6] mb-2">
+                    Misión
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#093E67] leading-relaxed">
+                    Ofrecer soluciones y alternativas precisas en contabilidad, auditoría, revisoría fiscal y planeación tributaria de manera efectiva, eficiente y oportuna.
                   </p>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-tsv-gold font-semibold uppercase tracking-widest">
-                    Visitar Perfil Corporativo
-                  </span>
-                  <span className="text-slate-400">instagram.com</span>
+                <div className="bg-[#EBF6FC] rounded-2xl p-6 border border-[#0096D6]/20">
+                  <div className="text-xs font-extrabold tracking-widest uppercase text-[#093E67] mb-2">
+                    Visión
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#093E67] leading-relaxed">
+                    Consolidarnos como la firma de contadores más representativa del Caribe colombiano, cimentados en la confianza, experiencia y rigor legal.
+                  </p>
                 </div>
-              </a>
-
-              {FACEBOOK_CORPORATIVO_ACTIVO ? (
-                <a
-                  href={FACEBOOK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group rounded-3xl bg-tsv-alabaster border border-tsv-gold/40 p-8 sm:p-10 shadow-sm hover:border-tsv-purple transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="inline-flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-tsv-purple text-tsv-cyanLight">
-                          <Facebook className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <span className="block text-xs font-bold uppercase tracking-[0.18em] text-tsv-cyan">
-                            Comunidad Empresarial
-                          </span>
-                          <span className="text-lg font-bold text-tsv-purple">
-                            TSV Contadores Públicos
-                          </span>
-                        </div>
-                      </div>
-                      <ArrowUpRight className="w-5 h-5 text-tsv-purple" />
-                    </div>
-                    <p className="text-tsv-slate text-sm sm:text-base leading-relaxed">
-                      Conecte con nuestra red institucional en Facebook para
-                      transmisiones, seminarios tributarios y análisis de
-                      coyuntura económica regional.
-                    </p>
-                  </div>
-                  <div className="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between text-xs">
-                    <span className="text-tsv-purple font-bold uppercase tracking-widest">
-                      Ir a Página Oficial
-                    </span>
-                    <span className="text-tsv-slate">facebook.com</span>
-                  </div>
-                </a>
-              ) : (
-                <div className="rounded-3xl bg-tsv-alabaster border border-dashed border-tsv-gold/50 p-8 sm:p-10 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="inline-flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-white border border-slate-200 text-tsv-steel">
-                          <Facebook className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <span className="block text-xs font-bold uppercase tracking-[0.18em] text-tsv-steel">
-                            Expansión Digital
-                          </span>
-                          <span className="text-lg font-bold text-tsv-purple">
-                            Facebook Corporativo
-                          </span>
-                        </div>
-                      </div>
-                      <span className="px-3 py-1 rounded-full bg-tsv-purple text-tsv-gold text-[11px] font-bold uppercase tracking-[0.16em] border border-tsv-gold/40">
-                        Próximamente
-                      </span>
-                    </div>
-
-                    <p className="text-tsv-slate text-sm sm:text-base leading-relaxed">
-                      Estamos estructurando nuestro canal institucional en
-                      Facebook para webinars ejecutivos, análisis sectoriales y
-                      foros empresariales del Caribe colombiano.
-                    </p>
-                  </div>
-
-                  <div className="mt-8 pt-5 border-t border-slate-200/80 flex items-center justify-between text-xs text-tsv-slate">
-                    <span className="font-medium">
-                      Canal en fase de despliegue editorial
-                    </span>
-                    <span className="text-tsv-gold font-semibold">
-                      TSV Digital
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-
-        <ContactForm prefilledData={prefilledContact} />
-      </main>
-
-      <footer className="bg-tsv-purple text-white border-t border-tsv-gold/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-            <div className="md:col-span-5">
-              <BrandLogo variant="dark" />
-              <p className="mt-5 text-sm text-slate-300 max-w-sm leading-relaxed">
-                Firma boutique de contaduría pública, auditoría, revisoría
-                fiscal y consultoría tributaria y financiera para el sector
-                empresarial del Caribe colombiano.
-              </p>
-              <div className="mt-5 inline-flex items-center gap-2 text-xs text-tsv-gold">
-                <ShieldCheck className="w-4 h-4" />
-                <span>
-                  Ejercicio profesional regido bajo estándares éticos y normativos
-                </span>
               </div>
             </div>
 
-            <div className="md:col-span-3">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-tsv-gold mb-4">
-                Navegación
-              </h3>
-              <ul className="space-y-2.5 text-sm text-slate-300">
-                <li>
-                  <a
-                    href="#la-firma"
-                    className="hover:text-tsv-gold transition-colors"
-                  >
-                    La Firma (Misión y Visión)
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#servicios"
-                    className="hover:text-tsv-gold transition-colors"
-                  >
-                    Áreas de Práctica
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#diagnostico-interactivo"
-                    className="hover:text-tsv-gold transition-colors"
-                  >
-                    Diagnóstico de Salud Fiscal
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#contacto"
-                    className="hover:text-tsv-gold transition-colors"
-                  >
-                    Consultoría y Cotización
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="md:col-span-4">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-tsv-gold mb-4">
-                Sede y Contacto Directo
-              </h3>
-              <ul className="space-y-3.5 text-sm text-slate-300">
-                <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-tsv-cyanLight shrink-0 mt-1" />
-                  <span>
-                    Centro Banco Cafetero, Oficina 602, Cartagena de Indias,
-                    Colombia.
+            <div className="lg:col-span-6">
+              <div className="bg-[#F6F3EE] rounded-3xl p-8 sm:p-10 border border-[#093E67]/12 space-y-6">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold tracking-[0.18em] uppercase text-[#0096D6]">
+                    Dirección Ejecutiva
                   </span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-tsv-cyanLight shrink-0" />
-                  <a
-                    href="https://wa.me/573007128788"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white font-medium"
-                  >
-                    +57 300 712 8788
-                  </a>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-tsv-cyanLight shrink-0" />
-                  <a
-                    href="mailto:tsvcontadorespublicossas2@gmail.com"
-                    className="hover:text-white break-all"
-                  >
-                    tsvcontadorespublicossas2@gmail.com
-                  </a>
-                </li>
-              </ul>
+                  <Award className="w-5 h-5 text-[#0096D6]" />
+                </div>
+
+                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#093E67]">
+                  Thomas Santoya
+                </h3>
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-500 -mt-4">
+                  Socio Fundador • Contador Público
+                </p>
+
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  Liderando un equipo multidisciplinario de especialistas en auditoría, impuestos nacionales y territoriales, y consultoría financiera para empresas del sector comercial, industrial y de servicios.
+                </p>
+
+                <div className="space-y-3 pt-2 border-t border-[#093E67]/10">
+                  {[
+                    "Acompañamiento personalizado en juntas directivas y cierres fiscales",
+                    "Prevención de riesgos ante DIAN, Supersociedades y UGPP",
+                    "Comunicación clara, ejecutiva y oportuna para gerentes",
+                  ].map((point) => (
+                    <div key={point} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#093E67]">
+                      <CheckCircle2 className="w-4 h-4 text-[#0096D6] shrink-0" />
+                      {point}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <p>
-              © {new Date().getFullYear()} TSV — Thomas Santoya Contadores
-              Públicos. Todos los derechos reservados.
-            </p>
-            <p className="text-tsv-gold/80">
-              Cartagena • Barranquilla • Santa Marta
-            </p>
+      {/* ==================== SERVICIOS ==================== */}
+      <PracticeAreas />
+
+      {/* ==================== DIAGNÓSTICO INTERACTIVO ==================== */}
+      <FiscalHealthDiagnostic onSelectResult={(msg) => setPrefilledMessage(msg)} />
+
+      {/* ==================== COMUNIDAD & COBERTURA ==================== */}
+      <section id="cobertura" className="py-20 bg-white border-t border-[#093E67]/10">
+        <div id="comunidad" className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="bg-[#093E67] text-white rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="max-w-2xl space-y-4">
+              <span className="inline-block text-xs font-extrabold tracking-[0.22em] uppercase text-[#38BDF8]">
+                Actualidad Tributaria &amp; Comunidad Empresarial
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+                Manténgase al día con los vencimientos DIAN y novedades normativas en Colombia.
+              </h2>
+              <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
+                Compartimos análisis prácticos, alertas tributarias y recomendaciones financieras para empresarios del Caribe a través de nuestro canal oficial.
+              </p>
+            </div>
+
+            <a
+              href="https://www.instagram.com/tsvcontadorespublicos/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-[#0096D6] hover:bg-white text-white hover:text-[#093E67] text-xs font-extrabold tracking-[0.15em] uppercase px-7 py-4 rounded-xl transition-all shrink-0 shadow-md"
+            >
+              <Instagram className="w-4 h-4" />
+              Seguir @tsvcontadorespublicos
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== CONTACTO ==================== */}
+      <ContactForm prefilledMessage={prefilledMessage} />
+
+      {/* ==================== FOOTER EJECUTIVO ==================== */}
+      <footer className="bg-white border-t border-[#093E67]/12 py-12">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <BrandLogo variant="light" size="sm" />
+          <div className="text-xs text-slate-500">
+            © {new Date().getFullYear()} TSV — Thomas Santoya Contadores Públicos S.A.S. • Cartagena, Barranquilla y Santa Marta.
           </div>
         </div>
       </footer>

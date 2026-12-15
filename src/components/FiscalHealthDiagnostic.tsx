@@ -1,320 +1,191 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Building2, Target, ArrowRight, Check } from "lucide-react";
+import { CheckCircle2, AlertTriangle, ArrowRight, RotateCcw } from "lucide-react";
 
-type CompanySize = "Microempresa" | "Pequeña Empresa" | "Mediana Empresa";
-type PrimaryNeed =
-  | "Optimización Tributaria"
-  | "Orden Contable"
-  | "Revisoría Fiscal";
-
-interface Recommendation {
-  serviceMapped: string;
-  headline: string;
-  strategy: string;
-  priorityAction: string;
-  estimatedImpact: string;
+interface DiagnosticProps {
+  onSelectResult: (summary: string) => void;
 }
 
-const MATRIX: Record<CompanySize, Record<PrimaryNeed, Recommendation>> = {
-  Microempresa: {
-    "Optimización Tributaria": {
-      serviceMapped: "Asesoría Tributaria",
-      headline:
-        "Blindaje Fiscal Inicial y Evaluación de Régimen (Simple vs. Ordinario)",
-      strategy:
-        "Asignación de contador público para estructurar su calendario tributario ante la DIAN, depurar retenciones y evaluar si el Régimen Simple de Tributación reduce su carga impositiva efectiva.",
-      priorityAction:
-        "Auditoría de RUT, responsabilidades fiscales y calendario de vencimientos.",
-      estimatedImpact:
-        "Cero sanciones por extemporaneidad y ahorro legal en flujo de caja.",
-    },
-    "Orden Contable": {
-      serviceMapped: "Asesoría Contable",
-      headline:
-        "Implementación de Contabilidad Sistematizada y Control de Caja",
-      strategy:
-        "Levantamiento de procesos contables claros desde cero, conciliación bancaria mensual y separación estricta entre patrimonio personal y flujo operativo del negocio.",
-      priorityAction:
-        "Diagnóstico contable inicial y parametrización de software en la nube.",
-      estimatedImpact:
-        "Estados financieros listos para solicitud de crédito bancario en 30 días.",
-    },
-    "Revisoría Fiscal": {
-      serviceMapped: "Auditoría, Revisoría Fiscal y Laboral",
-      headline:
-        "Auditoría Preventiva de Control Interno y Cumplimiento Societario",
-      strategy:
-        "Aunque por topes legales no esté obligada a Revisoría Fiscal, implementamos una auditoría preventiva de control interno y cumplimiento laboral/UGPP para blindar su crecimiento.",
-      priorityAction:
-        "Revisión de contratos laborales, aportes a seguridad social y libros legales.",
-      estimatedImpact:
-        "Prevención temprana de contingencias ante UGPP y Ministerio de Trabajo.",
-    },
+const questions = [
+  {
+    id: "niif",
+    question: "¿Sus estados financieros se cierran mensualmente bajo estándares NIIF con análisis gerencial?",
+    options: [
+      { label: "Sí, recibimos informes ejecutivos cada mes", score: 2 },
+      { label: "Solo se preparan al cierre anual para impuestos", score: 1 },
+      { label: "Tenemos atrasos o inconsistencias contables", score: 0 },
+    ],
   },
-  "Pequeña Empresa": {
-    "Optimización Tributaria": {
-      serviceMapped: "Asesoría Tributaria",
-      headline:
-        "Planeación Tributaria Trimestral y Control de Información Exógena",
-      strategy:
-        "Análisis anticipado de renta líquida, revisión de deducciones procedentes, cruce preventivo de medios magnéticos (Exógena) y control estricto de IVA, Retefuente e ICA municipal.",
-      priorityAction:
-        "Pre-cierre fiscal trimestral con contador senior asignado.",
-      estimatedImpact:
-        "Optimización de tasa efectiva de tributación y eliminación de hallazgos DIAN.",
-    },
-    "Orden Contable": {
-      serviceMapped: "Asesoría Contable",
-      headline: "Sincronía Operativa NIIF y Reportes Gerenciales Mensuales",
-      strategy:
-        "Reingeniería del ciclo contable para integrar facturación electrónica, inventarios, cartera y tesorería con cierres mensuales oportunos antes del día 10 de cada mes.",
-      priorityAction:
-        "Auditoría de saldos de cartera, proveedores y conciliaciones bancarias.",
-      estimatedImpact:
-        "Visibilidad financiera en tiempo real para toma de decisiones directivas.",
-    },
-    "Revisoría Fiscal": {
-      serviceMapped: "Auditoría, Revisoría Fiscal y Laboral",
-      headline:
-        "Auditoría Integral de Procesos, Nómina y Gobierno Corporativo",
-      strategy:
-        "Evaluación independiente del sistema de control interno, validación de liquidación de nómina electrónica y verificación de cumplimiento estatutario frente a socios.",
-      priorityAction:
-        "Mapeo de riesgos operativos, fiscales y laborales de la compañía.",
-      estimatedImpact:
-        "Seguridad jurídica y transparencia total frente a socios y entidades financieras.",
-    },
+  {
+    id: "dian",
+    question: "¿Cuentan con planeación tributaria preventiva antes del cierre fiscal (Renta, IVA, Exógena)?",
+    options: [
+      { label: "Sí, proyectamos impuestos trimestralmente", score: 2 },
+      { label: "Calculamos impuestos días antes del vencimiento", score: 1 },
+      { label: "Hemos recibido requerimientos o sanciones DIAN", score: 0 },
+    ],
   },
-  "Mediana Empresa": {
-    "Optimización Tributaria": {
-      serviceMapped: "Asesoría Tributaria",
-      headline:
-        "Ingeniería Fiscal Corporativa y Defensa Tributaria Especializada",
-      strategy:
-        "Estructuración tributaria avanzada para operaciones multi-ciudad en el Caribe, optimización de beneficios tributarios vigentes, revisión exhaustiva de Exógena y blindaje probatorio ante la DIAN.",
-      priorityAction:
-        "Auditoría tributaria retrospectiva y proyección de impuesto de renta.",
-      estimatedImpact:
-        "Protección patrimonial de alto nivel y eficiencia financiera sostenible.",
-    },
-    "Orden Contable": {
-      serviceMapped: "Asesoría Contable",
-      headline:
-        "Consolidación Financiera bajo NIIF Plenas/Pymes y Centros de Costos",
-      strategy:
-        "Implementación de contabilidad por centros de costos o unidades de negocio (Cartagena, Barranquilla, Santa Marta), control riguroso de activos fijos y estados financieros dictaminados.",
-      priorityAction:
-        "Revisión de políticas contables NIIF y automatización de cierres.",
-      estimatedImpact:
-        "Información financiera con estándar institucional para juntas e inversionistas.",
-    },
-    "Revisoría Fiscal": {
-      serviceMapped: "Auditoría, Revisoría Fiscal y Laboral",
-      headline:
-        "Revisoría Fiscal Estatutaria de Alto Rigor y Dictamen Ejecutivo",
-      strategy:
-        "Ejercicio integral de Revisoría Fiscal bajo Normas Internacionales de Auditoría (NIA), supervisión continua de control interno, cumplimiento SARLAFT/PTEE (si aplica) y auditoría UGPP.",
-      priorityAction: "Plan anual de auditoría basado en riesgos críticos del sector.",
-      estimatedImpact:
-        "Máximo respaldo institucional, confianza bancaria y blindaje corporativo.",
-    },
+  {
+    id: "ugpp",
+    question: "¿Han auditado su estructura de nómina, bonificaciones y aportes frente a criterios UGPP?",
+    options: [
+      { label: "Sí, está revisada y documentada legalmente", score: 2 },
+      { label: "Parcialmente, tenemos dudas con pagos no salariales", score: 1 },
+      { label: "Nunca se ha realizado una auditoría laboral/UGPP", score: 0 },
+    ],
   },
-};
+];
 
-interface FiscalHealthDiagnosticProps {
-  onApplyDiagnostic: (payload: { service: string; details: string }) => void;
-}
+export function FiscalHealthDiagnostic({ onSelectResult }: DiagnosticProps) {
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [submitted, setSubmitted] = useState(false);
 
-export const FiscalHealthDiagnostic: React.FC<FiscalHealthDiagnosticProps> = ({
-  onApplyDiagnostic,
-}) => {
-  const [size, setSize] = useState<CompanySize>("Pequeña Empresa");
-  const [need, setNeed] = useState<PrimaryNeed>("Optimización Tributaria");
+  const totalQuestions = questions.length;
+  const answeredCount = Object.keys(answers).length;
+  const totalScore = Object.values(answers).reduce((acc, v) => acc + v, 0);
 
-  const result = MATRIX[size][need];
-
-  const handleTransferToForm = () => {
-    const prefilledSummary = `[Diagnóstico Interactivo TSV] Tamaño de empresa: ${size} | Prioridad: ${need}. Requiero iniciar con: ${result.priorityAction}`;
-    onApplyDiagnostic({
-      service: result.serviceMapped,
-      details: prefilledSummary,
-    });
+  const handleSelect = (qId: string, score: number) => {
+    setAnswers((prev) => ({ ...prev, [qId]: score }));
+    setSubmitted(false);
   };
 
-  return (
-    <section
-      id="diagnostico-interactivo"
-      className="py-24 sm:py-28 bg-tsv-purple text-white relative overflow-hidden architectural-grid"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/4 w-96 h-96 rounded-full bg-tsv-cyan/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 right-1/4 w-96 h-96 rounded-full bg-tsv-gold/10 blur-3xl"
-      />
+  const getDiagnosis = () => {
+    if (totalScore >= 5) {
+      return {
+        level: "Blindaje Alto — Optimización Estratégica",
+        badge: "ESTRUCTURA SÓLIDA",
+        color: "text-emerald-700 bg-emerald-50 border-emerald-200",
+        advice:
+          "Su empresa mantiene buenas prácticas de cumplimiento. El siguiente paso es implementar planeación tributaria avanzada y auditoría preventiva para maximizar rentabilidad.",
+      };
+    }
+    if (totalScore >= 3) {
+      return {
+        level: "Exposición Moderada — Requiere Revisión Preventiva",
+        badge: "ATENCIÓN RECOMENDADA",
+        color: "text-[#093E67] bg-[#EBF6FC] border-[#0096D6]/40",
+        advice:
+          "Existen brechas operativas en cierres periódicos o planeación fiscal que pueden generar sobrecostos tributarios o contingencias ante DIAN / UGPP.",
+      };
+    }
+    return {
+      level: "Riesgo Fiscal Elevado — Intervención Prioritaria",
+      badge: "ACCIÓN INMEDIATA",
+      color: "text-amber-800 bg-amber-50 border-amber-300",
+      advice:
+        "Recomendamos una auditoría diagnóstica inmediata para depurar saldos contables, regularizar obligaciones tributarias y proteger el patrimonio societario.",
+    };
+  };
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tsv-amethyst border border-tsv-gold/40 text-tsv-gold text-xs font-bold uppercase tracking-[0.18em] mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Herramienta Ejecutiva TSV</span>
-          </div>
-          <h2 className="font-serif text-4xl sm:text-5xl font-semibold tracking-[-0.02em] leading-[1.1]">
-            Diagnóstico Rápido de{" "}
-            <span className="italic font-normal text-tsv-gold">
-              Salud Fiscal y Contable
-            </span>
+  const diagnosis = getDiagnosis();
+
+  return (
+    <section id="diagnostico" className="py-24 bg-white">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="inline-block text-xs font-extrabold tracking-[0.22em] uppercase text-[#0096D6] mb-3">
+            Herramienta Ejecutiva TSV
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#093E67] mb-3">
+            Diagnóstico Rápido de Salud Fiscal &amp; Contable
           </h2>
-          <p className="text-slate-300 mt-4 text-base sm:text-lg leading-relaxed">
-            Configure el perfil de su organización para obtener una hoja de ruta
-            preliminar diseñada por nuestros socios y transferirla directamente a
-            su solicitud de consultoría.
+          <p className="text-slate-600 text-sm sm:text-base">
+            Evalúe en 30 segundos el nivel de blindaje tributario de su empresa en Colombia.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-5 rounded-3xl bg-tsv-amethyst/75 border border-tsv-gold/30 p-7 sm:p-9 backdrop-blur-md flex flex-col justify-between gap-8">
-            <div>
-              <div className="mb-8">
-                <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-tsv-gold mb-4">
-                  <Building2 className="w-4 h-4 text-tsv-cyanLight" />
-                  1. Escala de su Organización
-                </label>
-                <div className="grid grid-cols-1 gap-2.5">
-                  {(
-                    [
-                      "Microempresa",
-                      "Pequeña Empresa",
-                      "Mediana Empresa",
-                    ] as CompanySize[]
-                  ).map((item) => {
-                    const active = size === item;
+        <div className="bg-[#F6F3EE] border border-[#093E67]/12 rounded-2xl p-6 sm:p-10 shadow-sm">
+          <div className="space-y-8">
+            {questions.map((q, idx) => (
+              <div key={q.id} className="bg-white rounded-xl p-6 border border-[#093E67]/10">
+                <div className="text-xs font-extrabold tracking-widest uppercase text-[#0096D6] mb-1.5">
+                  Indicador 0{idx + 1}
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-[#093E67] mb-4">
+                  {q.question}
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {q.options.map((opt) => {
+                    const selected = answers[q.id] === opt.score;
                     return (
                       <button
-                        key={item}
+                        key={opt.label}
                         type="button"
-                        onClick={() => setSize(item)}
-                        className={`flex items-center justify-between px-4 py-3.5 rounded-xl border text-left text-sm font-semibold transition-all ${
-                          active
-                            ? "bg-tsv-purple border-tsv-cyanLight text-white shadow-md"
-                            : "bg-tsv-purple/40 border-white/10 text-slate-300 hover:border-tsv-gold/40"
+                        onClick={() => handleSelect(q.id, opt.score)}
+                        className={`text-left p-4 rounded-xl border text-xs sm:text-sm font-medium transition-all ${
+                          selected
+                            ? "bg-[#0096D6] text-white border-[#0096D6] shadow-sm font-semibold"
+                            : "bg-slate-50/70 text-[#093E67] border-slate-200 hover:border-[#0096D6]/60 hover:bg-white"
                         }`}
                       >
-                        <span>{item}</span>
-                        {active && (
-                          <Check className="w-4 h-4 text-tsv-cyanLight" />
-                        )}
+                        {opt.label}
                       </button>
                     );
                   })}
                 </div>
               </div>
-
-              <div>
-                <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-tsv-gold mb-4">
-                  <Target className="w-4 h-4 text-tsv-cyanLight" />
-                  2. Prioridad Estratégica Actual
-                </label>
-                <div className="grid grid-cols-1 gap-2.5">
-                  {(
-                    [
-                      "Optimización Tributaria",
-                      "Orden Contable",
-                      "Revisoría Fiscal",
-                    ] as PrimaryNeed[]
-                  ).map((item) => {
-                    const active = need === item;
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setNeed(item)}
-                        className={`flex items-center justify-between px-4 py-3.5 rounded-xl border text-left text-sm font-semibold transition-all ${
-                          active
-                            ? "bg-tsv-purple border-tsv-gold text-tsv-goldLight shadow-md"
-                            : "bg-tsv-purple/40 border-white/10 text-slate-300 hover:border-tsv-gold/40"
-                        }`}
-                      >
-                        <span>{item}</span>
-                        {active && <Check className="w-4 h-4 text-tsv-gold" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <p className="text-[11px] text-slate-400 leading-relaxed border-t border-white/10 pt-4">
-              * Clasificación referencial conforme a criterios empresariales
-              colombianos (Decreto 957 de 2019).
-            </p>
+            ))}
           </div>
 
-          <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[#230E3D] to-[#140724] border border-tsv-gold/50 p-8 sm:p-11 shadow-luxury-dark flex flex-col justify-between">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-6 border-b border-tsv-gold/20">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-tsv-cyanLight">
-                  Dictamen Preliminar TSV
-                </span>
-                <span className="px-3 py-1 rounded-full bg-tsv-gold/15 border border-tsv-gold/40 text-tsv-gold text-xs font-semibold">
-                  {size} • {need}
-                </span>
-              </div>
-
-              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-white mt-6 leading-snug">
-                {result.headline}
-              </h3>
-
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mt-4">
-                {result.strategy}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-                <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-                  <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-tsv-gold mb-1.5">
-                    Acción Prioritaria (Día 1)
-                  </span>
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                    {result.priorityAction}
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-white/[0.04] border border-tsv-cyan/30 p-4">
-                  <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-tsv-cyanLight mb-1.5">
-                    Impacto Esperado
-                  </span>
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                    {result.estimatedImpact}
-                  </p>
-                </div>
-              </div>
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span className="text-xs font-semibold text-slate-500">
+              Progreso: {answeredCount} de {totalQuestions} indicadores evaluados
+            </span>
+            <div className="flex items-center gap-3 w-full sm:w-auto">
+              {answeredCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAnswers({});
+                    setSubmitted(false);
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-[#093E67]"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Reiniciar
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={answeredCount < totalQuestions}
+                onClick={() => setSubmitted(true)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#093E67] disabled:bg-slate-300 hover:bg-[#0096D6] text-white text-xs font-bold tracking-[0.14em] uppercase px-7 py-3.5 rounded-xl transition-colors"
+              >
+                Ver Resultado del Diagnóstico
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
+          </div>
 
-            <div className="mt-9 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <span className="block text-[11px] uppercase tracking-widest text-slate-400">
-                  Área Asignada
-                </span>
-                <span className="text-sm font-bold text-white">
-                  {result.serviceMapped}
-                </span>
+          {submitted && (
+            <div className={`mt-8 p-6 rounded-xl border ${diagnosis.color}`}>
+              <div className="flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase mb-2">
+                {totalScore >= 5 ? (
+                  <CheckCircle2 className="w-4 h-4" />
+                ) : (
+                  <AlertTriangle className="w-4 h-4" />
+                )}
+                {diagnosis.badge} ({totalScore}/6 PUNTOS)
               </div>
-
+              <h4 className="font-serif text-2xl font-bold mb-2">{diagnosis.level}</h4>
+              <p className="text-sm leading-relaxed mb-5">{diagnosis.advice}</p>
               <a
                 href="#contacto"
-                onClick={handleTransferToForm}
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-tsv-gold to-[#DFC286] px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-tsv-purple shadow-lg hover:brightness-105 transition-all"
+                onClick={() =>
+                  onSelectResult(
+                    `Resultado Test Fiscal TSV (${totalScore}/6 pts): ${diagnosis.level}. Solicito revisión con un socio.`
+                  )
+                }
+                className="inline-flex items-center gap-2 bg-[#0096D6] hover:bg-[#093E67] text-white text-xs font-bold tracking-widest uppercase px-5 py-3 rounded-lg transition-colors"
               >
-                Autocompletar Solicitud con este Diagnóstico
+                Enviar diagnóstico y agendar sesión
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
   );
-};
+}
