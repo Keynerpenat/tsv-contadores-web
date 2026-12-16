@@ -161,14 +161,14 @@ export default function NosotrosPage() {
               </p>
               <div className="flex flex-col gap-3">
                 <Link
-                  href="/agenda"
+                  href="/#agenda"
                   className="inline-flex items-center justify-center gap-2 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.14em] uppercase px-6 py-3.5 rounded-xl transition-colors"
                 >
                   <Calendar className="w-4 h-4" />
                   Agendar asesoría
                 </Link>
                 <Link
-                  href="/servicios"
+                  href="/#servicios"
                   className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#EBF7FD] text-[#07375C] border border-[#07375C]/15 font-display text-xs font-medium tracking-[0.14em] uppercase px-6 py-3 rounded-xl transition-colors"
                 >
                   Ver áreas de práctica

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "@fontsource-variable/outfit";
 import "@fontsource-variable/plus-jakarta-sans";
 import { AssistantWidget } from "@/components/AssistantWidget";
-import { Reveal } from "@/components/Reveal";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,7 +20,6 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-[#EAF1F7] text-[#07375C] overflow-x-hidden">
         {children}
         <AssistantWidget />
-        <Reveal />
       </body>
     </html>
   );

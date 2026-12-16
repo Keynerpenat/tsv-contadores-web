@@ -40,7 +40,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
     setStatus("sending");
     try {
       await submitInquiry({
-        _subject: "Nueva consulta TSV",
+        _subject: `Nueva Consulta Ejecutiva TSV — ${company || name}`,
         Nombre: name.trim(), Empresa: company.trim(), Correo: email.trim(),
         Telefono: phone.trim(), Ciudad: city, Servicio: service, Mensaje: message.trim(),
         Autorizacion: "Sí",
@@ -99,12 +99,12 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     WhatsApp Ejecutivo Directo
                   </div>
                   <a
-                    href="https://wa.me/573013546932?text=Hola%20TSV%20Contadores%20P%C3%BAblicos,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa."
+                    href="https://wa.me/573007128788?text=Hola%20TSV%20Contadores%20P%C3%BAblicos,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm font-semibold text-[#00A3E0] hover:underline mt-0.5 inline-block"
                   >
-                    +57 301 3546932
+                    +57 300 7128788
                   </a>
                 </div>
               </div>
@@ -164,10 +164,10 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-display text-2xl font-normal text-[#07375C]">
-                  Solicitud enviada
+                  Solicitud Enviada Correctamente
                 </h3>
                 <p className="text-[#2B4C65] text-sm max-w-md mx-auto">
-                  El servicio de envío aceptó tu solicitud. El equipo de TSV podrá ponerse en contacto contigo una vez la revise.
+                  Un socio de <strong>TSV — Thomas Santoya Contadores Públicos S.A.S.</strong> revisará su requerimiento y se pondrá en contacto a la brevedad.
                 </p>
                 <button
                   type="button"
@@ -291,11 +291,15 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     className="mt-0.5 rounded border-slate-300 text-[#00A3E0] focus:ring-[#00A3E0]"
                   />
                   <span>
-                    Autorizo a TSV a utilizar estos datos para responder mi consulta mediante FormSubmit y el correo de contacto. No incluyas información financiera sensible.
+                    Autorizo a TSV a utilizar mis datos para responder esta consulta mediante FormSubmit y el correo de contacto. No incluyas información financiera sensible.
                   </span>
                 </label>
 
-                {status === "error" && <p role="alert" className="text-sm text-red-800 bg-red-50 p-3 rounded-lg">No pudimos confirmar el envío. Tus datos se conservan; intenta nuevamente o <a className="underline" href="https://wa.me/573013546932" target="_blank" rel="noopener noreferrer">escríbenos por WhatsApp</a>.</p>}
+                {status === "error" && (
+                  <p role="alert" className="text-xs text-red-800 bg-red-50 p-3 rounded-xl">
+                    No pudimos confirmar el envío. Tus datos se conservan; vuelve a intentar o <a className="underline" href="https://wa.me/573007128788" target="_blank" rel="noopener noreferrer">escríbenos por WhatsApp</a>.
+                  </p>
+                )}
                 <button
                   type="submit"
                   disabled={status === "sending"}

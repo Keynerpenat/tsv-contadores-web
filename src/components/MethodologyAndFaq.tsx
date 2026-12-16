@@ -42,7 +42,7 @@ const faqs = [
   },
   {
     q: "¿Cómo funciona la primera asesoría?",
-    a: "Puedes solicitar una asesoría en la página Agenda eligiendo servicio, modalidad, fecha y hora de preferencia. El equipo confirma la disponibilidad antes de la sesión.",
+    a: "Puedes reservar tu espacio en la sección Agenda de esta página eligiendo el servicio, modalidad (virtual o presencial), fecha y hora. En esa sesión revisamos tu situación actual y definimos los siguientes pasos.",
   },
   {
     q: "¿Qué información debo tener a la mano para la consulta?",
@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: "¿Puedo reprogramar o cancelar una cita agendada?",
-    a: "Sí. Si necesitas cambiar la fecha o modalidad de tu asesoría, puedes escribirnos directamente a nuestro WhatsApp ejecutivo (+57 301 3546932) o correo institucional con anticipación.",
+    a: "Sí. Si necesitas cambiar la fecha o modalidad de tu asesoría, puedes escribirnos directamente a nuestro WhatsApp ejecutivo (+57 300 7128788) o correo institucional con anticipación.",
   },
 ];
 

@@ -1,31 +1,118 @@
+"use client";
+
+import React from "react";
 import Link from "next/link";
-import { FileSpreadsheet, ShieldCheck, TrendingUp, Scale, ArrowUpRight, ArrowRight } from "lucide-react";
+import {
+  FileSpreadsheet,
+  ShieldCheck,
+  TrendingUp,
+  Scale,
+  ArrowUpRight,
+  Calendar,
+} from "lucide-react";
 import { SERVICES_DATA } from "@/data/servicesData";
 
-const icons = [FileSpreadsheet, ShieldCheck, Scale, TrendingUp];
-export function PracticeAreas({compact = false}: {compact?: boolean}) {
-  const Heading = compact ? "h2" : "h1";
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  "01": FileSpreadsheet,
+  "02": ShieldCheck,
+  "03": Scale,
+  "04": TrendingUp,
+};
+
+interface PracticeAreasProps {
+  onSelectServiceForBooking?: (serviceTitle: string) => void;
+}
+
+export function PracticeAreas({ onSelectServiceForBooking }: PracticeAreasProps) {
   return (
-    <section id="servicios" className="bg-[#F4EFE6] py-16 lg:py-24 border-y border-[#07375C]/10">
-      <div data-reveal className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
-        <div className="lg:col-span-5 lg:self-start">
-          <Heading className="font-display text-4xl sm:text-5xl font-light leading-[1.12] tracking-tight">Experticia para cada etapa <span className="text-[#008AC2]">de tu empresa.</span></Heading>
-          <p className="mt-5 text-[#2B4C65] text-base sm:text-lg leading-relaxed max-w-md">Cuatro áreas de práctica que integran contabilidad, control, gestión tributaria y estrategia financiera.</p>
-          {compact && <Link href="/servicios" className="mt-7 inline-flex gap-2 items-center text-[#0076A6] font-medium hover:text-[#07375C]">Ver todos los servicios <ArrowRight size={18}/></Link>}
+    <section id="servicios" className="py-24 bg-[#F4EFE6] border-y border-[#07375C]/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+          <div>
+            <span className="inline-block font-display text-xs font-medium tracking-[0.22em] uppercase text-[#00A3E0] mb-3">
+              Áreas de Práctica Especializada
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl font-light text-[#07375C] leading-[1.14] tracking-tight">
+              Soluciones integrales para{" "}
+              <span className="font-normal text-[#00A3E0]">blindar y escalar</span> su empresa.
+            </h2>
+          </div>
+          <p className="text-[#2B4C65] max-w-md text-base leading-relaxed">
+            Acompañamos a gerentes, juntas directivas y empresarios en cada etapa de crecimiento con rigor técnico y cercanía ejecutiva.
+          </p>
         </div>
-        <div className="lg:col-span-7 border-y divide-y divide-[#07375C]/15 border-[#07375C]/15">
-          {SERVICES_DATA.map((s,i) => {
-            const Icon = icons[i];
-            return <article key={s.slug} className="group py-6 sm:py-7 transition-colors">
-              <Link href={`/servicios/${s.slug}`} className="grid grid-cols-[auto_1fr_auto] items-start gap-4 sm:gap-5">
-                <Icon className="mt-1 text-[#008AC2]" strokeWidth={1.5} size={26}/>
-                <div><h3 className="font-display text-xl sm:text-2xl font-normal group-hover:text-[#0076A6] transition-colors">{s.title}</h3><p className="text-sm sm:text-base mt-2 text-[#2B4C65] leading-relaxed">{s.desc}</p>
-                  {!compact && <p className="text-sm text-[#2B4C65] mt-3">{s.targetClient}</p>}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+          {SERVICES_DATA.map((srv) => {
+            const Icon = iconMap[srv.code] || FileSpreadsheet;
+            return (
+              <div
+                key={srv.code}
+                className="group bg-white rounded-2xl p-8 sm:p-9 border border-[#07375C]/10 hover:border-[#00A3E0] transition-all duration-300 shadow-xs hover:shadow-md flex flex-col justify-between relative overflow-hidden"
+              >
+                <div className="absolute top-0 left-0 right-0 h-1 bg-[#00A3E0] opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-11 h-11 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center group-hover:bg-[#00A3E0] group-hover:text-white transition-colors">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="font-display text-xs font-medium tracking-[0.22em] text-[#07375C]/45">
+                      PILAR {srv.code}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-2xl font-normal text-[#07375C] mb-3">
+                    {srv.title}
+                  </h3>
+                  <p className="text-[#2B4C65] text-sm leading-relaxed mb-5">
+                    {srv.desc}
+                  </p>
+
+                  <div className="mb-5">
+                    <div className="text-[11px] font-display font-semibold uppercase tracking-wider text-[#07375C]/70 mb-2">
+                      Dirigido a:
+                    </div>
+                    <p className="text-xs text-[#2B4C65] leading-relaxed">
+                      {srv.targetClient}
+                    </p>
+                  </div>
                 </div>
-                <ArrowUpRight size={20} className="mt-1 text-[#008AC2] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"/>
-              </Link>
-              {!compact && <Link href={`/agenda?servicio=${encodeURIComponent(s.shortTitle)}`} className="ml-[42px] sm:ml-[46px] mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#0076A6] hover:text-[#07375C]">Solicitar asesoría <ArrowRight size={15}/></Link>}
-            </article>
+
+                <div>
+                  <div className="border-t border-[#F4EFE6] pt-4 mb-6 space-y-2">
+                    {srv.scope.slice(0, 3).map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-center gap-2.5 text-xs font-medium text-[#07375C]"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00A3E0] shrink-0" />
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F4EFE6]">
+                    <Link
+                      href={`/servicios/${srv.slug}`}
+                      className="inline-flex items-center gap-1.5 font-display text-xs font-medium tracking-[0.14em] uppercase text-[#07375C] hover:text-[#00A3E0] transition-colors py-2"
+                    >
+                      Conocer más
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+
+                    <a
+                      href="#agenda"
+                      onClick={() => onSelectServiceForBooking?.(srv.shortTitle)}
+                      className="inline-flex items-center gap-1.5 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.12em] uppercase px-4 py-2.5 rounded-xl transition-colors"
+                    >
+                      <Calendar className="w-3.5 h-3.5" />
+                      Agendar asesoría
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
           })}
         </div>
       </div>

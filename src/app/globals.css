@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { --font-outfit: "Outfit Variable"; --font-jakarta: "Plus Jakarta Sans Variable"; }
-
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -35,44 +33,33 @@
     0 10px 24px -10px rgba(0, 163, 224, 0.18);
 }
 
-/* V15: brand-first visual rhythm; the logo is never recreated as text. */
-html { scroll-padding-top: 158px; }
-::selection { background: #00a3e02b; color: #07375c; }
-:focus-visible { outline: 2px solid #008ac2; outline-offset: 4px; }
-.tsv-logo { position: relative; overflow: hidden; background: #fefefe; flex-shrink: 0; }
-.tsv-logo img { display: block; width: 100%; height: auto; }
-.tsv-logo--nav { width: 145px; height: 87px; border-radius: 0; }
-.tsv-logo--nav img { transform: translateY(-14%); }
-.tsv-logo--small { width: 188px; height: 116px; border-radius: 10px; }
-.tsv-logo--small img { transform: translateY(-11%); }
-.tsv-logo--large { width: min(100%, 238px); height: 150px; border-radius: 16px; }
-.tsv-logo--large img { transform: translateY(-12%); }
-.tsv-navlink { font-size: .88rem; font-weight: 500; white-space: nowrap; position: relative; padding: 14px 0; }
-.tsv-navlink::after { content: ""; height: 2px; position: absolute; inset: auto 0 6px; background: #00a3e0; transform: scaleX(0); transform-origin: left; transition: transform 230ms ease; }
-.tsv-navlink:hover::after, .tsv-navlink[aria-current="page"]::after { transform: scaleX(1); }
-.tsv-action { transition: background-color 240ms ease, color 240ms ease, box-shadow 240ms ease, transform 240ms ease; }
-.tsv-action:hover { transform: translateY(-2px); }
-.tsv-pop { animation: tsv-pop 240ms cubic-bezier(.2,.8,.2,1) both; }
-.tsv-hero-in { animation: tsv-hero-in 700ms cubic-bezier(.2,.7,.2,1) both; }
-.tsv-hero-card { animation: tsv-hero-in 800ms 110ms cubic-bezier(.2,.7,.2,1) both; }
-.tsv-hero-sweep { background: linear-gradient(120deg, transparent 20%, #ffffff12 48%, transparent 76%); transform: translateX(-120%); transition: transform 950ms cubic-bezier(.2,.7,.2,1); pointer-events: none; }
-.tsv-hero-card:hover .tsv-hero-sweep { transform: translateX(120%); }
-.tsv-revealed { animation: tsv-reveal 600ms cubic-bezier(.2,.7,.2,1) both; }
-.tsv-page { animation: tsv-reveal 420ms ease both; }
-.tsv-resource-row { transition: background 250ms ease, padding 250ms ease; }
-.tsv-resource-row:hover { background: #ebf7fd; }
-.tsv-resource-row svg { transition: transform 250ms ease; }
-.tsv-resource-row:hover svg { transform: translate(3px,-3px); }
-@keyframes tsv-pop { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes tsv-hero-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes tsv-reveal { from { opacity: .8; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@media (min-width: 640px) { .tsv-logo--nav { width: 175px; height: 106px; } }
-@media (max-width: 639px) {
-  html { scroll-padding-top: 132px; }
-  section.py-24 { padding-top: 3.75rem; padding-bottom: 3.75rem; }
-  section.py-20 { padding-top: 3.25rem; padding-bottom: 3.25rem; }
-  input:not([type="checkbox"]), textarea, select { font-size: 16px !important; }
+
+/* Same V14 typefaces, local delivery for predictable builds. */
+:root {
+  --font-outfit: "Outfit Variable";
+  --font-jakarta: "Plus Jakarta Sans Variable";
+}
+html { scroll-padding-top: 116px; }
+.tsv-menu-enter { animation: tsv-menu-enter 180ms ease-out both; }
+@keyframes tsv-menu-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tsv-institutional-card { transition: box-shadow 280ms ease; }
+@media (hover: hover) {
+  .tsv-institutional-card:hover { box-shadow: 0 24px 48px -16px rgba(7,55,92,.42); }
+}
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid #00A3E0;
+  outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Crop only the empty border of the supplied PNG visually; layout/asset remain unchanged. */
+.tsv-brand-symbol img { transform: scale(2.15); }
+.tsv-institutional-card {
+  background-image: linear-gradient(135deg, rgba(7,55,92,.46), rgba(7,55,92,.35)), linear-gradient(135deg, #00A3E0 0%, #008AC2 50%, #07375C 100%);
 }

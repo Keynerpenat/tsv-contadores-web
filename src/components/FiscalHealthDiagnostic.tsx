@@ -53,28 +53,28 @@ export function FiscalHealthDiagnostic({ onSelectResult }: DiagnosticProps) {
   const getDiagnosis = () => {
     if (totalScore >= 5) {
       return {
-        level: "Prácticas declaradas favorables",
+        level: "Blindaje Alto — Optimización Estratégica",
         badge: "ESTRUCTURA SÓLIDA",
         color: "text-emerald-800 bg-emerald-50 border-emerald-200",
         advice:
-          "Tus respuestas sugieren procesos organizados. Conviene verificar documentación y controles con un profesional.",
+          "Su empresa mantiene buenas prácticas de cumplimiento. El siguiente paso es implementar planeación tributaria avanzada y auditoría preventiva para maximizar rentabilidad.",
       };
     }
     if (totalScore >= 3) {
       return {
-        level: "Revisión preventiva recomendada",
+        level: "Exposición Moderada — Requiere Revisión Preventiva",
         badge: "ATENCIÓN RECOMENDADA",
         color: "text-[#07375C] bg-[#EBF7FD] border-[#00A3E0]/40",
         advice:
-          "Tus respuestas señalan aspectos que vale la pena revisar con un especialista, sin asumir incumplimientos.",
+          "Existen brechas operativas en cierres periódicos o planeación fiscal que pueden generar sobrecostos tributarios o contingencias ante DIAN / UGPP.",
       };
     }
     return {
-      level: "Prioridad de revisión",
+      level: "Riesgo Fiscal Elevado — Intervención Prioritaria",
       badge: "ACCIÓN INMEDIATA",
       color: "text-amber-900 bg-amber-50 border-amber-300",
       advice:
-        "Recomendamos una consulta profesional para conocer el contexto y definir los siguientes pasos.",
+        "Recomendamos una auditoría diagnóstica inmediata para depurar saldos contables, regularizar obligaciones tributarias y proteger el patrimonio societario.",
     };
   };
 
@@ -91,7 +91,7 @@ export function FiscalHealthDiagnostic({ onSelectResult }: DiagnosticProps) {
             Diagnóstico Rápido de <span className="font-normal">Salud Fiscal &amp; Contable</span>
           </h2>
           <p className="text-[#2B4C65] text-sm sm:text-base">
-            Responde tres preguntas para identificar prioridades de revisión. Es una orientación, no una evaluación profesional.
+            Evalúe en 30 segundos el nivel de blindaje tributario de su empresa en Colombia.
           </p>
         </div>
 
@@ -179,7 +179,7 @@ export function FiscalHealthDiagnostic({ onSelectResult }: DiagnosticProps) {
                 }
                 className="inline-flex items-center gap-2 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-widest uppercase px-5 py-3 rounded-xl transition-colors"
               >
-                Preparar consulta con el resultado
+                Enviar diagnóstico y agendar sesión
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>

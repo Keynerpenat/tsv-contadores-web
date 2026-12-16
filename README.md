@@ -1,70 +1,58 @@
-# TSV · Thomas Santoya Contadores Públicos S.A.S.
-## Versión 15.0 · Plataforma corporativa
+# TSV Contadores · V16 (continuidad visual V14)
 
-Evolución de la V14, conservando su dirección visual azul petróleo, cian y tonos
-neutros, con el logotipo e isotipo TSV aprobados y suministrados por el cliente.
+Esta versión se reconstruyó directamente a partir del ZIP V14, no de V15.
+Conserva las dimensiones, tipografía, paleta, iconos, composición, secciones,
+navegación de escritorio, menú hamburguesa y logotipo compacto de la V14.
 
-### Instalación
-Requisitos: Node.js 20 o 22 y npm.
+## Cambios solicitados
+- Barra superior original con indicador de atención en horario colombiano
+  (lunes a viernes, 08:00–18:00; horario habitual, no incluye festivos).
+  Se eliminó exclusivamente el reloj COT en vivo.
+- Datos públicos según la captura del cliente: +57 300 712 8788,
+  tsvcontadorespublicossas2@gmail.com, @tsvcontadorespublicos.
+- Cuadro institucional: degradado azul cian/petróleo y base beige, sin
+  agrandar el logotipo, los tamaños de texto, las tarjetas ni la cabecera.
+- Se conserva el símbolo original de V14, así como la composición del
+  nombre y sus dos variantes cromáticas. Incluye los archivos WEBP aprobados
+  y el favicon ICO suministrado. Solo el margen interno blanco del isotipo
+  se recorta visualmente mediante CSS, sin modificar sus píxeles ni el
+  recuadro de 40 px de la cabecera.
+- Microtransiciones del menú y del cuadro institucional, foco visible y
+  soporte a preferencias de movimiento reducido. En pantallas inferiores
+  a 360 px se corrigen desbordamientos de la agenda y tarjetas; entre
+  1024 y 1149 px se mantiene el menú hamburguesa.
+- Se conserva toda la estructura de V14: portada, página de firma, cuatro
+  páginas de servicio, agenda, diagnóstico, preguntas frecuentes, actualidad
+  y contacto. Las secciones de inicio permanecen en sus posiciones.
+- Se corrige el asistente en pantallas estrechas y se evita superponer otro
+  botón flotante en las páginas interiores.
+- FormSubmit: validación de respuesta, gestión de errores y copia al correo
+  de la firma. Los datos se mantienen ante un error.
+- Agenda: calcula fecha según Colombia y pide una franja. No confirma
+  disponibilidad real. La cita queda pendiente de confirmación humana.
+
+## Instalar y desplegar
+Requisitos: Node.js 20/22 y npm.
 
 ```bash
 npm ci
 npm run dev
-```
-
-Para verificar producción:
-
-```bash
 npm run typecheck
 npm run build
 npm run start
 ```
 
-En Vercel, importar el repositorio completo como proyecto Next.js. No se
-necesita modificar el directorio raíz ni configurar variables de entorno para
-visualizar la plataforma. Los correos requieren activación/verificación de
-FormSubmit. Para usar un dominio propio, asociarlo al proyecto en Vercel y
-configurar los registros DNS indicados por el proveedor. No tocar los registros
-MX del correo existente.
+En Vercel, importar el proyecto Next.js completo. Se conservan las familias
+Outfit y Plus Jakarta Sans originales mediante Fontsource local, lo cual
+evita descargar fuentes durante el build. Next.js se actualizó dentro de
+la rama 14 para conservar compatibilidad.
 
-### Arquitectura
-- `/`: portada institucional, prácticas, cobertura, diagnóstico, actualidad, CTA.
-- `/nosotros`: filosofía y equipo institucional.
-- `/servicios`: catálogo y cuatro páginas individuales de práctica.
-- `/agenda`: solicitud de fecha y hora preferida (hora de Colombia).
-- `/diagnostico`: evaluación orientativa de tres preguntas y formulario precargado.
-- `/actualidad`: tres artículos de orientación editorial y páginas de lectura.
-- `/contacto`: atención, consulta y canales directos.
-- `/conecta`: enlace corporativo para la biografía de Instagram.
-- Asistente TSV: respuestas predefinidas y navegación a canales. No requiere
-  API de IA. No lee mensajes de Instagram ni sustituye atención profesional.
-
-### Diseño y recursos
-- Next.js App Router, TypeScript, Tailwind y Lucide React.
-- Outfit y Plus Jakarta Sans, variables y alojadas localmente mediante
-  Fontsource; se conserva la estética tipográfica V14.
-- `public/brand/logo-tsv.webp`: logo aprobado.
-- `public/brand/isotipo-tsv.webp`: símbolo aprobado.
-- `src/app/favicon.ico`: icono ICO suministrado.
-- Animaciones de entrada, transiciones de interacción, tarjetas y revelado
-  progresivo; la preferencia del usuario de movimiento reducido se respeta.
-- El cuadro institucional usa el degradado #00A3E0 → #008AC2 → #07375C,
-  base inclinada beige y placa blanca para el logo.
-
-### Configuración antes de salir a producción
-Se conserva WhatsApp e Instagram de la V14: +57 301 354 6932 y
-@tsvcontadorespublicos. Confirmarlos con el cliente, ya que las versiones
-anteriores tenían referencias diferentes. El correo mostrado es
-tsvcontadorespublicossas2@gmail.com (según el brief).
-En `src/components/submitInquiry.ts` el destino de FormSubmit es
-keynerpenatorres@gmail.com para monitoreo; `CORREO_EMPRESA` añade la copia
-solicitada. El servicio debe activarse con la confirmación de titularidad del
-destinatario y comprobarse recepción real antes de publicar. No se envían
-correos reales durante las pruebas de desarrollo. Las solicitudes se muestran
-como enviadas solo tras una respuesta de aceptación del proveedor.
-La agenda permite solicitar una franja; no verifica disponibilidad real, no
-sincroniza calendarios externos y no confirma automáticamente citas.
-Los datos del asistente y contenidos editoriales son orientativos: revisar
-textos, horarios, contactos y aprobar política de tratamiento de datos con TSV.
-No exponer información financiera sensible en los formularios.
-No se ha publicado ni conectado a cuentas externas.
+## Antes de producción
+Correo de pruebas/monitoreo: keynerpenatorres@gmail.com.
+Copia al correo de la firma: CORREO_EMPRESA en
+`src/components/submitInquiry.ts`. Es necesario activar FormSubmit y
+comprobar la recepción real (en desarrollo se simulan las respuestas).
+La agenda no integra un calendario externo; el asistente emplea
+respuestas predefinidas. No se conectaron cuentas externas ni se desplegó
+el proyecto. Verificar los horarios y política de tratamiento de datos
+con la firma antes de publicar.

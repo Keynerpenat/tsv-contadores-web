@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { X, Instagram, Clock, ArrowUpRight } from "lucide-react";
 
-const WHATSAPP_NUMBER = "573013546932";
+const WHATSAPP_NUMBER = "573007128788";
 const DEFAULT_MSG =
   "Hola, estoy interesado en conocer los servicios de TSV Contadores Públicos. Me gustaría recibir información sobre una asesoría.";
 const INSTAGRAM_URL = "https://www.instagram.com/tsvcontadorespublicos/";

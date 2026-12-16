@@ -16,7 +16,7 @@ const QUICK_PROMPTS = [
 ];
 
 const WHATSAPP_URL =
-  "https://wa.me/573013546932?text=" +
+  "https://wa.me/573007128788?text=" +
   encodeURIComponent(
     "Hola, estoy interesado en conocer los servicios de TSV Contadores Públicos. Me gustaría recibir información sobre una asesoría."
   );
@@ -25,7 +25,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/tsvcontadorespublicos/";
 function generateAssistantReply(input: string): string {
   const q = input.toLowerCase();
   if (q.includes("cita") || q.includes("agendar") || q.includes("whatsapp") || q.includes("correo")) {
-    return "Puedes agendar en la sección de Agenda eligiendo servicio, modalidad (Virtual o Presencial en Cartagena), fecha y hora. Envía una solicitud y el equipo confirmará la disponibilidad. También puedes compartir el resumen por WhatsApp.";
+    return "Puedes agendar en la sección de Agenda eligiendo servicio, modalidad (Virtual o Presencial en Cartagena), fecha y hora. Al enviar la solicitud, queda pendiente de confirmación por TSV. Puedes enviar también el resumen por WhatsApp (+57 300 712 8788).";
   }
   if (q.includes("cartagena") || q.includes("barranquilla") || q.includes("santa marta") || q.includes("fuera") || q.includes("cobertura")) {
     return "Nuestra sede principal está en Cartagena de Indias (Centro Banco Cafetero, Of. 602), con cobertura activa en Barranquilla, Santa Marta y asesoría contable, tributaria y financiera virtual en toda Colombia.";
@@ -47,10 +47,13 @@ export function AssistantWidget() {
     },
   ]);
 
-  const messageEnd = useRef<HTMLDivElement>(null);
-  useEffect(() => { messageEnd.current?.scrollIntoView({block:"nearest",behavior:"auto"}); }, [messages,chatOpen]);
-  useEffect(() => { const close = (e: KeyboardEvent) => {if(e.key==="Escape"){setChatOpen(false);setMenuOpen(false);}}; window.addEventListener("keydown",close);return ()=>window.removeEventListener("keydown",close); },[]);
-
+  const chatLog = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (chatOpen && chatLog.current) chatLog.current.scrollTop = chatLog.current.scrollHeight; }, [chatOpen, messages]);
+  useEffect(() => {
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") { setMenuOpen(false); setChatOpen(false); } };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
   const sendMessage = (textToSend: string) => {
     const trimmed = textToSend.trim();
     if (!trimmed) return;
@@ -64,9 +67,9 @@ export function AssistantWidget() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {chatOpen && (
-        <div className="w-[min(370px,calc(100vw-32px))] max-h-[calc(100dvh-100px)] tsv-pop rounded-2xl bg-white border border-[#07375C]/15 shadow-2xl overflow-hidden flex flex-col">
+        <div className="tsv-menu-enter w-[330px] sm:w-[370px] max-w-[calc(100vw-2.5rem)] max-h-[calc(100dvh-6.5rem)] rounded-2xl bg-white border border-[#07375C]/15 shadow-2xl overflow-hidden flex flex-col">
           <div className="bg-[#07375C] text-white px-4 py-3.5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-[#00A3E0]/20 border border-[#38BDF8]/40 flex items-center justify-center">
@@ -77,7 +80,7 @@ export function AssistantWidget() {
                   Asistente TSV Contable
                 </div>
                 <div className="text-[11px] text-sky-200/85">
-                  Orientación automática · No asesoría profesional
+                  Orientación rápida • Respuesta inmediata
                 </div>
               </div>
             </div>
@@ -91,7 +94,7 @@ export function AssistantWidget() {
             </button>
           </div>
 
-          <div role="log" aria-live="polite" className="p-3.5 min-h-0 flex-1 max-h-72 overflow-y-auto space-y-3 bg-[#F8FBFE] text-xs">
+          <div ref={chatLog} role="log" aria-live="polite" className="p-3.5 max-h-72 overflow-y-auto min-h-0 space-y-3 bg-[#F8FBFE] text-xs">
             {messages.map((m, i) => (
               <div
                 key={i}
@@ -105,7 +108,7 @@ export function AssistantWidget() {
               </div>
             ))}
 
-            {messages.length === 1 && <div className="pt-1 flex flex-wrap gap-1.5">
+            <div className="pt-1 flex flex-wrap gap-1.5">
               {QUICK_PROMPTS.map((qp) => (
                 <button
                   key={qp}
@@ -116,13 +119,12 @@ export function AssistantWidget() {
                   {qp}
                 </button>
               ))}
-            </div>}
-            <div ref={messageEnd} />
+            </div>
           </div>
 
           <div className="px-3.5 py-2 bg-[#F2F6FA] border-t border-[#07375C]/10 flex items-center justify-between gap-2 text-[11px]">
             <a
-              href="/agenda"
+              href="/#agenda"
               onClick={() => setChatOpen(false)}
               className="inline-flex items-center gap-1 font-display font-semibold uppercase text-[#07375C] hover:text-[#00A3E0]"
             >
@@ -150,8 +152,8 @@ export function AssistantWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              aria-label="Escribe tu consulta" maxLength={500} placeholder="Escribe tu consulta..."
-              className="flex-1 text-xs min-w-0 px-3 py-2 rounded-xl bg-[#F8FBFE] border border-slate-200 text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
+              placeholder="Escribe tu consulta..."
+              className="flex-1 min-w-0 text-xs px-3 py-2 rounded-xl bg-[#F8FBFE] border border-slate-200 text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
             />
             <button
               type="submit"
@@ -175,7 +177,7 @@ export function AssistantWidget() {
             className="inline-flex items-center gap-3 bg-white hover:bg-[#F8FBFE] text-[#07375C] border border-[#07375C]/15 pl-4 pr-2.5 py-2 rounded-full shadow-md transition-all"
           >
             <span className="font-display text-xs font-semibold tracking-wide">
-              Asistente virtual
+              Asistente Virtual (Chatbot)
             </span>
             <span className="w-9 h-9 rounded-full bg-[#07375C] text-[#38BDF8] flex items-center justify-center shrink-0">
               <MessageSquare className="w-4 h-4" />
