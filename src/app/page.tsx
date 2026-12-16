@@ -1,11 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { BrandLogo } from "@/components/BrandLogo";
 import { PracticeAreas } from "@/components/PracticeAreas";
+import { BookingSection } from "@/components/BookingSection";
 import { FiscalHealthDiagnostic } from "@/components/FiscalHealthDiagnostic";
+import { MethodologyAndFaq } from "@/components/MethodologyAndFaq";
 import { ContactForm } from "@/components/ContactForm";
+import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import {
   ArrowRight,
@@ -15,106 +19,97 @@ import {
   Building2,
   Award,
   Instagram,
-  Sparkles,
+  Calendar,
+  FileText,
 } from "lucide-react";
 
 export default function HomePage() {
   const [prefilledMessage, setPrefilledMessage] = useState("");
+  const [bookingService, setBookingService] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const srv = params.get("servicio");
+      if (srv) setBookingService(srv);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#07375C]">
       <Navbar />
 
-      {/* ==================== HERO CON PERSONALIDAD, CALIDEZ BEIGE Y AZUL TSV ==================== */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-24 hero-glow architectural-dots overflow-hidden">
+      {/* ==================== 3. HERO PRINCIPAL ==================== */}
+      <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-24 hero-glow architectural-dots overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#00A3E0]/35 text-[#07375C] font-display text-xs font-medium tracking-[0.16em] uppercase mb-7 shadow-xs">
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#00A3E0]/35 text-[#07375C] font-display text-xs font-medium tracking-[0.16em] uppercase mb-7">
                 <span className="w-2 h-2 rounded-full bg-[#00A3E0]" />
                 Firma de Auditoría, Tributaria y Finanzas • Caribe Colombiano
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-light text-[#07375C] leading-[1.12] tracking-tight mb-6">
-                Rigor financiero y{" "}
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-light text-[#07375C] leading-[1.12] tracking-tight mb-6">
+                Soluciones contables y{" "}
                 <span className="font-normal text-[#00A3E0]">
-                  estrategia tributaria
+                  financieras
                 </span>{" "}
-                para empresas que lideran el Caribe.
+                para empresas que buscan crecer con confianza.
               </h1>
 
               <p className="text-[#2B4C65] text-base sm:text-lg leading-relaxed max-w-2xl mb-9">
-                Blindamos el patrimonio de pequeñas y medianas empresas en{" "}
+                Acompañamos a pequeñas y medianas empresas en{" "}
                 <strong className="text-[#07375C] font-semibold">
                   Cartagena, Barranquilla y Santa Marta
                 </strong>{" "}
-                con la precisión técnica de una firma corporativa y cercanía directiva.
+                con precisión técnica bajo NIIF, planeación tributaria preventiva y cercanía directiva.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <a
-                  href="#contacto"
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.16em] uppercase px-8 py-4 rounded-xl transition-all shadow-md"
+                  href="#agenda"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.16em] uppercase px-8 py-4 rounded-xl transition-all shadow-sm"
                 >
-                  Agendar Consultoría Privada
-                  <ArrowRight className="w-4 h-4" />
+                  <Calendar className="w-4 h-4" />
+                  Agendar asesoría
                 </a>
                 <a
-                  href="#diagnostico"
+                  href="#servicios"
                   className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F4EFE6] text-[#07375C] border border-[#07375C]/20 font-display text-xs font-medium tracking-[0.15em] uppercase px-7 py-4 rounded-xl transition-colors"
                 >
-                  Evaluar Salud Fiscal
-                </a>
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-5 text-xs font-medium text-[#2B4C65]">
-                <a
-                  href="https://wa.me/573007128788?text=Hola%20TSV%20Contadores%20P%C3%BAblicos,%20quiero%20escribirles%20por%20WhatsApp."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-[#00A3E0] transition-colors"
-                >
-                  <span className="w-2 h-2 rounded-full bg-[#25D366]" />
-                  WhatsApp directo: <strong className="text-[#07375C]">+57 300 7128788</strong>
-                </a>
-                <a
-                  href="https://www.instagram.com/tsvcontadorespublicos/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#00A3E0] transition-colors"
-                >
-                  <Instagram className="w-3.5 h-3.5 text-[#00A3E0]" />
-                  Instagram: <strong className="text-[#07375C]">@tsvcontadorespublicos</strong>
+                  Conoce nuestros servicios
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
 
-            {/* Tarjeta Ejecutiva con Degradado Azul TSV + Marco Beige Arena */}
+            {/* Tarjeta Institucional Ejecutiva */}
             <div className="lg:col-span-5">
-              <div className="relative">
-                <div className="hidden sm:block absolute -inset-3 rounded-[28px] bg-[#E8DFD1]/75 -rotate-2" />
+              <div className="relative bg-[#07375C] text-white rounded-2xl p-8 sm:p-10 shadow-lg border border-[#07375C]">
+                <div className="space-y-6">
+                  <BrandLogo variant="blue" size="lg" />
 
-                <div className="relative bg-gradient-to-br from-[#00A3E0] via-[#008AC2] to-[#07375C] text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-white/20 overflow-hidden">
-                  <div className="relative z-10 space-y-6">
-                    <BrandLogo variant="blue" size="lg" />
+                  <div className="h-px bg-white/15 w-full" />
 
-                    <div className="h-px bg-white/25 w-full" />
+                  <p className="font-display text-xl sm:text-2xl font-light leading-snug text-white">
+                    “Transformamos el cumplimiento contable y fiscal en tranquilidad patrimonial y criterio estratégico.”
+                  </p>
 
-                    <p className="font-display text-xl sm:text-2xl font-light leading-snug text-white">
-                      “Transformamos el cumplimiento contable y fiscal en tranquilidad patrimonial y ventaja competitiva.”
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-4 pt-2">
-                      <div className="bg-white/15 backdrop-blur-xs rounded-2xl p-4 border border-white/15">
-                        <div className="font-display text-2xl font-semibold text-white">3 Hubs</div>
-                        <div className="text-xs text-white/90 mt-0.5">
-                          Cartagena, B/quilla y Santa Marta
-                        </div>
+                  <div className="grid grid-cols-2 gap-4 pt-2">
+                    <div className="bg-white/10 rounded-xl p-4 border border-white/10">
+                      <div className="font-display text-sm font-semibold text-[#38BDF8] uppercase tracking-wider">
+                        Cobertura Regional
                       </div>
-                      <div className="bg-white/15 backdrop-blur-xs rounded-2xl p-4 border border-white/15">
-                        <div className="font-display text-2xl font-semibold text-white">100%</div>
-                        <div className="text-xs text-white/90 mt-0.5">
-                          Rigor NIIF y Normativa DIAN
-                        </div>
+                      <div className="text-xs text-white/90 mt-1">
+                        Cartagena, Barranquilla y Santa Marta
+                      </div>
+                    </div>
+                    <div className="bg-white/10 rounded-xl p-4 border border-white/10">
+                      <div className="font-display text-sm font-semibold text-[#38BDF8] uppercase tracking-wider">
+                        Rigor Normativo
+                      </div>
+                      <div className="text-xs text-white/90 mt-1">
+                        Estándares NIIF, NIA y normativa DIAN
                       </div>
                     </div>
                   </div>
@@ -123,18 +118,18 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Barra de Hubs Regionales */}
-          <div className="mt-16 bg-white border border-[#07375C]/12 rounded-2xl p-6 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* ==================== 4. INDICADORES DE CONFIANZA Y COBERTURA ==================== */}
+          <div className="mt-16 bg-white border border-[#07375C]/12 rounded-2xl p-6 shadow-xs grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center shrink-0">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-display text-xs font-semibold tracking-widest uppercase text-[#07375C]">
-                    Cartagena
+                    Cartagena de Indias
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#00A3E0] text-white">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#00A3E0] text-white">
                     Sede Principal
                   </span>
                 </div>
@@ -145,29 +140,29 @@ export default function HomePage() {
             </div>
 
             <div className="flex items-start gap-3.5 md:border-l md:border-[#F4EFE6] md:pl-6">
-              <div className="w-11 h-11 rounded-xl bg-[#F4EFE6] text-[#07375C] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#F4EFE6] text-[#07375C] flex items-center justify-center shrink-0">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
                 <span className="font-display text-xs font-semibold tracking-widest uppercase text-[#07375C]">
-                  Barranquilla
+                  Barranquilla &amp; Santa Marta
                 </span>
                 <p className="text-xs text-[#2B4C65] mt-1">
-                  Hub Industrial, Logístico y Portuario
+                  Cobertura ejecutiva en el sector comercial, industrial y portuario
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3.5 md:border-l md:border-[#F4EFE6] md:pl-6">
-              <div className="w-11 h-11 rounded-xl bg-[#F4EFE6] text-[#07375C] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#F4EFE6] text-[#07375C] flex items-center justify-center shrink-0">
                 <Shield className="w-5 h-5" />
               </div>
               <div>
                 <span className="font-display text-xs font-semibold tracking-widest uppercase text-[#07375C]">
-                  Santa Marta
+                  Confidencialidad &amp; Respaldo
                 </span>
                 <p className="text-xs text-[#2B4C65] mt-1">
-                  Hub Turístico, Comercial y Marítimo
+                  Atención directa por especialistas con reserva profesional
                 </p>
               </div>
             </div>
@@ -175,7 +170,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== LA FIRMA: MISIÓN, VISIÓN Y LIDERAZGO ==================== */}
+      {/* ==================== 5. PRESENTACIÓN INSTITUCIONAL ==================== */}
       <section id="firma" className="py-24 bg-white border-t border-[#07375C]/8">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -210,13 +205,22 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
+
+              <div className="pt-2">
+                <Link
+                  href="/nosotros"
+                  className="inline-flex items-center gap-2 font-display text-xs font-medium tracking-[0.16em] uppercase text-[#00A3E0] hover:text-[#07375C] transition-colors"
+                >
+                  Conocer más sobre nuestra firma y valores
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="bg-gradient-to-br from-[#F4EFE6] to-[#FAF7F2] rounded-3xl p-8 sm:p-10 border border-[#07375C]/12 space-y-6 shadow-xs">
+              <div className="bg-[#FAF7F2] rounded-2xl p-8 sm:p-10 border border-[#07375C]/12 space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 font-display text-xs font-medium tracking-[0.18em] uppercase text-[#00A3E0]">
-                    <Sparkles className="w-3.5 h-3.5" />
+                  <span className="font-display text-xs font-medium tracking-[0.18em] uppercase text-[#00A3E0]">
                     Dirección Ejecutiva
                   </span>
                   <Award className="w-5 h-5 text-[#07375C]" />
@@ -256,25 +260,96 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== SERVICIOS ==================== */}
-      <PracticeAreas />
+      {/* ==================== 6. SERVICIOS PROFESIONALES ==================== */}
+      <PracticeAreas
+        onSelectServiceForBooking={(srvTitle) => setBookingService(srvTitle)}
+      />
 
-      {/* ==================== DIAGNÓSTICO INTERACTIVO ==================== */}
+      {/* ==================== 7. AGENDA DE ASESORÍAS (OBLIGATORIO DESPUÉS DE SERVICIOS) ==================== */}
+      <BookingSection preselectedService={bookingService} />
+
+      {/* ==================== 8. DIAGNÓSTICO FISCAL Y CONTABLE ==================== */}
       <FiscalHealthDiagnostic onSelectResult={(msg) => setPrefilledMessage(msg)} />
 
-      {/* ==================== COMUNIDAD & COBERTURA ==================== */}
-      <section id="cobertura" className="py-20 bg-white border-t border-[#07375C]/10">
-        <div id="comunidad" className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="bg-gradient-to-r from-[#07375C] via-[#0B4B7D] to-[#008AC2] text-white rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-lg">
-            <div className="max-w-2xl space-y-4">
-              <span className="inline-block font-display text-xs font-medium tracking-[0.22em] uppercase text-[#7DD3FC]">
-                Actualidad Tributaria &amp; Comunidad Empresarial
+      {/* ==================== 9. METODOLOGÍA DE TRABAJO & 13. PREGUNTAS FRECUENTES ==================== */}
+      <MethodologyAndFaq />
+
+      {/* ==================== 11. ACTUALIDAD TRIBUTARIA & 12. INSTAGRAM ==================== */}
+      <section id="actualidad" className="py-20 bg-[#FAF7F2] border-t border-[#07375C]/10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <span className="inline-block font-display text-xs font-medium tracking-[0.22em] uppercase text-[#00A3E0] mb-2">
+                Centro de Conocimiento
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-light text-white leading-tight">
-                Manténgase al día con los vencimientos DIAN y novedades normativas en Colombia.
+              <h2 className="font-display text-3xl sm:text-4xl font-light text-[#07375C]">
+                Actualidad <span className="font-normal">Tributaria y Financiera</span>
               </h2>
-              <p className="text-white/90 text-sm sm:text-base leading-relaxed">
-                Compartimos análisis prácticos, alertas tributarias y recomendaciones financieras para empresarios del Caribe a través de nuestro canal oficial.
+            </div>
+            <p className="text-sm text-[#2B4C65] max-w-md">
+              Guías prácticas sobre obligaciones DIAN, cierres NIIF y prevención de riesgos empresariales en Colombia.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                category: "Normativa DIAN",
+                title: "Claves para preparar la Información Exógena sin inconsistencias",
+                summary:
+                  "Recomendaciones técnicas de conciliación previa entre declaraciones tributarias y reportes de medios magnéticos.",
+              },
+              {
+                category: "Estándares NIIF",
+                title: "Importancia del cierre contable mensual para gerencia",
+                summary:
+                  "Cómo contar con estados financieros depurados mejora la relación con entidades financieras y la toma de decisiones.",
+              },
+              {
+                category: "Auditoría UGPP",
+                title: "Criterios preventivos sobre pagos no salariales y nómina",
+                summary:
+                  "Aspectos fundamentales para documentar bonificaciones y aportes al sistema de seguridad social integral.",
+              },
+            ].map((art) => (
+              <article
+                key={art.title}
+                className="bg-white rounded-2xl p-7 border border-[#07375C]/10 flex flex-col justify-between space-y-5"
+              >
+                <div className="space-y-3">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-display font-semibold uppercase tracking-wider text-[#00A3E0]">
+                    <FileText className="w-3.5 h-3.5" />
+                    {art.category}
+                  </span>
+                  <h3 className="font-display text-xl font-normal text-[#07375C] leading-snug">
+                    {art.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#2B4C65] leading-relaxed">
+                    {art.summary}
+                  </p>
+                </div>
+                <a
+                  href="#agenda"
+                  className="inline-flex items-center gap-1.5 font-display text-xs font-medium uppercase tracking-wider text-[#07375C] hover:text-[#00A3E0] transition-colors"
+                >
+                  Consultar con un especialista
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </article>
+            ))}
+          </div>
+
+          {/* Bloque Editorial Instagram: Conecta con TSV */}
+          <div className="bg-[#07375C] text-white rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="max-w-2xl space-y-3">
+              <span className="inline-block font-display text-xs font-medium tracking-[0.22em] uppercase text-[#38BDF8]">
+                Conecta con TSV
+              </span>
+              <h3 className="font-display text-2xl sm:text-3xl font-light text-white leading-tight">
+                Alertas tributarias, vencimientos DIAN y contenido empresarial en nuestro canal oficial.
+              </h3>
+              <p className="text-white/85 text-sm leading-relaxed">
+                Sigue nuestra actividad institucional y actualizaciones normativas para empresarios del Caribe colombiano.
               </p>
             </div>
 
@@ -282,46 +357,20 @@ export default function HomePage() {
               href="https://www.instagram.com/tsvcontadorespublicos/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-white hover:bg-[#F4EFE6] text-[#07375C] font-display text-xs font-semibold tracking-[0.15em] uppercase px-7 py-4 rounded-xl transition-all shrink-0 shadow-md"
+              className="inline-flex items-center gap-2.5 bg-white hover:bg-[#F4EFE6] text-[#07375C] font-display text-xs font-semibold tracking-[0.14em] uppercase px-6 py-4 rounded-xl transition-colors shrink-0"
             >
               <Instagram className="w-4 h-4 text-[#00A3E0]" />
-              Seguir @tsvcontadorespublicos
+              Síguenos en Instagram
             </a>
           </div>
         </div>
       </section>
 
-      {/* ==================== CONTACTO ==================== */}
+      {/* ==================== 14. CONTACTO, UBICACIÓN Y HORARIOS ==================== */}
       <ContactForm prefilledMessage={prefilledMessage} />
 
-      {/* ==================== FOOTER EJECUTIVO ==================== */}
-      <footer className="bg-white border-t border-[#07375C]/12 py-12">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <BrandLogo variant="light" size="sm" />
-          <div className="flex flex-wrap items-center gap-5 text-xs text-[#2B4C65]">
-            <a
-              href="https://wa.me/573007128788"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#00A3E0] font-medium transition-colors"
-            >
-              WhatsApp: +57 300 7128788
-            </a>
-            <a
-              href="https://www.instagram.com/tsvcontadorespublicos/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[#00A3E0] font-medium transition-colors"
-            >
-              <Instagram className="w-3.5 h-3.5 text-[#00A3E0]" />
-              @tsvcontadorespublicos
-            </a>
-            <span>
-              © {new Date().getFullYear()} TSV — Thomas Santoya Contadores Públicos S.A.S. • Cartagena, Barranquilla y Santa Marta.
-            </span>
-          </div>
-        </div>
-      </footer>
+      {/* ==================== 15. FOOTER INSTITUCIONAL ==================== */}
+      <Footer />
 
       <WhatsAppFloat />
     </div>

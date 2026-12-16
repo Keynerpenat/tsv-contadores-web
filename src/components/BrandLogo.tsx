@@ -14,8 +14,8 @@ export function BrandLogo({
   className = "",
 }: BrandLogoProps) {
   const heightMap = {
-    sm: "h-9 sm:h-10",
-    md: "h-11 sm:h-12",
+    sm: "h-12 sm:h-14",
+    md: "h-14 sm:h-16",
     lg: "h-24 sm:h-28",
   }[size];
 

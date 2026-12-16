@@ -1,46 +1,29 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   FileSpreadsheet,
   ShieldCheck,
   TrendingUp,
   Scale,
   ArrowUpRight,
+  Calendar,
 } from "lucide-react";
+import { SERVICES_DATA } from "@/data/servicesData";
 
-const services = [
-  {
-    code: "01",
-    title: "Asesoría Contable & NIIF",
-    desc: "Estructuración de estados financieros bajo Normas Internacionales, depuración de balances y reporting gerencial mensual para decisiones seguras.",
-    items: ["Implementación NIIF Pymes", "Contabilidad Gerencial", "Certificaciones Financieras"],
-    icon: FileSpreadsheet,
-  },
-  {
-    code: "02",
-    title: "Planeación Tributaria DIAN",
-    desc: "Optimización fiscal dentro del marco legal colombiano, prevención de sanciones, medios magnéticos y atención oportuna ante requerimientos.",
-    items: ["Renta Personas Jurídicas y Naturales", "Auditoría Preventiva IVA / Retefuente", "Información Exógena"],
-    icon: ShieldCheck,
-  },
-  {
-    code: "03",
-    title: "Auditoría & Revisoría Fiscal",
-    desc: "Control independiente del patrimonio societario, evaluación de control interno y dictámenes bajo Normas Internacionales de Auditoría (NIA).",
-    items: ["Revisoría Fiscal Estatutaria", "Auditoría Forense y de Cumplimiento", "Gobierno Corporativo"],
-    icon: Scale,
-  },
-  {
-    code: "04",
-    title: "Consultoría Financiera & UGPP",
-    desc: "Valoración de empresas, flujo de caja proyectado, auditoría de nómina y blindaje integral frente a fiscalizaciones de la UGPP.",
-    items: ["Diagnóstico de Salud Financiera", "Auditoría UGPP y Seguridad Social", "Proyecciones y Presupuestos"],
-    icon: TrendingUp,
-  },
-];
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  "01": FileSpreadsheet,
+  "02": ShieldCheck,
+  "03": Scale,
+  "04": TrendingUp,
+};
 
-export function PracticeAreas() {
+interface PracticeAreasProps {
+  onSelectServiceForBooking?: (serviceTitle: string) => void;
+}
+
+export function PracticeAreas({ onSelectServiceForBooking }: PracticeAreasProps) {
   return (
     <section id="servicios" className="py-24 bg-[#F4EFE6] border-y border-[#07375C]/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -60,19 +43,19 @@ export function PracticeAreas() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {services.map((srv) => {
-            const Icon = srv.icon;
+          {SERVICES_DATA.map((srv) => {
+            const Icon = iconMap[srv.code] || FileSpreadsheet;
             return (
               <div
                 key={srv.code}
-                className="group bg-white rounded-3xl p-8 sm:p-9 border border-[#07375C]/10 hover:border-[#00A3E0] transition-all duration-300 shadow-sm hover:shadow-lg flex flex-col justify-between relative overflow-hidden"
+                className="group bg-white rounded-2xl p-8 sm:p-9 border border-[#07375C]/10 hover:border-[#00A3E0] transition-all duration-300 shadow-xs hover:shadow-md flex flex-col justify-between relative overflow-hidden"
               >
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#00A3E0] to-[#07375C] opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-[#00A3E0] opacity-0 group-hover:opacity-100 transition-opacity" />
 
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center group-hover:bg-[#00A3E0] group-hover:text-white transition-colors">
-                      <Icon className="w-6 h-6" />
+                    <div className="w-11 h-11 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center group-hover:bg-[#00A3E0] group-hover:text-white transition-colors">
+                      <Icon className="w-5 h-5" />
                     </div>
                     <span className="font-display text-xs font-medium tracking-[0.22em] text-[#07375C]/45">
                       PILAR {srv.code}
@@ -82,31 +65,51 @@ export function PracticeAreas() {
                   <h3 className="font-display text-2xl font-normal text-[#07375C] mb-3">
                     {srv.title}
                   </h3>
-                  <p className="text-[#2B4C65] text-sm leading-relaxed mb-6">
+                  <p className="text-[#2B4C65] text-sm leading-relaxed mb-5">
                     {srv.desc}
                   </p>
+
+                  <div className="mb-5">
+                    <div className="text-[11px] font-display font-semibold uppercase tracking-wider text-[#07375C]/70 mb-2">
+                      Dirigido a:
+                    </div>
+                    <p className="text-xs text-[#2B4C65] leading-relaxed">
+                      {srv.targetClient}
+                    </p>
+                  </div>
                 </div>
 
                 <div>
-                  <div className="border-t border-[#F4EFE6] pt-4 mb-5 space-y-2.5">
-                    {srv.items.map((item) => (
+                  <div className="border-t border-[#F4EFE6] pt-4 mb-6 space-y-2">
+                    {srv.scope.slice(0, 3).map((item) => (
                       <div
                         key={item}
-                        className="flex items-center gap-2.5 text-xs font-semibold text-[#07375C]"
+                        className="flex items-center gap-2.5 text-xs font-medium text-[#07375C]"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00A3E0]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00A3E0] shrink-0" />
                         {item}
                       </div>
                     ))}
                   </div>
 
-                  <a
-                    href="#contacto"
-                    className="inline-flex items-center gap-1.5 font-display text-xs font-medium tracking-[0.16em] uppercase text-[#00A3E0] group-hover:text-[#07375C] transition-colors"
-                  >
-                    Consultar este servicio
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F4EFE6]">
+                    <Link
+                      href={`/servicios/${srv.slug}`}
+                      className="inline-flex items-center gap-1.5 font-display text-xs font-medium tracking-[0.14em] uppercase text-[#07375C] hover:text-[#00A3E0] transition-colors py-2"
+                    >
+                      Conocer más
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+
+                    <a
+                      href="#agenda"
+                      onClick={() => onSelectServiceForBooking?.(srv.shortTitle)}
+                      className="inline-flex items-center gap-1.5 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.12em] uppercase px-4 py-2.5 rounded-xl transition-colors"
+                    >
+                      <Calendar className="w-3.5 h-3.5" />
+                      Agendar asesoría
+                    </a>
+                  </div>
                 </div>
               </div>
             );

@@ -1,7 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Send, CheckCircle2, Phone, Mail, MapPin, Instagram } from "lucide-react";
+import {
+  Send,
+  CheckCircle2,
+  Phone,
+  Mail,
+  MapPin,
+  Instagram,
+  Clock,
+  ExternalLink,
+} from "lucide-react";
 
 interface ContactFormProps {
   prefilledMessage?: string;
@@ -15,6 +24,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
   const [city, setCity] = useState("Cartagena de Indias");
   const [service, setService] = useState("Revisoría Fiscal y Auditoría");
   const [message, setMessage] = useState(prefilledMessage);
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
 
   useEffect(() => {
@@ -25,6 +35,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "sending") return;
     setStatus("sending");
     try {
       await fetch("https://formsubmit.co/ajax/tsvcontadorespublicossas2@gmail.com", {
@@ -65,7 +76,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
               Analizamos la situación contable, tributaria y financiera de su organización en Cartagena, Barranquilla o Santa Marta con absoluta reserva profesional.
             </p>
 
-            <div className="bg-white rounded-3xl p-7 border border-[#07375C]/10 space-y-5 shadow-sm">
+            <div className="bg-white rounded-2xl p-7 border border-[#07375C]/10 space-y-5 shadow-xs">
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
@@ -77,6 +88,15 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                   <div className="text-sm text-[#2B4C65] mt-0.5">
                     Centro Banco Cafetero, Oficina 602 • Cartagena de Indias, Colombia
                   </div>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Centro+Banco+Cafetero+Cartagena+de+Indias"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#00A3E0] hover:underline mt-1"
+                  >
+                    Cómo llegar en Google Maps
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
                 </div>
               </div>
 
@@ -131,10 +151,23 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                   </div>
                 </div>
               </div>
+
+              <div className="flex items-start gap-3.5 pt-2 border-t border-slate-100">
+                <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] text-[#07375C] flex items-center justify-center shrink-0">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <div className="text-xs text-[#2B4C65] space-y-1">
+                  <div className="font-display font-medium uppercase tracking-wider text-[#07375C]">
+                    Horarios de Atención (Colombia)
+                  </div>
+                  <div>Lunes a Viernes: 8:00 a. m. – 6:00 p. m.</div>
+                  <div>Cobertura regional: Cartagena, Barranquilla y Santa Marta</div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-[#07375C]/10 shadow-sm">
+          <div className="lg:col-span-7 bg-white rounded-2xl p-7 sm:p-10 border border-[#07375C]/10 shadow-xs">
             {status === "sent" ? (
               <div className="py-12 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
@@ -207,7 +240,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+57 301 000 0000"
+                      placeholder="+57 300 000 0000"
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                     />
                   </div>
@@ -259,10 +292,23 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                   />
                 </div>
 
+                <label className="flex items-start gap-2.5 text-xs text-[#2B4C65] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-0.5 rounded border-slate-300 text-[#00A3E0] focus:ring-[#00A3E0]"
+                  />
+                  <span>
+                    Autorizo el tratamiento de mis datos personales por parte de TSV — Thomas Santoya Contadores Públicos S.A.S. conforme a la Ley 1581 de 2012.
+                  </span>
+                </label>
+
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.16em] uppercase py-4 rounded-xl transition-all shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-2.5 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.16em] uppercase py-4 rounded-xl transition-all shadow-xs"
                 >
                   <Send className="w-4 h-4" />
                   {status === "sending" ? "Enviando solicitud..." : "Solicitar Diagnóstico Confidencial"}
