@@ -38,7 +38,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
     if (status === "sending") return;
     setStatus("sending");
     try {
-      await fetch("https://formsubmit.co/ajax/KEYNERPENATORRES@GMAIL.COM", {
+      await fetch("https://formsubmit.co/ajax/keynerpenatorres@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -147,7 +147,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     Correo Institucional
                   </div>
                   <div className="text-sm text-[#2B4C65] mt-0.5 break-all">
-                    KEYNERPENATORRES@GMAIL.COM
+                    keynerpenatorres@gmail.com
                   </div>
                 </div>
               </div>
@@ -158,7 +158,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                 </div>
                 <div className="text-xs text-[#2B4C65] space-y-1">
                   <div className="font-display font-medium uppercase tracking-wider text-[#07375C]">
-                    Horarios de Atención (Colombia)
+                    Horarios de Atención
                   </div>
                   <div>Lunes a Viernes: 8:00 a. m. – 6:00 p. m.</div>
                   <div>Cobertura regional: Cartagena, Barranquilla y Santa Marta</div>

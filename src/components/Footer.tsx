@@ -7,18 +7,18 @@ import { Instagram, Phone, Mail, MapPin, Calendar } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-white border-t border-[#07375C]/12 pt-16 pb-12 text-[#07375C]">
+    <footer className="bg-[#E8F0F7] border-t border-[#07375C]/15 pt-16 pb-24 text-[#07375C]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#07375C]/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#07375C]/12">
           <div className="lg:col-span-4 space-y-4">
-            <BrandLogo variant="light" size="sm" />
+            <BrandLogo variant="dark" size="sm" />
             <p className="text-xs sm:text-sm text-[#2B4C65] leading-relaxed max-w-sm">
               Firma de contadores públicos, revisoría fiscal, auditoría y planeación tributaria para empresas del Caribe colombiano.
             </p>
             <div className="pt-1">
               <Link
-                href="/#agenda"
-                className="inline-flex items-center gap-2 font-display text-xs font-medium uppercase tracking-wider text-[#00A3E0] hover:text-[#07375C] transition-colors"
+                href="/agenda"
+                className="inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-wider text-[#00A3E0] hover:text-[#07375C] transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 Agendar asesoría →
@@ -28,7 +28,7 @@ export function Footer() {
 
           <div className="lg:col-span-2 space-y-3">
             <div className="font-display text-xs font-semibold uppercase tracking-wider text-[#07375C]">
-              Navegación
+              Páginas
             </div>
             <ul className="space-y-2 text-xs sm:text-sm text-[#2B4C65]">
               <li>
@@ -42,18 +42,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#servicios" className="hover:text-[#00A3E0] transition-colors">
+                <Link href="/servicios" className="hover:text-[#00A3E0] transition-colors">
                   Servicios
                 </Link>
               </li>
               <li>
-                <Link href="/#diagnostico" className="hover:text-[#00A3E0] transition-colors">
+                <Link href="/diagnostico" className="hover:text-[#00A3E0] transition-colors">
                   Diagnóstico Fiscal
                 </Link>
               </li>
               <li>
-                <Link href="/#actualidad" className="hover:text-[#00A3E0] transition-colors">
-                  Actualidad
+                <Link href="/agenda" className="hover:text-[#00A3E0] transition-colors">
+                  Agenda de Citas
+                </Link>
+              </li>
+              <li>
+                <Link href="/contacto" className="hover:text-[#00A3E0] transition-colors">
+                  Contacto
                 </Link>
               </li>
             </ul>
@@ -103,14 +108,14 @@ export function Footer() {
                 className="flex items-center gap-2 hover:text-[#00A3E0] transition-colors font-medium"
               >
                 <Phone className="w-4 h-4 text-[#00A3E0] shrink-0" />
-                <span>WhatsApp: +57 301 3546932</span>
+                <span>WhatsApp: +57 301 354 6932</span>
               </a>
               <a
-                href="mailto:KEYNERPENATORRES@GMAIL.COM"
+                href="mailto:keynerpenatorres@gmail.com"
                 className="flex items-center gap-2 hover:text-[#00A3E0] transition-colors break-all"
               >
                 <Mail className="w-4 h-4 text-[#00A3E0] shrink-0" />
-                <span>KEYNERPENATORRES@GMAIL.COM</span>
+                <span>keynerpenatorres@gmail.com</span>
               </a>
               <a
                 href="https://www.instagram.com/tsvcontadorespublicos/"
@@ -122,7 +127,7 @@ export function Footer() {
                 <span>@tsvcontadorespublicos</span>
               </a>
               <div className="pt-1 text-[11px] text-[#2B4C65]/85">
-                Lunes a Viernes: 8:00 a. m. – 6:00 p. m. (Hora Colombia)
+                Lunes a Viernes: 8:00 a. m. – 6:00 p. m.
               </div>
             </div>
           </div>
@@ -136,7 +141,7 @@ export function Footer() {
             <Link href="/nosotros" className="hover:text-[#00A3E0] transition-colors">
               Identidad Institucional
             </Link>
-            <Link href="/#contacto" className="hover:text-[#00A3E0] transition-colors">
+            <Link href="/contacto" className="hover:text-[#00A3E0] transition-colors">
               Tratamiento de Datos (Ley 1581 de 2012)
             </Link>
           </div>

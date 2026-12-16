@@ -53,7 +53,7 @@ export function WhatsAppFloat() {
 
             <div className="flex items-center gap-2 text-[11px] text-[#2B4C65] px-1">
               <Clock className="w-3.5 h-3.5 text-[#00A3E0] shrink-0" />
-              <span>Lun – Vie: 8:00 a. m. – 6:00 p. m. (Hora Colombia)</span>
+              <span>Lun – Vie: 8:00 a. m. – 6:00 p. m.</span>
             </div>
 
             <a

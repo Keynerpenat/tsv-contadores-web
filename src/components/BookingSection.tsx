@@ -121,7 +121,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
   const handleConfirmBooking = async () => {
     setSubmitting(true);
     try {
-      await fetch("https://formsubmit.co/ajax/KEYNERPENATORRES@GMAIL.COM", {
+      await fetch("https://formsubmit.co/ajax/keynerpenatorres@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -210,7 +210,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
               Agenda tu <span className="font-normal text-[#00A3E0]">asesoría</span>
             </h2>
             <p className="text-[#2B4C65] text-sm sm:text-base leading-relaxed">
-              Selecciona el servicio, elige fecha y hora en hora de Colombia y recibe confirmación tanto por correo como con comprobante listo para WhatsApp.
+              Selecciona el servicio, elige fecha y hora y recibe confirmación tanto por correo como con comprobante listo para WhatsApp.
             </p>
 
             <div className="bg-white rounded-2xl p-6 border border-[#07375C]/12 shadow-[0_14px_30px_-14px_rgba(7,55,92,0.14)] space-y-4">
@@ -242,7 +242,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
             <div className="space-y-2.5 text-xs text-[#2B4C65]">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#00A3E0]" />
-                <span>Horario laboral: Lunes a Viernes de 8:00 a. m. a 6:00 p. m. (Hora Colombia)</span>
+                <span>Horario laboral: Lunes a Viernes de 8:00 a. m. a 6:00 p. m.</span>
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#00A3E0]" />
@@ -406,7 +406,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                 {selectedDate && (
                   <div>
                     <label className="block font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] mb-2.5">
-                      Paso 4 • Horarios disponibles (Hora de Colombia, America/Bogota)
+                      Paso 4 • Horarios disponibles
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                       {TIME_SLOTS.map((slot) => {
@@ -593,7 +593,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     <strong className="text-[#07375C]">{modality}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#2B4C65]">Fecha y hora (Colombia):</span>
+                    <span className="text-[#2B4C65]">Fecha y hora:</span>
                     <strong className="text-[#07375C]">
                       {formatReadableDate(selectedDate)} • {selectedTime}
                     </strong>
@@ -668,7 +668,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
 
                 <div className="inline-flex items-center gap-1.5 text-[11px] text-[#2B4C65] pt-1">
                   <Mail className="w-3.5 h-3.5 text-[#00A3E0]" />
-                  <span>Notificación registrada para KEYNERPENATORRES@GMAIL.COM</span>
+                  <span>Notificación registrada para keynerpenatorres@gmail.com</span>
                 </div>
 
                 <div>

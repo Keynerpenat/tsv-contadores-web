@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${outfit.variable} ${plusJakartaSans.variable}`}>
-      <body className="font-sans antialiased bg-[#F2F6FA] text-[#07375C] overflow-x-hidden">
+      <body className="font-sans antialiased bg-[#EAF1F7] text-[#07375C] overflow-x-hidden">
         {children}
         <AssistantWidget />
       </body>

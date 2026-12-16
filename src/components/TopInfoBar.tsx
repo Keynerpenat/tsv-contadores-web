@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Mail, Phone, Clock, Instagram } from "lucide-react";
 
 export function TopInfoBar() {
-  const [statusLabel, setStatusLabel] = useState("Atención ejecutiva • Hora Colombia");
+  const [statusLabel, setStatusLabel] = useState("Atención ejecutiva");
   const [colombiaClock, setColombiaClock] = useState("");
   const [isOpenNow, setIsOpenNow] = useState(true);
 
@@ -35,7 +35,7 @@ export function TopInfoBar() {
         }
       } catch {
         setIsOpenNow(true);
-        setStatusLabel("Lun–Vie 8:00 a. m. – 6:00 p. m. (Colombia)");
+        setStatusLabel("Lun–Vie 8:00 a. m. – 6:00 p. m.");
       }
     };
 
@@ -62,11 +62,11 @@ export function TopInfoBar() {
 
         <div className="hidden md:flex items-center gap-6 shrink-0">
           <a
-            href="mailto:KEYNERPENATORRES@GMAIL.COM"
+            href="mailto:keynerpenatorres@gmail.com"
             className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition-colors"
           >
             <Mail className="w-3.5 h-3.5 text-[#38BDF8]" />
-            <span>KEYNERPENATORRES@GMAIL.COM</span>
+            <span>keynerpenatorres@gmail.com</span>
           </a>
           <a
             href="https://wa.me/573013546932"

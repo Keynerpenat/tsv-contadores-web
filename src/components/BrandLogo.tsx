@@ -16,19 +16,19 @@ export function BrandLogo({
     size === "lg"
       ? "w-14 h-14 rounded-2xl p-2"
       : size === "sm"
-      ? "w-8 h-8 rounded-lg p-1"
+      ? "w-11 h-11 rounded-xl p-1.5"
       : "w-10 h-10 rounded-xl p-1.5";
   const titleSize =
     size === "lg"
       ? "text-base sm:text-lg"
       : size === "sm"
-      ? "text-xs"
+      ? "text-sm sm:text-base"
       : "text-xs sm:text-sm";
 
   return (
-    <div className="flex items-center gap-3 select-none">
+    <div className="flex items-center gap-3.5 select-none">
       <div
-        className={`${boxSize} bg-white shadow-sm border border-[#07375C]/10 flex items-center justify-center shrink-0`}
+        className={`${boxSize} bg-white shadow-[0_10px_22px_-6px_rgba(7,55,92,0.22)] border border-[#07375C]/15 flex items-center justify-center shrink-0`}
       >
         <img
           src="/isotipo-tsv.png"
@@ -49,8 +49,8 @@ export function BrandLogo({
         </div>
         {showSubtext && (
           <div
-            className={`text-[10px] font-medium tracking-[0.14em] uppercase ${
-              isLight ? "text-sky-200/85" : "text-[#2B4C65]"
+            className={`text-[10px] font-semibold tracking-[0.14em] uppercase mt-0.5 ${
+              isLight ? "text-sky-200" : "text-[#2B4C65]"
             }`}
           >
             CONTADORES PÚBLICOS S.A.S

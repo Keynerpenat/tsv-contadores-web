@@ -36,7 +36,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F2F6FA] text-[#07375C]">
+    <div className="min-h-screen flex flex-col bg-[#EAF1F7] text-[#07375C]">
       <Navbar />
 
       {/* ==================== 3. HERO PRINCIPAL ==================== */}
@@ -83,9 +83,15 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Tarjeta Institucional Ejecutiva */}
+            {/* Tarjeta Institucional Ejecutiva con sombra 2D desplazada */}
             <div className="lg:col-span-5">
-              <div className="relative bg-[#07375C] text-white rounded-2xl p-8 sm:p-10 shadow-lg border border-[#07375C]">
+              <div className="relative">
+                {/* Sombra sólida 2D desplazada detrás del cuadro */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 translate-x-3 translate-y-3 -rotate-1 rounded-3xl bg-[#E5DFD5] border border-[#07375C]/10 shadow-[0_24px_48px_-14px_rgba(7,55,92,0.22)]"
+                />
+                <div className="relative bg-[#07375C] text-white rounded-3xl p-8 sm:p-10 shadow-[0_20px_40px_-15px_rgba(7,55,92,0.35)] border border-[#07375C]">
                 <div className="space-y-6">
                   <BrandLogo variant="blue" size="lg" />
 
