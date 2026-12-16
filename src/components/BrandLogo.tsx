@@ -28,7 +28,7 @@ export function BrandLogo({
   return (
     <div className="flex items-center gap-3.5 select-none">
       <div
-        className={`${boxSize} bg-white shadow-[0_10px_22px_-6px_rgba(7,55,92,0.22)] border border-[#07375C]/15 flex items-center justify-center shrink-0`}
+        className={`${boxSize} bg-white shadow-sm border border-[#07375C]/15 flex items-center justify-center shrink-0`}
       >
         <img
           src="/isotipo-tsv.png"

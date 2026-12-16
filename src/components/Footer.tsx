@@ -17,7 +17,7 @@ export function Footer() {
             </p>
             <div className="pt-1">
               <Link
-                href="/agenda"
+                href="/#agenda"
                 className="inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-wider text-[#00A3E0] hover:text-[#07375C] transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -31,36 +31,12 @@ export function Footer() {
               Páginas
             </div>
             <ul className="space-y-2 text-xs sm:text-sm text-[#2B4C65]">
-              <li>
-                <Link href="/" className="hover:text-[#00A3E0] transition-colors">
-                  Inicio
-                </Link>
-              </li>
-              <li>
-                <Link href="/nosotros" className="hover:text-[#00A3E0] transition-colors">
-                  Nosotros
-                </Link>
-              </li>
-              <li>
-                <Link href="/servicios" className="hover:text-[#00A3E0] transition-colors">
-                  Servicios
-                </Link>
-              </li>
-              <li>
-                <Link href="/diagnostico" className="hover:text-[#00A3E0] transition-colors">
-                  Diagnóstico Fiscal
-                </Link>
-              </li>
-              <li>
-                <Link href="/agenda" className="hover:text-[#00A3E0] transition-colors">
-                  Agenda de Citas
-                </Link>
-              </li>
-              <li>
-                <Link href="/contacto" className="hover:text-[#00A3E0] transition-colors">
-                  Contacto
-                </Link>
-              </li>
+              <li><Link href="/" className="hover:text-[#00A3E0] transition-colors">Inicio</Link></li>
+              <li><Link href="/nosotros" className="hover:text-[#00A3E0] transition-colors">Nosotros</Link></li>
+              <li><Link href="/#servicios" className="hover:text-[#00A3E0] transition-colors">Servicios</Link></li>
+              <li><Link href="/#diagnostico" className="hover:text-[#00A3E0] transition-colors">Diagnóstico Fiscal</Link></li>
+              <li><Link href="/#agenda" className="hover:text-[#00A3E0] transition-colors">Agenda de Citas</Link></li>
+              <li><Link href="/#contacto" className="hover:text-[#00A3E0] transition-colors">Contacto</Link></li>
             </ul>
           </div>
 
@@ -69,26 +45,10 @@ export function Footer() {
               Servicios Principales
             </div>
             <ul className="space-y-2 text-xs sm:text-sm text-[#2B4C65]">
-              <li>
-                <Link href="/servicios/asesoria-contable-niif" className="hover:text-[#00A3E0] transition-colors">
-                  Asesoría Contable y NIIF
-                </Link>
-              </li>
-              <li>
-                <Link href="/servicios/planeacion-tributaria" className="hover:text-[#00A3E0] transition-colors">
-                  Planeación Tributaria DIAN
-                </Link>
-              </li>
-              <li>
-                <Link href="/servicios/auditoria-revisoria-fiscal" className="hover:text-[#00A3E0] transition-colors">
-                  Auditoría y Revisoría Fiscal
-                </Link>
-              </li>
-              <li>
-                <Link href="/servicios/consultoria-financiera-ugpp" className="hover:text-[#00A3E0] transition-colors">
-                  Consultoría Financiera y UGPP
-                </Link>
-              </li>
+              <li><Link href="/servicios/asesoria-contable-niif" className="hover:text-[#00A3E0] transition-colors">Asesoría Contable y NIIF</Link></li>
+              <li><Link href="/servicios/planeacion-tributaria" className="hover:text-[#00A3E0] transition-colors">Planeación Tributaria DIAN</Link></li>
+              <li><Link href="/servicios/auditoria-revisoria-fiscal" className="hover:text-[#00A3E0] transition-colors">Auditoría y Revisoría Fiscal</Link></li>
+              <li><Link href="/servicios/consultoria-financiera-ugpp" className="hover:text-[#00A3E0] transition-colors">Consultoría Financiera y UGPP</Link></li>
             </ul>
           </div>
 
@@ -141,7 +101,7 @@ export function Footer() {
             <Link href="/nosotros" className="hover:text-[#00A3E0] transition-colors">
               Identidad Institucional
             </Link>
-            <Link href="/contacto" className="hover:text-[#00A3E0] transition-colors">
+            <Link href="/#contacto" className="hover:text-[#00A3E0] transition-colors">
               Tratamiento de Datos (Ley 1581 de 2012)
             </Link>
           </div>

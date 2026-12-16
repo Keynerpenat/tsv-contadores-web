@@ -10,7 +10,6 @@ import { FiscalHealthDiagnostic } from "@/components/FiscalHealthDiagnostic";
 import { MethodologyAndFaq } from "@/components/MethodologyAndFaq";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import {
   ArrowRight,
   MapPin,
@@ -39,8 +38,8 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-[#EAF1F7] text-[#07375C]">
       <Navbar />
 
-      {/* ==================== 3. HERO PRINCIPAL ==================== */}
-      <section className="relative pt-14 pb-20 lg:pt-20 lg:pb-24 hero-glow architectural-dots overflow-hidden">
+      {/* HERO PRINCIPAL */}
+      <section className="relative pt-14 pb-20 lg:pt-20 lg:pb-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
@@ -86,36 +85,36 @@ export default function HomePage() {
             {/* Tarjeta Institucional Ejecutiva con sombra 2D desplazada */}
             <div className="lg:col-span-5">
               <div className="relative">
-                {/* Sombra sólida 2D desplazada detrás del cuadro */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 translate-x-3 translate-y-3 -rotate-1 rounded-3xl bg-[#E5DFD5] border border-[#07375C]/10 shadow-[0_24px_48px_-14px_rgba(7,55,92,0.22)]"
+                  className="absolute inset-0 translate-x-3 translate-y-3 -rotate-1 rounded-3xl bg-[#E5DFD5] border border-[#07375C]/10"
                 />
-                <div className="relative bg-[#07375C] text-white rounded-3xl p-8 sm:p-10 shadow-[0_20px_40px_-15px_rgba(7,55,92,0.35)] border border-[#07375C]">
-                <div className="space-y-6">
-                  <BrandLogo variant="blue" size="lg" />
+                <div className="relative bg-[#07375C] text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-[#07375C]">
+                  <div className="space-y-6">
+                    <BrandLogo variant="blue" size="lg" />
 
-                  <div className="h-px bg-white/15 w-full" />
+                    <div className="h-px bg-white/15 w-full" />
 
-                  <p className="font-display text-xl sm:text-2xl font-light leading-snug text-white">
-                    “Transformamos el cumplimiento contable y fiscal en tranquilidad patrimonial y criterio estratégico.”
-                  </p>
+                    <p className="font-display text-xl sm:text-2xl font-light leading-snug text-white">
+                      “Transformamos el cumplimiento contable y fiscal en tranquilidad patrimonial y criterio estratégico.”
+                    </p>
 
-                  <div className="grid grid-cols-2 gap-4 pt-2">
-                    <div className="bg-white/10 rounded-xl p-4 border border-white/10">
-                      <div className="font-display text-sm font-semibold text-[#38BDF8] uppercase tracking-wider">
-                        Cobertura Regional
+                    <div className="grid grid-cols-2 gap-4 pt-2">
+                      <div className="bg-white/10 rounded-xl p-4 border border-white/10">
+                        <div className="font-display text-sm font-semibold text-[#38BDF8] uppercase tracking-wider">
+                          Cobertura Regional
+                        </div>
+                        <div className="text-xs text-white/90 mt-1">
+                          Cartagena, Barranquilla y Santa Marta
+                        </div>
                       </div>
-                      <div className="text-xs text-white/90 mt-1">
-                        Cartagena, Barranquilla y Santa Marta
-                      </div>
-                    </div>
-                    <div className="bg-white/10 rounded-xl p-4 border border-white/10">
-                      <div className="font-display text-sm font-semibold text-[#38BDF8] uppercase tracking-wider">
-                        Rigor Normativo
-                      </div>
-                      <div className="text-xs text-white/90 mt-1">
-                        Estándares NIIF, NIA y normativa DIAN
+                      <div className="bg-white/10 rounded-xl p-4 border border-white/10">
+                        <div className="font-display text-sm font-semibold text-[#38BDF8] uppercase tracking-wider">
+                          Rigor Normativo
+                        </div>
+                        <div className="text-xs text-white/90 mt-1">
+                          Estándares NIIF, NIA y normativa DIAN
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -124,8 +123,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* ==================== 4. INDICADORES DE CONFIANZA Y COBERTURA ==================== */}
-          <div id="cobertura" className="mt-16 bg-white border border-[#07375C]/12 rounded-2xl p-6 shadow-xs grid grid-cols-1 md:grid-cols-3 gap-6 scroll-mt-32">
+          {/* INDICADORES DE CONFIANZA Y COBERTURA */}
+          <div
+            id="cobertura"
+            className="mt-16 bg-white border border-[#07375C]/12 rounded-2xl p-6 shadow-xs grid grid-cols-1 md:grid-cols-3 gap-6 scroll-mt-32"
+          >
             <div className="flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center shrink-0">
                 <MapPin className="w-5 h-5" />
@@ -176,8 +178,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== 5. PRESENTACIÓN INSTITUCIONAL ==================== */}
-      <section id="firma" className="py-24 bg-white border-t border-[#07375C]/8">
+      {/* PRESENTACIÓN INSTITUCIONAL */}
+      <section id="firma" className="py-24 bg-[#F4F8FB] border-t border-[#07375C]/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
@@ -224,7 +226,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="bg-[#F2F6FA] rounded-2xl p-8 sm:p-10 border border-[#07375C]/12 space-y-6">
+              <div className="bg-white rounded-2xl p-8 sm:p-10 border border-[#07375C]/12 shadow-xs space-y-6">
                 <div className="flex items-center justify-between">
                   <span className="font-display text-xs font-medium tracking-[0.18em] uppercase text-[#00A3E0]">
                     Dirección Ejecutiva
@@ -266,21 +268,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== 6. SERVICIOS PROFESIONALES ==================== */}
+      {/* SERVICIOS PROFESIONALES */}
       <PracticeAreas
         onSelectServiceForBooking={(srvTitle) => setBookingService(srvTitle)}
       />
 
-      {/* ==================== 7. AGENDA DE ASESORÍAS (OBLIGATORIO DESPUÉS DE SERVICIOS) ==================== */}
+      {/* AGENDA DE ASESORÍAS */}
       <BookingSection preselectedService={bookingService} />
 
-      {/* ==================== 8. DIAGNÓSTICO FISCAL Y CONTABLE ==================== */}
+      {/* DIAGNÓSTICO FISCAL Y CONTABLE */}
       <FiscalHealthDiagnostic onSelectResult={(msg) => setPrefilledMessage(msg)} />
 
-      {/* ==================== 9. METODOLOGÍA DE TRABAJO & 13. PREGUNTAS FRECUENTES ==================== */}
+      {/* METODOLOGÍA DE TRABAJO & PREGUNTAS FRECUENTES */}
       <MethodologyAndFaq />
 
-      {/* ==================== 11. ACTUALIDAD TRIBUTARIA & 12. INSTAGRAM ==================== */}
+      {/* ACTUALIDAD TRIBUTARIA & INSTAGRAM */}
       <section id="actualidad" className="py-20 bg-[#F2F6FA] border-t border-[#07375C]/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -345,7 +347,6 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Bloque Editorial Instagram: Conecta con TSV */}
           <div className="bg-[#07375C] text-white rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
               <span className="inline-block font-display text-xs font-medium tracking-[0.22em] uppercase text-[#38BDF8]">
@@ -372,13 +373,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== 14. CONTACTO, UBICACIÓN Y HORARIOS ==================== */}
+      {/* CONTACTO, UBICACIÓN Y HORARIOS */}
       <ContactForm prefilledMessage={prefilledMessage} />
 
-      {/* ==================== 15. FOOTER INSTITUCIONAL ==================== */}
+      {/* FOOTER INSTITUCIONAL */}
       <Footer />
-
-      <WhatsAppFloat />
     </div>
   );
 }

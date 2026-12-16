@@ -35,7 +35,7 @@ export function TopInfoBar() {
         }
       } catch {
         setIsOpenNow(true);
-        setStatusLabel("Lun–Vie 8:00 a. m. – 6:00 p. m.");
+        setStatusLabel("Lun–Vie 8:00 a. m. – 6:00 p. m. (Colombia)");
       }
     };
 

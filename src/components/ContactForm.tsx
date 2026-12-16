@@ -158,7 +158,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                 </div>
                 <div className="text-xs text-[#2B4C65] space-y-1">
                   <div className="font-display font-medium uppercase tracking-wider text-[#07375C]">
-                    Horarios de Atención
+                    Horarios de Atención (Colombia)
                   </div>
                   <div>Lunes a Viernes: 8:00 a. m. – 6:00 p. m.</div>
                   <div>Cobertura regional: Cartagena, Barranquilla y Santa Marta</div>

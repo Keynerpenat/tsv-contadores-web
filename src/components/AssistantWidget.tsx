@@ -25,7 +25,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/tsvcontadorespublicos/";
 function generateAssistantReply(input: string): string {
   const q = input.toLowerCase();
   if (q.includes("cita") || q.includes("agendar") || q.includes("whatsapp") || q.includes("correo")) {
-    return "Puedes agendar en /agenda eligiendo servicio, modalidad (Virtual o Presencial en Cartagena), fecha y hora. Al confirmar se registra en keynerpenatorres@gmail.com y te habilita un botón directo para enviar tu comprobante por WhatsApp (+57 301 354 6932).";
+    return "Puedes agendar en la sección de Agenda eligiendo servicio, modalidad (Virtual o Presencial en Cartagena), fecha y hora. Al confirmar se registra en keynerpenatorres@gmail.com y te habilita un botón directo para enviar tu comprobante por WhatsApp (+57 301 354 6932).";
   }
   if (q.includes("cartagena") || q.includes("barranquilla") || q.includes("santa marta") || q.includes("fuera") || q.includes("cobertura")) {
     return "Nuestra sede principal está en Cartagena de Indias (Centro Banco Cafetero, Of. 602), con cobertura activa en Barranquilla, Santa Marta y asesoría contable, tributaria y financiera virtual en toda Colombia.";
@@ -33,7 +33,7 @@ function generateAssistantReply(input: string): string {
   if (q.includes("revisor") || q.includes("niif") || q.includes("dian") || q.includes("exogena") || q.includes("exógena")) {
     return "Acompañamos procesos de Revisoría Fiscal, adopción/mantenimiento NIIF, planeación y declaraciones tributarias ante la DIAN, información exógena, nómina electrónica y diagnóstico de salud fiscal.";
   }
-  return "En TSV — Thomas Santoya Contadores Públicos S.A.S. brindamos Contabilidad y NIIF, Planeación Tributaria DIAN, Revisoría Fiscal, Auditoría y Consultoría Financiera. Puedes realizar el Test Fiscal o agendar una cita en /agenda.";
+  return "En TSV — Thomas Santoya Contadores Públicos S.A.S. brindamos Contabilidad y NIIF, Planeación Tributaria DIAN, Revisoría Fiscal, Auditoría y Consultoría Financiera. Puedes realizar el Test Fiscal o agendar una cita en la Agenda.";
 }
 
 export function AssistantWidget() {
@@ -62,7 +62,7 @@ export function AssistantWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {chatOpen && (
-        <div className="w-[330px] sm:w-[370px] rounded-2xl bg-white border border-[#07375C]/15 shadow-[0_24px_60px_-15px_rgba(7,55,92,0.38)] overflow-hidden flex flex-col">
+        <div className="w-[330px] sm:w-[370px] rounded-2xl bg-white border border-[#07375C]/15 shadow-2xl overflow-hidden flex flex-col">
           <div className="bg-[#07375C] text-white px-4 py-3.5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-[#00A3E0]/20 border border-[#38BDF8]/40 flex items-center justify-center">
@@ -94,7 +94,7 @@ export function AssistantWidget() {
                 className={`rounded-xl px-3.5 py-2.5 leading-relaxed ${
                   m.sender === "user"
                     ? "bg-[#00A3E0] text-white ml-7 font-medium"
-                    : "bg-white text-[#07375C] border border-[#07375C]/10 mr-5 shadow-2xs"
+                    : "bg-white text-[#07375C] border border-[#07375C]/10 mr-5"
                 }`}
               >
                 {m.text}
@@ -117,7 +117,7 @@ export function AssistantWidget() {
 
           <div className="px-3.5 py-2 bg-[#F2F6FA] border-t border-[#07375C]/10 flex items-center justify-between gap-2 text-[11px]">
             <a
-              href="/agenda"
+              href="/#agenda"
               onClick={() => setChatOpen(false)}
               className="inline-flex items-center gap-1 font-display font-semibold uppercase text-[#07375C] hover:text-[#00A3E0]"
             >
@@ -167,7 +167,7 @@ export function AssistantWidget() {
               setMenuOpen(false);
               setChatOpen(true);
             }}
-            className="inline-flex items-center gap-3 bg-white hover:bg-[#F8FBFE] text-[#07375C] border border-[#07375C]/15 pl-4 pr-2.5 py-2 rounded-full shadow-[0_14px_30px_-8px_rgba(7,55,92,0.28)] transition-all hover:-translate-x-0.5"
+            className="inline-flex items-center gap-3 bg-white hover:bg-[#F8FBFE] text-[#07375C] border border-[#07375C]/15 pl-4 pr-2.5 py-2 rounded-full shadow-md transition-all"
           >
             <span className="font-display text-xs font-semibold tracking-wide">
               Asistente Virtual (Chatbot)
@@ -182,7 +182,7 @@ export function AssistantWidget() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
-            className="inline-flex items-center gap-3 bg-white hover:bg-[#F8FBFE] text-[#07375C] border border-[#07375C]/15 pl-4 pr-2.5 py-2 rounded-full shadow-[0_14px_30px_-8px_rgba(7,55,92,0.28)] transition-all hover:-translate-x-0.5"
+            className="inline-flex items-center gap-3 bg-white hover:bg-[#F8FBFE] text-[#07375C] border border-[#07375C]/15 pl-4 pr-2.5 py-2 rounded-full shadow-md transition-all"
           >
             <span className="font-display text-xs font-semibold tracking-wide">
               Hablar por WhatsApp
@@ -197,7 +197,7 @@ export function AssistantWidget() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
-            className="inline-flex items-center gap-3 bg-white hover:bg-[#F8FBFE] text-[#07375C] border border-[#07375C]/15 pl-4 pr-2.5 py-2 rounded-full shadow-[0_14px_30px_-8px_rgba(7,55,92,0.28)] transition-all hover:-translate-x-0.5"
+            className="inline-flex items-center gap-3 bg-white hover:bg-[#F8FBFE] text-[#07375C] border border-[#07375C]/15 pl-4 pr-2.5 py-2 rounded-full shadow-md transition-all"
           >
             <span className="font-display text-xs font-semibold tracking-wide">
               Hablar por Instagram
@@ -219,7 +219,7 @@ export function AssistantWidget() {
           }
         }}
         aria-expanded={menuOpen || chatOpen}
-        className="h-14 inline-flex items-center gap-2.5 bg-[#07375C] hover:bg-[#00A3E0] text-white font-display text-xs font-semibold uppercase tracking-wider px-5 rounded-full shadow-[0_16px_34px_-10px_rgba(7,55,92,0.45)] border border-[#38BDF8]/35 transition-all whitespace-nowrap"
+        className="h-14 inline-flex items-center gap-2.5 bg-[#07375C] hover:bg-[#00A3E0] text-white font-display text-xs font-semibold uppercase tracking-wider px-5 rounded-full shadow-lg border border-[#38BDF8]/35 transition-all whitespace-nowrap"
       >
         <MessageSquare className="w-4 h-4 text-[#38BDF8]" />
         <span>{chatOpen ? "Cerrar Chat" : "Asistente TSV"}</span>
