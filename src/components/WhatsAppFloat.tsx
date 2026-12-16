@@ -46,7 +46,7 @@ export function WhatsAppFloat() {
             </button>
           </div>
 
-          <div className="p-4 space-y-3.5 bg-[#FAF7F2]">
+          <div className="p-4 space-y-3.5 bg-[#F2F6FA]">
             <div className="bg-white rounded-xl p-3 border border-[#07375C]/10 text-xs text-[#2B4C65] leading-relaxed">
               Bienvenido a <strong className="text-[#07375C]">TSV Contadores Públicos S.A.S.</strong> Escríbenos directamente para resolver tus inquietudes contables, tributarias o agendar una asesoría.
             </div>

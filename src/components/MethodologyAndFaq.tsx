@@ -60,7 +60,7 @@ export function MethodologyAndFaq() {
   return (
     <>
       {/* Metodología de Trabajo */}
-      <section className="py-24 bg-[#FAF7F2] border-t border-[#07375C]/10">
+      <section className="py-24 bg-[#F2F6FA] border-t border-[#07375C]/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-2xl mb-14">
             <span className="inline-block font-display text-xs font-medium tracking-[0.22em] uppercase text-[#00A3E0] mb-3">

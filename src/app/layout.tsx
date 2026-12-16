@@ -26,8 +26,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans antialiased bg-[#FAF7F2] text-[#07375C] overflow-x-hidden">
+      <body className="font-sans antialiased bg-[#F2F6FA] text-[#07375C] overflow-x-hidden">
         {children}
+              <AssistantWidget />
       </body>
     </html>
   );

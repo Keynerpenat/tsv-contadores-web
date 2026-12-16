@@ -1,48 +1,37 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --font-outfit: "Outfit", "Semplicita Pro", system-ui, sans-serif;
-  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+@theme {
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #faf7f2;
-    color: #07375c;
+    background-color: #F7FAFC;
+    color: #07375C;
   }
 
-  ::selection {
-    background-color: #00a3e0;
-    color: #ffffff;
+  body {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(0, 163, 224, 0.08), transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(7, 55, 92, 0.07), transparent 45%),
+      linear-gradient(180deg, #F8FBFE 0%, #F2F6FA 55%, #F7FAFC 100%);
+    color: #07375C;
+    overflow-x: hidden;
   }
 }
 
-@layer utilities {
-  .architectural-dots {
-    background-image: radial-gradient(rgba(7, 55, 92, 0.085) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
+.tsv-elevated-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(7, 55, 92, 0.10);
+  box-shadow:
+    0 18px 40px -15px rgba(7, 55, 92, 0.14),
+    0 4px 12px -4px rgba(0, 163, 224, 0.08);
+}
 
-  .hero-glow {
-    background:
-      radial-gradient(circle at 82% 22%, rgba(0, 163, 224, 0.16) 0%, transparent 48%),
-      radial-gradient(circle at 12% 78%, rgba(214, 198, 173, 0.36) 0%, transparent 52%),
-      linear-gradient(180deg, #ffffff 0%, #faf7f2 100%);
-  }
-
-  @keyframes floatSlow {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-4px);
-    }
-  }
-
-  .animate-float-slow {
-    animation: floatSlow 3.6s ease-in-out infinite;
-  }
+.tsv-hero-depth {
+  box-shadow:
+    0 24px 55px -18px rgba(7, 55, 92, 0.24),
+    0 10px 24px -10px rgba(0, 163, 224, 0.18);
 }

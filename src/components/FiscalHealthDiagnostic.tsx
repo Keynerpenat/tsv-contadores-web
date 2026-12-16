@@ -81,7 +81,7 @@ export function FiscalHealthDiagnostic({ onSelectResult }: DiagnosticProps) {
   const diagnosis = getDiagnosis();
 
   return (
-    <section id="diagnostico" className="py-24 bg-[#FAF7F2]">
+    <section id="diagnostico" className="py-24 bg-[#F2F6FA]">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-block font-display text-xs font-medium tracking-[0.22em] uppercase text-[#00A3E0] mb-3">
@@ -98,7 +98,7 @@ export function FiscalHealthDiagnostic({ onSelectResult }: DiagnosticProps) {
         <div className="bg-white border border-[#07375C]/12 rounded-3xl p-6 sm:p-10 shadow-sm">
           <div className="space-y-7">
             {questions.map((q, idx) => (
-              <div key={q.id} className="bg-[#FAF7F2] rounded-2xl p-6 border border-[#07375C]/8">
+              <div key={q.id} className="bg-[#F2F6FA] rounded-2xl p-6 border border-[#07375C]/8">
                 <div className="font-display text-xs font-medium tracking-widest uppercase text-[#00A3E0] mb-1.5">
                   Indicador 0{idx + 1}
                 </div>

@@ -36,7 +36,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#07375C]">
+    <div className="min-h-screen flex flex-col bg-[#F2F6FA] text-[#07375C]">
       <Navbar />
 
       {/* ==================== 3. HERO PRINCIPAL ==================== */}
@@ -218,7 +218,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="bg-[#FAF7F2] rounded-2xl p-8 sm:p-10 border border-[#07375C]/12 space-y-6">
+              <div className="bg-[#F2F6FA] rounded-2xl p-8 sm:p-10 border border-[#07375C]/12 space-y-6">
                 <div className="flex items-center justify-between">
                   <span className="font-display text-xs font-medium tracking-[0.18em] uppercase text-[#00A3E0]">
                     Dirección Ejecutiva
@@ -275,7 +275,7 @@ export default function HomePage() {
       <MethodologyAndFaq />
 
       {/* ==================== 11. ACTUALIDAD TRIBUTARIA & 12. INSTAGRAM ==================== */}
-      <section id="actualidad" className="py-20 bg-[#FAF7F2] border-t border-[#07375C]/10">
+      <section id="actualidad" className="py-20 bg-[#F2F6FA] border-t border-[#07375C]/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>

@@ -12,6 +12,8 @@ import {
   Download,
   ArrowLeft,
   ShieldCheck,
+  MessageSquare,
+  Mail,
 } from "lucide-react";
 import { SERVICES_DATA } from "@/data/servicesData";
 
@@ -95,9 +97,25 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
   const isDateAvailable = (y: number, m: number, d: number) => {
     const dateObj = new Date(y, m, d);
     const dayOfWeek = dateObj.getDay();
-    if (dayOfWeek === 0 || dayOfWeek === 6) return false; // Fines de semana sin atención ordinaria
-    if (dateObj <= today) return false; // Mínimo 1 día de anticipación
+    if (dayOfWeek === 0 || dayOfWeek === 6) return false;
+    if (dateObj <= today) return false;
     return true;
+  };
+
+  const buildWhatsAppConfirmationUrl = () => {
+    const msg = [
+      `Hola equipo *TSV Contadores Públicos S.A.S*, acabo de solicitar una cita:`,
+      `• *Servicio:* ${selectedService}`,
+      `• *Modalidad:* ${modality}`,
+      `• *Fecha:* ${formatReadableDate(selectedDate)} (${selectedTime} COT)`,
+      `• *Nombre:* ${clientName}${company ? ` — ${company}` : ""}`,
+      `• *Correo:* ${email}`,
+      `• *Ciudad:* ${city}`,
+      notes ? `• *Motivo:* ${notes}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    return `https://wa.me/573007128788?text=${encodeURIComponent(msg)}`;
   };
 
   const handleConfirmBooking = async () => {
@@ -181,24 +199,23 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
   };
 
   return (
-    <section id="agenda" className="py-24 bg-white border-b border-[#07375C]/10">
+    <section id="agenda" className="py-24 bg-[#F2F6FA] border-y border-[#07375C]/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Columna Izquierda: Explicación, beneficios y modalidades */}
           <div className="lg:col-span-5 space-y-6">
-            <span className="inline-block font-display text-xs font-medium tracking-[0.22em] uppercase text-[#00A3E0]">
+            <span className="inline-block font-display text-xs font-semibold tracking-[0.22em] uppercase text-[#00A3E0]">
               Agendamiento Directo
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-light text-[#07375C] leading-tight">
               Agenda tu <span className="font-normal text-[#00A3E0]">asesoría</span>
             </h2>
             <p className="text-[#2B4C65] text-sm sm:text-base leading-relaxed">
-              Selecciona el servicio que necesitas y encuentra el momento adecuado para conversar con nuestro equipo.
+              Selecciona el servicio, elige fecha y hora en hora de Colombia y recibe confirmación tanto por correo como con comprobante listo para WhatsApp.
             </p>
 
-            <div className="bg-[#FAF7F2] rounded-2xl p-6 border border-[#07375C]/10 space-y-4">
+            <div className="bg-white rounded-2xl p-6 border border-[#07375C]/12 shadow-[0_14px_30px_-14px_rgba(7,55,92,0.14)] space-y-4">
               <div className="font-display text-xs font-semibold uppercase tracking-wider text-[#07375C]">
-                Modalidades de Atención
+                Modalidades y Confirmación Doble
               </div>
               <div className="space-y-3 text-xs sm:text-sm text-[#2B4C65]">
                 <div className="flex items-start gap-3">
@@ -210,7 +227,13 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                 <div className="flex items-start gap-3">
                   <Building2 className="w-4 h-4 text-[#00A3E0] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-[#07375C]">Asesoría Presencial:</strong> En nuestra sede principal (Centro Banco Cafetero, Of. 602, Cartagena de Indias).
+                    <strong className="text-[#07375C]">Asesoría Presencial:</strong> Centro Banco Cafetero, Of. 602, Cartagena de Indias.
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-[#07375C]">Correo + WhatsApp:</strong> Registro inmediato al correo de la firma y envío directo de tu resumen a WhatsApp.
                   </div>
                 </div>
               </div>
@@ -223,27 +246,12 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#00A3E0]" />
-                <span>Sesión confidencial bajo reserva profesional</span>
+                <span>Sesión confidencial bajo reserva profesional de Contador Público</span>
               </div>
-            </div>
-
-            <div className="pt-2">
-              <a
-                href={`https://wa.me/573007128788?text=${encodeURIComponent(
-                  `Hola TSV Contadores Públicos, me gustaría consultar disponibilidad para una asesoría en ${selectedService}.`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-display font-medium uppercase tracking-wider text-[#00A3E0] hover:text-[#07375C] transition-colors"
-              >
-                ¿Prefieres coordinar por WhatsApp (+57 300 7128788)? →
-              </a>
             </div>
           </div>
 
-          {/* Columna Derecha: Flujo de Reserva Paso a Paso */}
-          <div className="lg:col-span-7 bg-[#FAF7F2] rounded-2xl p-6 sm:p-9 border border-[#07375C]/12 shadow-xs">
-            {/* Indicador de pasos */}
+          <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-9 border border-[#07375C]/12 shadow-[0_20px_45px_-16px_rgba(7,55,92,0.16)]">
             <div className="flex items-center justify-between text-xs font-display uppercase tracking-wider text-[#2B4C65] pb-5 mb-6 border-b border-[#07375C]/10">
               <span className={step === "schedule" ? "text-[#00A3E0] font-semibold" : ""}>
                 1. Servicio y Fecha
@@ -260,7 +268,6 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
 
             {step === "schedule" && (
               <div className="space-y-6">
-                {/* Paso 1: Servicio */}
                 <div>
                   <label className="block font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] mb-2.5">
                     Paso 1 • Selecciona el servicio
@@ -275,8 +282,8 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                           onClick={() => setSelectedService(srv.shortTitle)}
                           className={`text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition-all ${
                             active
-                              ? "bg-[#07375C] text-white border-[#07375C] font-medium"
-                              : "bg-white text-[#07375C] border-[#07375C]/12 hover:border-[#00A3E0]"
+                              ? "bg-[#07375C] text-white border-[#07375C] font-medium shadow-sm"
+                              : "bg-[#F8FBFE] text-[#07375C] border-[#07375C]/12 hover:border-[#00A3E0]"
                           }`}
                         >
                           {srv.shortTitle}
@@ -286,7 +293,6 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   </div>
                 </div>
 
-                {/* Paso 2: Modalidad */}
                 <div>
                   <label className="block font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] mb-2.5">
                     Paso 2 • Modalidad de atención
@@ -301,8 +307,8 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                           onClick={() => setModality(mod)}
                           className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-xs sm:text-sm font-medium transition-all ${
                             active
-                              ? "bg-[#00A3E0] text-white border-[#00A3E0]"
-                              : "bg-white text-[#07375C] border-[#07375C]/12 hover:border-[#00A3E0]"
+                              ? "bg-[#00A3E0] text-white border-[#00A3E0] shadow-sm"
+                              : "bg-[#F8FBFE] text-[#07375C] border-[#07375C]/12 hover:border-[#00A3E0]"
                           }`}
                         >
                           {mod === "Virtual" ? (
@@ -317,7 +323,6 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   </div>
                 </div>
 
-                {/* Paso 3: Calendario Mensual Interactivo */}
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <label className="font-display text-xs font-semibold uppercase tracking-wider text-[#07375C]">
@@ -326,11 +331,9 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() =>
-                          setCurrentMonth(new Date(year, month - 1, 1))
-                        }
+                        onClick={() => setCurrentMonth(new Date(year, month - 1, 1))}
                         aria-label="Mes anterior"
-                        className="p-1.5 rounded-lg bg-white border border-[#07375C]/12 text-[#07375C] hover:border-[#00A3E0]"
+                        className="p-1.5 rounded-lg bg-[#F8FBFE] border border-[#07375C]/12 text-[#07375C] hover:border-[#00A3E0]"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
@@ -339,18 +342,16 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                       </span>
                       <button
                         type="button"
-                        onClick={() =>
-                          setCurrentMonth(new Date(year, month + 1, 1))
-                        }
+                        onClick={() => setCurrentMonth(new Date(year, month + 1, 1))}
                         aria-label="Mes siguiente"
-                        className="p-1.5 rounded-lg bg-white border border-[#07375C]/12 text-[#07375C] hover:border-[#00A3E0]"
+                        className="p-1.5 rounded-lg bg-[#F8FBFE] border border-[#07375C]/12 text-[#07375C] hover:border-[#00A3E0]"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
 
-                  <div className="bg-white rounded-xl p-4 border border-[#07375C]/12">
+                  <div className="bg-[#F8FBFE] rounded-xl p-4 border border-[#07375C]/12">
                     <div className="grid grid-cols-7 gap-1 text-center mb-2">
                       {DAYS_ES.map((d) => (
                         <div
@@ -387,7 +388,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                               isSelected
                                 ? "bg-[#00A3E0] text-white font-bold shadow-xs"
                                 : available
-                                ? "bg-[#EBF7FD]/60 text-[#07375C] hover:bg-[#00A3E0]/20 border border-[#00A3E0]/25"
+                                ? "bg-white text-[#07375C] hover:bg-[#00A3E0]/15 border border-[#00A3E0]/25"
                                 : "bg-slate-100 text-slate-400 cursor-not-allowed"
                             }`}
                           >
@@ -399,25 +400,9 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                         );
                       })}
                     </div>
-
-                    <div className="flex flex-wrap items-center gap-4 mt-3 pt-3 border-t border-slate-100 text-[11px] text-[#2B4C65]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                        Disponible
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#00A3E0]" />
-                        Seleccionada
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-slate-300" />
-                        Sin atención / Pasada
-                      </span>
-                    </div>
                   </div>
                 </div>
 
-                {/* Paso 4: Horarios disponibles */}
                 {selectedDate && (
                   <div>
                     <label className="block font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] mb-2.5">
@@ -434,7 +419,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                             className={`py-2.5 px-3 rounded-xl border text-xs font-medium transition-all ${
                               active
                                 ? "bg-[#07375C] text-white border-[#07375C]"
-                                : "bg-white text-[#07375C] border-[#07375C]/15 hover:border-[#00A3E0]"
+                                : "bg-[#F8FBFE] text-[#07375C] border-[#07375C]/15 hover:border-[#00A3E0]"
                             }`}
                           >
                             {slot}
@@ -449,7 +434,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   type="button"
                   disabled={!selectedDate || !selectedTime}
                   onClick={() => setStep("details")}
-                  className="w-full bg-[#00A3E0] disabled:bg-slate-300 hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.14em] uppercase py-4 rounded-xl transition-colors"
+                  className="w-full bg-[#00A3E0] disabled:bg-slate-300 hover:bg-[#07375C] text-white font-display text-xs font-semibold tracking-[0.14em] uppercase py-4 rounded-xl transition-colors"
                 >
                   Continuar con tus datos
                 </button>
@@ -464,7 +449,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                 }}
                 className="space-y-4"
               >
-                <div className="bg-white rounded-xl p-3.5 border border-[#00A3E0]/30 text-xs text-[#07375C] flex flex-wrap items-center justify-between gap-2">
+                <div className="bg-[#F2F6FA] rounded-xl p-3.5 border border-[#00A3E0]/30 text-xs text-[#07375C] flex flex-wrap items-center justify-between gap-2">
                   <span>
                     <strong>{selectedService}</strong> • {modality} •{" "}
                     {formatReadableDate(selectedDate)} ({selectedTime})
@@ -488,7 +473,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                       required
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FBFE] text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                     />
                   </div>
                   <div>
@@ -499,7 +484,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FBFE] text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                     />
                   </div>
                 </div>
@@ -514,7 +499,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FBFE] text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                     />
                   </div>
                   <div>
@@ -526,7 +511,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FBFE] text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                     />
                   </div>
                 </div>
@@ -538,7 +523,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   <select
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FBFE] text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                   >
                     <option>Cartagena de Indias</option>
                     <option>Barranquilla</option>
@@ -556,8 +541,8 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     required
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Describe brevemente el tema que deseas tratar en la asesoría..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
+                    placeholder="Ej. Cierre contable NIIF, exógena DIAN, revisoría fiscal, constitución S.A.S..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FBFE] text-sm text-[#07375C] focus:outline-none focus:border-[#00A3E0]"
                   />
                 </div>
 
@@ -570,7 +555,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     className="mt-0.5 rounded border-slate-300 text-[#00A3E0] focus:ring-[#00A3E0]"
                   />
                   <span>
-                    Autorizo el tratamiento de mis datos personales por parte de TSV — Thomas Santoya Contadores Públicos S.A.S. conforme a la Ley 1581 de 2012 para gestionar esta solicitud.
+                    Autorizo el tratamiento de mis datos personales por parte de TSV — Thomas Santoya Contadores Públicos S.A.S. conforme a la Ley 1581 de 2012.
                   </span>
                 </label>
 
@@ -585,7 +570,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.14em] uppercase py-3.5 rounded-xl transition-colors"
+                    className="flex-1 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-semibold tracking-[0.14em] uppercase py-3.5 rounded-xl transition-colors"
                   >
                     Revisar resumen de reserva
                   </button>
@@ -598,7 +583,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                 <h3 className="font-display text-xl font-normal text-[#07375C]">
                   Resumen de tu solicitud de asesoría
                 </h3>
-                <div className="bg-white rounded-xl p-5 border border-[#07375C]/12 space-y-2.5 text-xs sm:text-sm">
+                <div className="bg-[#F8FBFE] rounded-xl p-5 border border-[#07375C]/12 space-y-2.5 text-xs sm:text-sm">
                   <div className="flex justify-between">
                     <span className="text-[#2B4C65]">Servicio:</span>
                     <strong className="text-[#07375C]">{selectedService}</strong>
@@ -620,7 +605,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     </strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#2B4C65]">Contacto:</span>
+                    <span className="text-[#2B4C65]">Correo / WhatsApp:</span>
                     <strong className="text-[#07375C]">
                       {email} • {phone}
                     </strong>
@@ -640,9 +625,9 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     type="button"
                     disabled={submitting}
                     onClick={handleConfirmBooking}
-                    className="flex-1 bg-[#07375C] hover:bg-[#00A3E0] text-white font-display text-xs font-medium tracking-[0.14em] uppercase py-3.5 rounded-xl transition-colors"
+                    className="flex-1 bg-[#07375C] hover:bg-[#00A3E0] text-white font-display text-xs font-semibold tracking-[0.14em] uppercase py-3.5 rounded-xl transition-colors"
                   >
-                    {submitting ? "Registrando solicitud..." : "Confirmar solicitud de cita"}
+                    {submitting ? "Registrando cita..." : "Confirmar cita (Correo + WhatsApp)"}
                   </button>
                 </div>
               </div>
@@ -654,39 +639,39 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <h3 className="font-display text-2xl font-normal text-[#07375C]">
-                  Solicitud de Asesoría Registrada
+                  ¡Cita Registrada con Éxito!
                 </h3>
                 <p className="text-xs sm:text-sm text-[#2B4C65] max-w-md mx-auto leading-relaxed">
-                  Hemos recibido tu solicitud para <strong>{selectedService}</strong> el{" "}
-                  <strong>{formatReadableDate(selectedDate)}</strong> a las{" "}
-                  <strong>{selectedTime}</strong> (hora de Colombia). Nuestro equipo confirmará el enlace o sala a la brevedad.
+                  Enviamos el registro al correo de la firma y dejamos listo tu comprobante para <strong>WhatsApp</strong> y tu calendario: <strong>{selectedService}</strong> el <strong>{formatReadableDate(selectedDate)}</strong> a las <strong>{selectedTime}</strong>.
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <a
+                    href={buildWhatsAppConfirmationUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-display text-xs font-semibold uppercase tracking-wider px-5 py-3.5 rounded-xl shadow-sm transition-colors"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    Enviar / Confirmar por WhatsApp
+                  </a>
+
                   <button
                     type="button"
                     onClick={downloadICS}
-                    className="inline-flex items-center gap-2 bg-white hover:bg-[#EBF7FD] text-[#07375C] border border-[#07375C]/20 font-display text-xs font-medium uppercase tracking-wider px-4 py-3 rounded-xl transition-colors"
+                    className="inline-flex items-center gap-2 bg-[#F8FBFE] hover:bg-[#EBF7FD] text-[#07375C] border border-[#07375C]/20 font-display text-xs font-medium uppercase tracking-wider px-4 py-3.5 rounded-xl transition-colors"
                   >
                     <Download className="w-4 h-4 text-[#00A3E0]" />
-                    Agregar a mi calendario (.ICS)
+                    Calendario (.ICS)
                   </button>
-
-                  <a
-                    href={`https://wa.me/573007128788?text=${encodeURIComponent(
-                      `Hola TSV Contadores Públicos, acabo de agendar una asesoría de ${selectedService} (${modality}) para el ${formatReadableDate(
-                        selectedDate
-                      )} a las ${selectedTime}. Mi nombre es ${clientName}.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-display text-xs font-medium uppercase tracking-wider px-4 py-3 rounded-xl transition-colors"
-                  >
-                    Confirmar por WhatsApp
-                  </a>
                 </div>
 
-                <div className="pt-2">
+                <div className="inline-flex items-center gap-1.5 text-[11px] text-[#2B4C65] pt-1">
+                  <Mail className="w-3.5 h-3.5 text-[#00A3E0]" />
+                  <span>Notificación registrada para tsvcontadorespublicossas2@gmail.com</span>
+                </div>
+
+                <div>
                   <button
                     type="button"
                     onClick={() => {

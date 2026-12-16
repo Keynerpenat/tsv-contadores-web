@@ -153,7 +153,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
               </div>
 
               <div className="flex items-start gap-3.5 pt-2 border-t border-slate-100">
-                <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] text-[#07375C] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#F2F6FA] text-[#07375C] flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div className="text-xs text-[#2B4C65] space-y-1">

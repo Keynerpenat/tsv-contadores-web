@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function NosotrosPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#07375C]">
+    <div className="min-h-screen flex flex-col bg-[#F2F6FA] text-[#07375C]">
       <Navbar />
 
       <main className="flex-1 pt-36 pb-20">

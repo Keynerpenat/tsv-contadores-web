@@ -1,45 +1,39 @@
-"use client";
-
 import React from "react";
 
 interface BrandLogoProps {
-  variant?: "light" | "blue";
-  size?: "sm" | "md" | "lg";
-  className?: string;
+  variant?: "dark" | "light";
+  showSubtext?: boolean;
 }
 
-export function BrandLogo({
-  variant = "light",
-  size = "md",
-  className = "",
-}: BrandLogoProps) {
-  const heightMap = {
-    sm: "h-12 sm:h-14",
-    md: "h-14 sm:h-16",
-    lg: "h-24 sm:h-28",
-  }[size];
-
-  if (variant === "blue") {
-    return (
-      <div className={`inline-flex items-center gap-3.5 select-none ${className}`}>
-        <div className="bg-white rounded-2xl p-2.5 shadow-sm inline-flex items-center justify-center shrink-0">
-          <img
-            src="/logo-tsv-original.png"
-            alt="THOMAS SANTOYA Contadores Públicos S.A.S."
-            className={`${heightMap} w-auto object-contain`}
-          />
-        </div>
-      </div>
-    );
-  }
-
+export function BrandLogo({ variant = "dark", showSubtext = true }: BrandLogoProps) {
+  const isLight = variant === "light";
   return (
-    <div className={`inline-flex items-center select-none ${className}`}>
-      <img
-        src="/logo-tsv-original.png"
-        alt="THOMAS SANTOYA Contadores Públicos S.A.S."
-        className={`${heightMap} w-auto object-contain`}
-      />
+    <div className="flex items-center gap-3 select-none">
+      <div className="w-10 h-10 rounded-xl bg-white p-1.5 shadow-sm border border-[#07375C]/10 flex items-center justify-center shrink-0">
+        <img
+          src="/isotipo-tsv.png"
+          alt="TSV Isotipo"
+          className="w-full h-full object-contain"
+        />
+      </div>
+      <div className="leading-tight">
+        <div
+          className={`font-display text-xs sm:text-sm font-bold tracking-[0.06em] uppercase ${
+            isLight ? "text-white" : "text-[#07375C]"
+          }`}
+        >
+          THOMAS <span className={isLight ? "text-[#38BDF8]" : "text-[#00A3E0]"}>SANTOYA</span>
+        </div>
+        {showSubtext && (
+          <div
+            className={`text-[10px] font-medium tracking-[0.14em] uppercase ${
+              isLight ? "text-sky-200/85" : "text-[#2B4C65]"
+            }`}
+          >
+            CONTADORES PÚBLICOS S.A.S
+          </div>
+        )}
+      </div>
     </div>
   );
 }
