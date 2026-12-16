@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
-import AssistantWidget from "@/components/AssistantWidget";
+import { AssistantWidget } from "@/components/AssistantWidget";
 import "./globals.css";
 
 const outfit = Outfit({
