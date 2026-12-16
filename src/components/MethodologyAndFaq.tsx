@@ -42,7 +42,7 @@ const faqs = [
   },
   {
     q: "¿Cómo funciona la primera asesoría?",
-    a: "Puedes reservar tu espacio en la sección Agenda de esta página eligiendo el servicio, modalidad (virtual o presencial), fecha y hora. En esa sesión revisamos tu situación actual y definimos los siguientes pasos.",
+    a: "Puedes solicitar una asesoría en la página Agenda eligiendo servicio, modalidad, fecha y hora de preferencia. El equipo confirma la disponibilidad antes de la sesión.",
   },
   {
     q: "¿Qué información debo tener a la mano para la consulta?",

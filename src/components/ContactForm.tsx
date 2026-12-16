@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { submitInquiry } from "./submitInquiry";
 import {
   Send,
   CheckCircle2,
@@ -25,7 +26,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
   const [service, setService] = useState("Revisoría Fiscal y Auditoría");
   const [message, setMessage] = useState(prefilledMessage);
   const [consent, setConsent] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   useEffect(() => {
     if (prefilledMessage) {
@@ -35,29 +36,18 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (status === "sending") return;
+    if (status === "sending" || !consent) return;
     setStatus("sending");
     try {
-      await fetch("https://formsubmit.co/ajax/keynerpenatorres@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `Nueva Consulta Ejecutiva TSV — ${company || name}`,
-          Nombre: name,
-          Empresa: company,
-          Correo: email,
-          Telefono: phone,
-          Ciudad: city,
-          Servicio: service,
-          Mensaje: message,
-        }),
+      await submitInquiry({
+        _subject: "Nueva consulta TSV",
+        Nombre: name.trim(), Empresa: company.trim(), Correo: email.trim(),
+        Telefono: phone.trim(), Ciudad: city, Servicio: service, Mensaje: message.trim(),
+        Autorizacion: "Sí",
       });
       setStatus("sent");
     } catch {
-      setStatus("sent");
+      setStatus("error");
     }
   };
 
@@ -147,7 +137,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     Correo Institucional
                   </div>
                   <div className="text-sm text-[#2B4C65] mt-0.5 break-all">
-                    keynerpenatorres@gmail.com
+                    tsvcontadorespublicossas2@gmail.com
                   </div>
                 </div>
               </div>
@@ -174,10 +164,10 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-display text-2xl font-normal text-[#07375C]">
-                  Solicitud Recibida Correctamente
+                  Solicitud enviada
                 </h3>
                 <p className="text-[#2B4C65] text-sm max-w-md mx-auto">
-                  Un socio de <strong>TSV — Thomas Santoya Contadores Públicos S.A.S.</strong> revisará su requerimiento y se pondrá en contacto a la brevedad.
+                  El servicio de envío aceptó tu solicitud. El equipo de TSV podrá ponerse en contacto contigo una vez la revise.
                 </p>
                 <button
                   type="button"
@@ -301,10 +291,11 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     className="mt-0.5 rounded border-slate-300 text-[#00A3E0] focus:ring-[#00A3E0]"
                   />
                   <span>
-                    Autorizo el tratamiento de mis datos personales por parte de TSV — Thomas Santoya Contadores Públicos S.A.S. conforme a la Ley 1581 de 2012.
+                    Autorizo a TSV a utilizar estos datos para responder mi consulta mediante FormSubmit y el correo de contacto. No incluyas información financiera sensible.
                   </span>
                 </label>
 
+                {status === "error" && <p role="alert" className="text-sm text-red-800 bg-red-50 p-3 rounded-lg">No pudimos confirmar el envío. Tus datos se conservan; intenta nuevamente o <a className="underline" href="https://wa.me/573013546932" target="_blank" rel="noopener noreferrer">escríbenos por WhatsApp</a>.</p>}
                 <button
                   type="submit"
                   disabled={status === "sending"}

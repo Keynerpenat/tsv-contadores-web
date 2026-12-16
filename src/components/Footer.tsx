@@ -17,7 +17,7 @@ export function Footer() {
             </p>
             <div className="pt-1">
               <Link
-                href="/#agenda"
+                href="/agenda"
                 className="inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-wider text-[#00A3E0] hover:text-[#07375C] transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -33,10 +33,12 @@ export function Footer() {
             <ul className="space-y-2 text-xs sm:text-sm text-[#2B4C65]">
               <li><Link href="/" className="hover:text-[#00A3E0] transition-colors">Inicio</Link></li>
               <li><Link href="/nosotros" className="hover:text-[#00A3E0] transition-colors">Nosotros</Link></li>
-              <li><Link href="/#servicios" className="hover:text-[#00A3E0] transition-colors">Servicios</Link></li>
-              <li><Link href="/#diagnostico" className="hover:text-[#00A3E0] transition-colors">Diagnóstico Fiscal</Link></li>
-              <li><Link href="/#agenda" className="hover:text-[#00A3E0] transition-colors">Agenda de Citas</Link></li>
-              <li><Link href="/#contacto" className="hover:text-[#00A3E0] transition-colors">Contacto</Link></li>
+              <li><Link href="/servicios" className="hover:text-[#00A3E0] transition-colors">Servicios</Link></li>
+              <li><Link href="/diagnostico" className="hover:text-[#00A3E0] transition-colors">Diagnóstico Fiscal</Link></li>
+              <li><Link href="/agenda" className="hover:text-[#00A3E0] transition-colors">Agenda de Citas</Link></li>
+              <li><Link href="/actualidad" className="hover:text-[#00A3E0] transition-colors">Actualidad y recursos</Link></li>
+              <li><Link href="/conecta" className="hover:text-[#00A3E0] transition-colors">Conecta con TSV</Link></li>
+              <li><Link href="/contacto" className="hover:text-[#00A3E0] transition-colors">Contacto</Link></li>
             </ul>
           </div>
 
@@ -71,11 +73,11 @@ export function Footer() {
                 <span>WhatsApp: +57 301 354 6932</span>
               </a>
               <a
-                href="mailto:keynerpenatorres@gmail.com"
+                href="mailto:tsvcontadorespublicossas2@gmail.com"
                 className="flex items-center gap-2 hover:text-[#00A3E0] transition-colors break-all"
               >
                 <Mail className="w-4 h-4 text-[#00A3E0] shrink-0" />
-                <span>keynerpenatorres@gmail.com</span>
+                <span>tsvcontadorespublicossas2@gmail.com</span>
               </a>
               <a
                 href="https://www.instagram.com/tsvcontadorespublicos/"
@@ -101,8 +103,8 @@ export function Footer() {
             <Link href="/nosotros" className="hover:text-[#00A3E0] transition-colors">
               Identidad Institucional
             </Link>
-            <Link href="/#contacto" className="hover:text-[#00A3E0] transition-colors">
-              Tratamiento de Datos (Ley 1581 de 2012)
+            <Link href="/contacto" className="hover:text-[#00A3E0] transition-colors">
+              Consultas sobre datos personales
             </Link>
           </div>
         </div>

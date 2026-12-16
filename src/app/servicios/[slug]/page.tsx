@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SERVICES_DATA } from "@/data/servicesData";
 import { CheckCircle2, AlertCircle, Calendar, ArrowLeft } from "lucide-react";
 
@@ -40,7 +39,7 @@ export default function ServiceDetailPage({
         <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-12">
           <div>
             <Link
-              href="/#servicios"
+              href="/servicios"
               className="inline-flex items-center gap-2 font-display text-xs font-medium uppercase tracking-wider text-[#00A3E0] hover:text-[#07375C] mb-6"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -61,7 +60,7 @@ export default function ServiceDetailPage({
 
             <div className="flex flex-wrap items-center gap-4 pt-6">
               <Link
-                href={`/?servicio=${encodeURIComponent(service.shortTitle)}#agenda`}
+                href={`/agenda?servicio=${encodeURIComponent(service.shortTitle)}`}
                 className="inline-flex items-center gap-2 bg-[#00A3E0] hover:bg-[#07375C] text-white font-display text-xs font-medium tracking-[0.14em] uppercase px-7 py-4 rounded-xl transition-colors"
               >
                 <Calendar className="w-4 h-4" />
@@ -153,7 +152,6 @@ export default function ServiceDetailPage({
       </main>
 
       <Footer />
-      <WhatsAppFloat />
     </div>
   );
 }

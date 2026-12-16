@@ -1,19 +1,9 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/plus-jakarta-sans";
 import { AssistantWidget } from "@/components/AssistantWidget";
+import { Reveal } from "@/components/Reveal";
 import "./globals.css";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-outfit",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
-});
 
 export const metadata: Metadata = {
   title: "TSV — Thomas Santoya Contadores Públicos S.A.S. | Auditoría, Tributaria y Finanzas",
@@ -27,10 +17,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${outfit.variable} ${plusJakartaSans.variable}`}>
+    <html lang="es-CO">
       <body className="font-sans antialiased bg-[#EAF1F7] text-[#07375C] overflow-x-hidden">
         {children}
         <AssistantWidget />
+        <Reveal />
       </body>
     </html>
   );

@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
+import { ArrowUpRight, CalendarDays, ClipboardCheck, Instagram, MessageCircle, Globe } from "lucide-react";
+export const metadata={title:"Conecta con TSV",description:"Acceso directo a los canales y herramientas de TSV."};
+export default function ConnectPage(){
+ const items=[{title:"Hablar por WhatsApp",href:"https://wa.me/573013546932",icon:MessageCircle,external:true},{title:"Solicitar una asesoría",href:"/agenda",icon:CalendarDays},{title:"Realizar diagnóstico fiscal",href:"/diagnostico",icon:ClipboardCheck},{title:"Explorar actualidad y recursos",href:"/actualidad",icon:Globe},{title:"Instagram de TSV",href:"https://www.instagram.com/tsvcontadorespublicos/",icon:Instagram,external:true}];
+ return <main className="min-h-screen bg-gradient-to-br from-[#EBF7FD] via-white to-[#F4EFE6] px-5 py-10"><div className="max-w-lg mx-auto"><div className="flex justify-center mb-8"><BrandLogo size="lg"/></div><h1 className="font-display text-4xl font-light text-center">Estamos para asesorarte.</h1><p className="text-center text-[#2B4C65] mt-3 mb-8">Cartagena · Barranquilla · Santa Marta</p><div className="bg-white/80 rounded-2xl border border-[#07375C]/10 p-3">{items.map(({title,href,icon:Icon,external})=><Link key={href} href={href} target={external?"_blank":undefined} rel={external?"noopener noreferrer":undefined} className="tsv-resource-row flex items-center gap-4 p-4 border-b last:border-b-0 border-[#07375C]/10 rounded-lg"><Icon size={20} className="text-[#008AC2]"/><span className="flex-1">{title}</span><ArrowUpRight size={17}/></Link>)}</div><Link href="/" className="block text-center text-[#0076A6] mt-7">Visitar página principal</Link></div></main>;
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { submitInquiry } from "./submitInquiry";
 import {
   Calendar as CalendarIcon,
   Clock,
@@ -53,7 +54,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
   );
   const [modality, setModality] = useState<"Virtual" | "Presencial">("Virtual");
   const [currentMonth, setCurrentMonth] = useState(() => {
-    const now = new Date();
+    const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Bogota" }));
     return new Date(now.getFullYear(), now.getMonth(), 1);
   });
   const [selectedDate, setSelectedDate] = useState<string>("");
@@ -68,6 +69,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
   const [notes, setNotes] = useState("");
   const [dataConsent, setDataConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   useEffect(() => {
     if (preselectedService) {
@@ -76,7 +78,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
     }
   }, [preselectedService]);
 
-  const today = new Date();
+  const today = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Bogota" }));
   today.setHours(0, 0, 0, 0);
 
   const year = currentMonth.getFullYear();
@@ -119,35 +121,20 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
   };
 
   const handleConfirmBooking = async () => {
-    setSubmitting(true);
+    if (submitting || !dataConsent || !selectedDate || !selectedTime) return;
+    setSubmitting(true); setSendError(false);
     try {
-      await fetch("https://formsubmit.co/ajax/keynerpenatorres@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `Nueva Reserva de Asesoría TSV — ${selectedService} (${formatReadableDate(selectedDate)})`,
-          Tipo: "Reserva de Asesoría desde Web",
-          Servicio: selectedService,
-          Modalidad: modality,
-          Fecha: formatReadableDate(selectedDate),
-          Hora_Colombia: selectedTime,
-          Nombre: clientName,
-          Empresa: company,
-          Correo: email,
-          WhatsApp: phone,
-          Ciudad: city,
-          Motivo: notes,
-        }),
+      await submitInquiry({
+        _subject: "Nueva solicitud de asesoría TSV",
+        Tipo: "Solicitud de asesoría (pendiente de confirmación)",
+        Servicio: selectedService, Modalidad: modality,
+        Fecha: formatReadableDate(selectedDate), Hora_Colombia: selectedTime,
+        Nombre: clientName.trim(), Empresa: company.trim(), Correo: email.trim(),
+        WhatsApp: phone.trim(), Ciudad: city, Motivo: notes.trim(), Autorizacion: "Sí",
       });
-    } catch {
-      // Fallback handled gracefully
-    } finally {
-      setSubmitting(false);
       setStep("confirmed");
-    }
+    } catch { setSendError(true); }
+    finally { setSubmitting(false); }
   };
 
   const downloadICS = () => {
@@ -180,9 +167,12 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
       "VERSION:2.0",
       "PRODID:-//TSV Contadores Publicos SAS//Agenda//ES",
       "BEGIN:VEVENT",
+      "STATUS:TENTATIVE",
+      `UID:${Date.now()}-tsv@tsvcontadores.local`,
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g,"")}`,
       `DTSTART;TZID=America/Bogota:${dtStart}`,
       `DTEND;TZID=America/Bogota:${dtEnd}`,
-      `SUMMARY:Asesoría TSV Contadores — ${selectedService}`,
+      `SUMMARY:Solicitud de asesoría TSV (pendiente) — ${selectedService}`,
       `DESCRIPTION:Modalidad: ${modality}. Cliente: ${clientName} (${company || "Independiente"}). Teléfono TSV: +57 301 3546932`,
       `LOCATION:${modality === "Presencial" ? "Centro Banco Cafetero Of. 602, Cartagena de Indias" : "Reunión Virtual (enlace enviado por TSV)"}`,
       "END:VEVENT",
@@ -210,12 +200,12 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
               Agenda tu <span className="font-normal text-[#00A3E0]">asesoría</span>
             </h2>
             <p className="text-[#2B4C65] text-sm sm:text-base leading-relaxed">
-              Selecciona el servicio, elige fecha y hora en hora de Colombia y recibe confirmación tanto por correo como con comprobante listo para WhatsApp.
+              Selecciona el servicio, elige fecha y hora en hora de Colombia y envía tu solicitud para que el equipo de TSV confirme la disponibilidad.
             </p>
 
             <div className="bg-white rounded-2xl p-6 border border-[#07375C]/12 shadow-[0_14px_30px_-14px_rgba(7,55,92,0.14)] space-y-4">
               <div className="font-display text-xs font-semibold uppercase tracking-wider text-[#07375C]">
-                Modalidades y Confirmación Doble
+                Modalidades de atención
               </div>
               <div className="space-y-3 text-xs sm:text-sm text-[#2B4C65]">
                 <div className="flex items-start gap-3">
@@ -233,7 +223,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                 <div className="flex items-start gap-3">
                   <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-[#07375C]">Correo + WhatsApp:</strong> Registro inmediato al correo de la firma y envío directo de tu resumen a WhatsApp.
+                    <strong className="text-[#07375C]">Correo + WhatsApp:</strong> Envío de solicitud por correo y opción de compartir tu resumen por WhatsApp.
                   </div>
                 </div>
               </div>
@@ -262,7 +252,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
               </span>
               <span>→</span>
               <span className={step === "review" || step === "confirmed" ? "text-[#00A3E0] font-semibold" : ""}>
-                3. Confirmación
+                3. Revisión
               </span>
             </div>
 
@@ -324,9 +314,9 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <label className="font-display text-xs font-semibold uppercase tracking-wider text-[#07375C]">
-                      Paso 3 • Selecciona una fecha disponible
+                      Paso 3 • Elige una fecha de preferencia
                     </label>
                     <div className="flex items-center gap-2">
                       <button
@@ -351,7 +341,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     </div>
                   </div>
 
-                  <div className="bg-[#F8FBFE] rounded-xl p-4 border border-[#07375C]/12">
+                  <div className="bg-[#F8FBFE] rounded-xl p-2 sm:p-4 border border-[#07375C]/12">
                     <div className="grid grid-cols-7 gap-1 text-center mb-2">
                       {DAYS_ES.map((d) => (
                         <div
@@ -378,7 +368,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                             type="button"
                             disabled={!available}
                             aria-label={`${dayNum} de ${MONTHS_ES[month]} ${
-                              available ? "disponible" : "no disponible"
+                              available ? "seleccionable" : "no seleccionable"
                             }`}
                             onClick={() => {
                               setSelectedDate(iso);
@@ -406,7 +396,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                 {selectedDate && (
                   <div>
                     <label className="block font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] mb-2.5">
-                      Paso 4 • Horarios disponibles (Hora de Colombia, America/Bogota)
+                      Paso 4 • Horarios sugeridos (hora de Colombia)
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                       {TIME_SLOTS.map((slot) => {
@@ -584,27 +574,27 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   Resumen de tu solicitud de asesoría
                 </h3>
                 <div className="bg-[#F8FBFE] rounded-xl p-5 border border-[#07375C]/12 space-y-2.5 text-xs sm:text-sm">
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2 break-all">
                     <span className="text-[#2B4C65]">Servicio:</span>
                     <strong className="text-[#07375C]">{selectedService}</strong>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2 break-all">
                     <span className="text-[#2B4C65]">Modalidad:</span>
                     <strong className="text-[#07375C]">{modality}</strong>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2 break-all">
                     <span className="text-[#2B4C65]">Fecha y hora (Colombia):</span>
                     <strong className="text-[#07375C]">
                       {formatReadableDate(selectedDate)} • {selectedTime}
                     </strong>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2 break-all">
                     <span className="text-[#2B4C65]">Solicitante:</span>
                     <strong className="text-[#07375C]">
                       {clientName} {company ? `(${company})` : ""}
                     </strong>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2 break-all">
                     <span className="text-[#2B4C65]">Correo / WhatsApp:</span>
                     <strong className="text-[#07375C]">
                       {email} • {phone}
@@ -612,7 +602,8 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                {sendError && <p role="alert" className="bg-red-50 text-red-800 text-sm p-3 rounded-lg">No pudimos confirmar el envío. Intenta de nuevo o <a className="underline" href={buildWhatsAppConfirmationUrl()} target="_blank" rel="noopener noreferrer">comparte tu solicitud por WhatsApp</a>.</p>}
+                <div className="flex flex-col sm:flex-row items-stretch gap-3">
                   <button
                     type="button"
                     onClick={() => setStep("details")}
@@ -627,7 +618,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     onClick={handleConfirmBooking}
                     className="flex-1 bg-[#07375C] hover:bg-[#00A3E0] text-white font-display text-xs font-semibold tracking-[0.14em] uppercase py-3.5 rounded-xl transition-colors"
                   >
-                    {submitting ? "Registrando cita..." : "Confirmar cita (Correo + WhatsApp)"}
+                    {submitting ? "Enviando solicitud..." : "Enviar solicitud"}
                   </button>
                 </div>
               </div>
@@ -639,10 +630,10 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <h3 className="font-display text-2xl font-normal text-[#07375C]">
-                  ¡Cita Registrada con Éxito!
+                  Solicitud enviada
                 </h3>
                 <p className="text-xs sm:text-sm text-[#2B4C65] max-w-md mx-auto leading-relaxed">
-                  Enviamos el registro al correo de la firma y dejamos listo tu comprobante para <strong>WhatsApp</strong> y tu calendario: <strong>{selectedService}</strong> el <strong>{formatReadableDate(selectedDate)}</strong> a las <strong>{selectedTime}</strong>.
+                  El servicio aceptó tu solicitud. La cita está pendiente de confirmación por TSV. Puedes compartir el resumen por <strong>WhatsApp</strong> y tu calendario: <strong>{selectedService}</strong> el <strong>{formatReadableDate(selectedDate)}</strong> a las <strong>{selectedTime}</strong>.
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -650,10 +641,10 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     href={buildWhatsAppConfirmationUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-display text-xs font-semibold uppercase tracking-wider px-5 py-3.5 rounded-xl shadow-sm transition-colors"
+                    className="inline-flex items-center gap-2 bg-[#087C46] hover:bg-[#076D3D] text-white font-display text-xs font-semibold uppercase tracking-wider px-5 py-3.5 rounded-xl shadow-sm transition-colors"
                   >
                     <MessageSquare className="w-4 h-4" />
-                    Enviar / Confirmar por WhatsApp
+                    Consultar por WhatsApp
                   </a>
 
                   <button
@@ -668,7 +659,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
 
                 <div className="inline-flex items-center gap-1.5 text-[11px] text-[#2B4C65] pt-1">
                   <Mail className="w-3.5 h-3.5 text-[#00A3E0]" />
-                  <span>Notificación registrada para keynerpenatorres@gmail.com</span>
+                  <span>Pendiente de confirmación por el equipo de TSV</span>
                 </div>
 
                 <div>
