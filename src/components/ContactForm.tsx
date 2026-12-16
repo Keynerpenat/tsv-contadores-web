@@ -38,7 +38,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
     if (status === "sending") return;
     setStatus("sending");
     try {
-      await fetch("https://formsubmit.co/ajax/tsvcontadorespublicossas2@gmail.com", {
+      await fetch("https://formsubmit.co/ajax/KEYNERPENATORRES@GMAIL.COM", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -109,12 +109,12 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     WhatsApp Ejecutivo Directo
                   </div>
                   <a
-                    href="https://wa.me/573007128788?text=Hola%20TSV%20Contadores%20P%C3%BAblicos,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa."
+                    href="https://wa.me/573013546932?text=Hola%20TSV%20Contadores%20P%C3%BAblicos,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm font-semibold text-[#00A3E0] hover:underline mt-0.5 inline-block"
                   >
-                    +57 300 7128788
+                    +57 301 3546932
                   </a>
                 </div>
               </div>
@@ -147,7 +147,7 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     Correo Institucional
                   </div>
                   <div className="text-sm text-[#2B4C65] mt-0.5 break-all">
-                    tsvcontadorespublicossas2@gmail.com
+                    KEYNERPENATORRES@GMAIL.COM
                   </div>
                 </div>
               </div>

@@ -16,7 +16,7 @@ export default function NosotrosPage() {
     <div className="min-h-screen flex flex-col bg-[#F2F6FA] text-[#07375C]">
       <Navbar />
 
-      <main className="flex-1 pt-36 pb-20">
+      <main className="flex-1 pt-14 pb-20">
         {/* Encabezado Institucional */}
         <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-16">
           <div className="max-w-3xl space-y-5">

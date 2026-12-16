@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: "¿Puedo reprogramar o cancelar una cita agendada?",
-    a: "Sí. Si necesitas cambiar la fecha o modalidad de tu asesoría, puedes escribirnos directamente a nuestro WhatsApp ejecutivo (+57 300 7128788) o correo institucional con anticipación.",
+    a: "Sí. Si necesitas cambiar la fecha o modalidad de tu asesoría, puedes escribirnos directamente a nuestro WhatsApp ejecutivo (+57 301 3546932) o correo institucional con anticipación.",
   },
 ];
 

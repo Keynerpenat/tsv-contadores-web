@@ -18,7 +18,7 @@ const QUICK_PROMPTS = [
 function generateAssistantReply(input: string): string {
   const q = input.toLowerCase();
   if (q.includes("cita") || q.includes("agendar") || q.includes("whatsapp") || q.includes("correo")) {
-    return "Puedes agendar en la sección #agenda eligiendo servicio, modalidad (Virtual o Presencial en Cartagena), fecha y hora. Al confirmar se registra al correo de TSV y te habilita un botón directo para enviar/confirmar tu comprobante por WhatsApp (+57 300 7128788).";
+    return "Puedes agendar en la sección #agenda eligiendo servicio, modalidad (Virtual o Presencial en Cartagena), fecha y hora. Al confirmar se registra al correo de TSV y te habilita un botón directo para enviar/confirmar por WhatsApp (+57 301 3546932).";
   }
   if (q.includes("cartagena") || q.includes("barranquilla") || q.includes("santa marta") || q.includes("fuera") || q.includes("cobertura")) {
     return "Nuestra sede principal está en Cartagena de Indias (Centro Banco Cafetero, Of. 602), con cobertura activa en Barranquilla, Santa Marta y asesoría contable, tributaria y financiera virtual en toda Colombia.";
@@ -52,9 +52,9 @@ export function AssistantWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-3">
       {open && (
-        <div className="w-[340px] sm:w-[380px] rounded-2xl bg-white border border-[#07375C]/15 shadow-[0_24px_60px_-15px_rgba(7,55,92,0.35)] overflow-hidden flex flex-col">
+        <div className="w-[330px] sm:w-[370px] max-w-[calc(100vw-2.5rem)] rounded-2xl bg-white border border-[#07375C]/15 shadow-[0_24px_60px_-15px_rgba(7,55,92,0.35)] overflow-hidden flex flex-col">
           <div className="bg-[#07375C] text-white px-4 py-3.5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-[#00A3E0]/20 border border-[#38BDF8]/40 flex items-center justify-center">
@@ -117,7 +117,7 @@ export function AssistantWidget() {
               Agendar cita
             </a>
             <a
-              href="https://wa.me/573007128788"
+              href="https://wa.me/573013546932"
               target="_blank"
               rel="noopener noreferrer"
               className="font-display font-semibold uppercase text-emerald-700 hover:underline"
@@ -154,10 +154,11 @@ export function AssistantWidget() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex items-center gap-2.5 bg-[#07375C] hover:bg-[#00A3E0] text-white font-display text-xs font-semibold uppercase tracking-wider px-4 py-3.5 rounded-full shadow-[0_14px_30px_-8px_rgba(7,55,92,0.55)] border border-[#38BDF8]/30 transition-all"
+        className="inline-flex items-center gap-2 bg-[#07375C] hover:bg-[#00A3E0] text-white font-display text-xs font-semibold uppercase tracking-wider px-4 py-3.5 rounded-full shadow-[0_14px_30px_-8px_rgba(7,55,92,0.55)] border border-[#38BDF8]/30 transition-all"
       >
         <MessageSquare className="w-4 h-4 text-[#38BDF8]" />
-        <span>{open ? "Cerrar Chat" : "Asistente TSV"}</span>
+        <span className="hidden sm:inline">{open ? "Cerrar Chat" : "Asistente TSV"}</span>
+        <span className="sm:hidden">{open ? "Cerrar" : "Asistente"}</span>
       </button>
     </div>
   );

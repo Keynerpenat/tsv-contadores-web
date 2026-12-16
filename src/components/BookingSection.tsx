@@ -115,13 +115,13 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
     ]
       .filter(Boolean)
       .join("\n");
-    return `https://wa.me/573007128788?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/573013546932?text=${encodeURIComponent(msg)}`;
   };
 
   const handleConfirmBooking = async () => {
     setSubmitting(true);
     try {
-      await fetch("https://formsubmit.co/ajax/tsvcontadorespublicossas2@gmail.com", {
+      await fetch("https://formsubmit.co/ajax/KEYNERPENATORRES@GMAIL.COM", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -183,7 +183,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
       `DTSTART;TZID=America/Bogota:${dtStart}`,
       `DTEND;TZID=America/Bogota:${dtEnd}`,
       `SUMMARY:Asesoría TSV Contadores — ${selectedService}`,
-      `DESCRIPTION:Modalidad: ${modality}. Cliente: ${clientName} (${company || "Independiente"}). Teléfono TSV: +57 300 7128788`,
+      `DESCRIPTION:Modalidad: ${modality}. Cliente: ${clientName} (${company || "Independiente"}). Teléfono TSV: +57 301 3546932`,
       `LOCATION:${modality === "Presencial" ? "Centro Banco Cafetero Of. 602, Cartagena de Indias" : "Reunión Virtual (enlace enviado por TSV)"}`,
       "END:VEVENT",
       "END:VCALENDAR",
@@ -668,7 +668,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
 
                 <div className="inline-flex items-center gap-1.5 text-[11px] text-[#2B4C65] pt-1">
                   <Mail className="w-3.5 h-3.5 text-[#00A3E0]" />
-                  <span>Notificación registrada para tsvcontadorespublicossas2@gmail.com</span>
+                  <span>Notificación registrada para KEYNERPENATORRES@GMAIL.COM</span>
                 </div>
 
                 <div>

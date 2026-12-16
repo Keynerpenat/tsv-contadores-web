@@ -28,7 +28,7 @@ export default function ServiceDetailPage({
   const service = SERVICES_DATA.find((s) => s.slug === params.slug);
   if (!service) notFound();
 
-  const whatsappServiceUrl = `https://wa.me/573007128788?text=${encodeURIComponent(
+  const whatsappServiceUrl = `https://wa.me/573013546932?text=${encodeURIComponent(
     `Hola TSV Contadores Públicos, estoy interesado en el servicio de ${service.title}. Me gustaría recibir información.`
   )}`;
 
@@ -36,7 +36,7 @@ export default function ServiceDetailPage({
     <div className="min-h-screen flex flex-col bg-[#F2F6FA] text-[#07375C]">
       <Navbar />
 
-      <main className="flex-1 pt-36 pb-20">
+      <main className="flex-1 pt-14 pb-20">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-12">
           <div>
             <Link

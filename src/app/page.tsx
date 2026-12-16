@@ -40,7 +40,7 @@ export default function HomePage() {
       <Navbar />
 
       {/* ==================== 3. HERO PRINCIPAL ==================== */}
-      <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-24 hero-glow architectural-dots overflow-hidden">
+      <section className="relative pt-14 pb-20 lg:pt-20 lg:pb-24 hero-glow architectural-dots overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
@@ -119,7 +119,7 @@ export default function HomePage() {
           </div>
 
           {/* ==================== 4. INDICADORES DE CONFIANZA Y COBERTURA ==================== */}
-          <div className="mt-16 bg-white border border-[#07375C]/12 rounded-2xl p-6 shadow-xs grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div id="cobertura" className="mt-16 bg-white border border-[#07375C]/12 rounded-2xl p-6 shadow-xs grid grid-cols-1 md:grid-cols-3 gap-6 scroll-mt-32">
             <div className="flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center shrink-0">
                 <MapPin className="w-5 h-5" />

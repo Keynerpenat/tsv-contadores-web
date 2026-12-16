@@ -97,20 +97,20 @@ export function Footer() {
                 <span>Centro Banco Cafetero Of. 602, Cartagena de Indias</span>
               </div>
               <a
-                href="https://wa.me/573007128788"
+                href="https://wa.me/573013546932"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-[#00A3E0] transition-colors font-medium"
               >
                 <Phone className="w-4 h-4 text-[#00A3E0] shrink-0" />
-                <span>WhatsApp: +57 300 7128788</span>
+                <span>WhatsApp: +57 301 3546932</span>
               </a>
               <a
-                href="mailto:tsvcontadorespublicossas2@gmail.com"
+                href="mailto:KEYNERPENATORRES@GMAIL.COM"
                 className="flex items-center gap-2 hover:text-[#00A3E0] transition-colors break-all"
               >
                 <Mail className="w-4 h-4 text-[#00A3E0] shrink-0" />
-                <span>tsvcontadorespublicossas2@gmail.com</span>
+                <span>KEYNERPENATORRES@GMAIL.COM</span>
               </a>
               <a
                 href="https://www.instagram.com/tsvcontadorespublicos/"
