@@ -169,8 +169,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
       `LOCATION:${modality === "Presencial" ? "Centro Banco Cafetero Of. 602, Cartagena de Indias" : "Reunión Virtual (enlace enviado por TSV)"}`,
       "END:VEVENT",
       "END:VCALENDAR",
-    ].join("
-");
+    ].join("\r\n");
 
     const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
