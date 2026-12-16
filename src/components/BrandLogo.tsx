@@ -1,15 +1,35 @@
 import React from "react";
 
 interface BrandLogoProps {
-  variant?: "dark" | "light";
+  variant?: "dark" | "light" | "blue";
+  size?: "sm" | "md" | "lg";
   showSubtext?: boolean;
 }
 
-export function BrandLogo({ variant = "dark", showSubtext = true }: BrandLogoProps) {
-  const isLight = variant === "light";
+export function BrandLogo({
+  variant = "dark",
+  size = "md",
+  showSubtext = true,
+}: BrandLogoProps) {
+  const isLight = variant === "light" || variant === "blue";
+  const boxSize =
+    size === "lg"
+      ? "w-14 h-14 rounded-2xl p-2"
+      : size === "sm"
+      ? "w-8 h-8 rounded-lg p-1"
+      : "w-10 h-10 rounded-xl p-1.5";
+  const titleSize =
+    size === "lg"
+      ? "text-base sm:text-lg"
+      : size === "sm"
+      ? "text-xs"
+      : "text-xs sm:text-sm";
+
   return (
     <div className="flex items-center gap-3 select-none">
-      <div className="w-10 h-10 rounded-xl bg-white p-1.5 shadow-sm border border-[#07375C]/10 flex items-center justify-center shrink-0">
+      <div
+        className={`${boxSize} bg-white shadow-sm border border-[#07375C]/10 flex items-center justify-center shrink-0`}
+      >
         <img
           src="/isotipo-tsv.png"
           alt="TSV Isotipo"
@@ -18,11 +38,14 @@ export function BrandLogo({ variant = "dark", showSubtext = true }: BrandLogoPro
       </div>
       <div className="leading-tight">
         <div
-          className={`font-display text-xs sm:text-sm font-bold tracking-[0.06em] uppercase ${
+          className={`font-display ${titleSize} font-bold tracking-[0.06em] uppercase ${
             isLight ? "text-white" : "text-[#07375C]"
           }`}
         >
-          THOMAS <span className={isLight ? "text-[#38BDF8]" : "text-[#00A3E0]"}>SANTOYA</span>
+          THOMAS{" "}
+          <span className={isLight ? "text-[#38BDF8]" : "text-[#00A3E0]"}>
+            SANTOYA
+          </span>
         </div>
         {showSubtext && (
           <div
