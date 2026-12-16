@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Send, CheckCircle2, Phone, Mail, MapPin } from "lucide-react";
+import { Send, CheckCircle2, Phone, Mail, MapPin, Instagram } from "lucide-react";
 
 interface ContactFormProps {
   prefilledMessage?: string;
@@ -89,12 +89,31 @@ export function ContactForm({ prefilledMessage = "" }: ContactFormProps) {
                     WhatsApp Ejecutivo Directo
                   </div>
                   <a
-                    href="https://wa.me/573013546932"
+                    href="https://wa.me/573007128788?text=Hola%20TSV%20Contadores%20P%C3%BAblicos,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm font-semibold text-[#00A3E0] hover:underline mt-0.5 inline-block"
                   >
-                    +57 301 354 6932
+                    +57 300 7128788
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[#EBF7FD] text-[#00A3E0] flex items-center justify-center shrink-0">
+                  <Instagram className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="font-display text-xs font-medium uppercase tracking-wider text-[#07375C]">
+                    Instagram Oficial
+                  </div>
+                  <a
+                    href="https://www.instagram.com/tsvcontadorespublicos/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-[#00A3E0] hover:underline mt-0.5 inline-block"
+                  >
+                    @tsvcontadorespublicos
                   </a>
                 </div>
               </div>

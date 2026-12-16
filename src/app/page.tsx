@@ -66,6 +66,26 @@ export default function HomePage() {
                   Evaluar Salud Fiscal
                 </a>
               </div>
+              <div className="mt-6 flex flex-wrap items-center gap-5 text-xs font-medium text-[#2B4C65]">
+                <a
+                  href="https://wa.me/573007128788?text=Hola%20TSV%20Contadores%20P%C3%BAblicos,%20quiero%20escribirles%20por%20WhatsApp."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-[#00A3E0] transition-colors"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#25D366]" />
+                  WhatsApp directo: <strong className="text-[#07375C]">+57 300 7128788</strong>
+                </a>
+                <a
+                  href="https://www.instagram.com/tsvcontadorespublicos/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[#00A3E0] transition-colors"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-[#00A3E0]" />
+                  Instagram: <strong className="text-[#07375C]">@tsvcontadorespublicos</strong>
+                </a>
+              </div>
             </div>
 
             {/* Tarjeta Ejecutiva con Degradado Azul TSV + Marco Beige Arena */}
@@ -278,8 +298,27 @@ export default function HomePage() {
       <footer className="bg-white border-t border-[#07375C]/12 py-12">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <BrandLogo variant="light" size="sm" />
-          <div className="text-xs text-[#2B4C65]">
-            © {new Date().getFullYear()} TSV — Thomas Santoya Contadores Públicos S.A.S. • Cartagena, Barranquilla y Santa Marta.
+          <div className="flex flex-wrap items-center gap-5 text-xs text-[#2B4C65]">
+            <a
+              href="https://wa.me/573007128788"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#00A3E0] font-medium transition-colors"
+            >
+              WhatsApp: +57 300 7128788
+            </a>
+            <a
+              href="https://www.instagram.com/tsvcontadorespublicos/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#00A3E0] font-medium transition-colors"
+            >
+              <Instagram className="w-3.5 h-3.5 text-[#00A3E0]" />
+              @tsvcontadorespublicos
+            </a>
+            <span>
+              © {new Date().getFullYear()} TSV — Thomas Santoya Contadores Públicos S.A.S. • Cartagena, Barranquilla y Santa Marta.
+            </span>
           </div>
         </div>
       </footer>
