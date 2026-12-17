@@ -58,8 +58,19 @@ html { scroll-padding-top: 116px; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* Crop only the empty border of the supplied PNG visually; layout/asset remain unchanged. */
-.tsv-brand-symbol img { transform: scale(2.15); }
+/* El símbolo en el PNG no está centrado: su caja real es x=299..602,
+   y=118..434 en una imagen de 847×451. Centramos esa región en la placa
+   sin retocar la imagen, sus colores ni el tamaño de la cabecera. */
+.tsv-brand-symbol { position: relative; }
+.tsv-brand-symbol img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 190%;
+  height: auto;
+  max-width: none;
+  transform: translate(-53.19%, -61.20%);
+}
 .tsv-institutional-card {
   background-image: linear-gradient(135deg, rgba(7,55,92,.46), rgba(7,55,92,.35)), linear-gradient(135deg, #00A3E0 0%, #008AC2 50%, #07375C 100%);
 }

@@ -87,7 +87,7 @@ export default function HomePage() {
               <div className="relative">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 translate-x-3 translate-y-3 -rotate-1 rounded-3xl bg-[#E8DFD1]/75 border border-[#07375C]/10"
+                  className="hidden sm:block absolute -inset-3 rounded-[28px] bg-[#E8DFD1]/75 -rotate-2 pointer-events-none"
                 />
                 <div className="tsv-institutional-card relative bg-gradient-to-br from-[#00A3E0] via-[#008AC2] to-[#07375C] text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-white/20">
                   <div className="space-y-6">

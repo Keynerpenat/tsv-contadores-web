@@ -10,8 +10,9 @@ export function generateStaticParams() {
   return SERVICES_DATA.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const service = SERVICES_DATA.find((s) => s.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const {slug} = await params;
+  const service = SERVICES_DATA.find((s) => s.slug === slug);
   if (!service) return { title: "Servicio | TSV Contadores Públicos" };
   return {
     title: `${service.title} | TSV Contadores Públicos S.A.S.`,
@@ -19,12 +20,13 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
-export default function ServiceDetailPage({
+export default async function ServiceDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const service = SERVICES_DATA.find((s) => s.slug === params.slug);
+  const {slug} = await params;
+  const service = SERVICES_DATA.find((s) => s.slug === slug);
   if (!service) notFound();
 
   const whatsappServiceUrl = `https://wa.me/573007128788?text=${encodeURIComponent(

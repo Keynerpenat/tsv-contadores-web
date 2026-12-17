@@ -132,7 +132,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
       await submitInquiry({
         _subject: `Nueva Solicitud de Asesoría TSV — ${selectedService} (${formatReadableDate(selectedDate)})`,
         Tipo: "Solicitud de Asesoría desde Web", Servicio: selectedService, Modalidad: modality,
-        Fecha: formatReadableDate(selectedDate), Hora_Colombia: selectedTime,
+        Fecha: formatReadableDate(selectedDate), FechaISO: selectedDate, Hora_Colombia: selectedTime,
         Nombre: clientName.trim(), Empresa: company.trim(), Correo: email.trim(),
         WhatsApp: phone.trim(), Ciudad: city, Motivo: notes.trim(), Autorizacion: "Sí",
       });
@@ -637,7 +637,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   ¡Solicitud Enviada con Éxito!
                 </h3>
                 <p className="text-xs sm:text-sm text-[#2B4C65] max-w-md mx-auto leading-relaxed">
-                  La solicitud está pendiente de confirmación por el equipo de TSV. Dejamos listo tu resumen para <strong>WhatsApp</strong> y tu calendario: <strong>{selectedService}</strong> el <strong>{formatReadableDate(selectedDate)}</strong> a las <strong>{selectedTime}</strong>.
+                  La solicitud está registrada y pendiente de confirmación por el equipo de TSV. Dejamos listo tu resumen para <strong>WhatsApp</strong> y tu calendario: <strong>{selectedService}</strong> el <strong>{formatReadableDate(selectedDate)}</strong> a las <strong>{selectedTime}</strong>.
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -663,7 +663,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
 
                 <div className="inline-flex items-center gap-1.5 text-[11px] text-[#2B4C65] pt-1">
                   <Mail className="w-3.5 h-3.5 text-[#00A3E0]" />
-                  <span>Solicitud enviada al canal de atención de TSV</span>
+                  <span>Solicitud registrada en TSV</span>
                 </div>
 
                 <div>

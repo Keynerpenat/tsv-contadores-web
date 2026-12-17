@@ -37,6 +37,7 @@ export function Footer() {
               <li><Link href="/#diagnostico" className="hover:text-[#00A3E0] transition-colors">Diagnóstico Fiscal</Link></li>
               <li><Link href="/#agenda" className="hover:text-[#00A3E0] transition-colors">Agenda de Citas</Link></li>
               <li><Link href="/#contacto" className="hover:text-[#00A3E0] transition-colors">Contacto</Link></li>
+              <li><Link href="/acceso" className="hover:text-[#00A3E0] transition-colors">Acceso privado</Link></li>
             </ul>
           </div>
 
