@@ -12,6 +12,8 @@ export async function dashboard(a:Actor){
  const paid=income.filter(x=>x.data.estado==="Pagado");
  const stats={newLeads:lead.filter(x=>x.data.estado==="Nueva").length,meetings:active.length,clients:clients+companies,activeProjects:projects.filter(x=>!["Finalizado","Pausado"].includes(x.data.estado)).length,openTasks:tasks.filter(x=>x.data.estado!=="Completada").length,paidTotal:paid.reduce((s,x)=>s+Number(x.data.valor||0),0),partnerTotal:paid.reduce((s,x)=>s+Number(x.data.participacion||0),0)};
  return{
+  presentation: (await db.query("SELECT id FROM audit_events WHERE action='PRESENTATION_SEED' LIMIT 1")).rows.length>0,
+  empty: values.every(([,rows])=>rows.length===0)&&clients+companies===0,
   stats,
   upcoming:active.sort((x,y)=>String(x.data.inicio).localeCompare(String(y.data.inicio))).slice(0,6),
   pipeline:["Nueva","Contactada","Calificada","Propuesta","Ganada","Perdida"].map(label=>({label,count:lead.filter(x=>x.data.estado===label).length})),

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 import { TopInfoBar } from "./TopInfoBar";
-import { Menu, X, Calendar, ArrowUpRight, ChevronDown } from "lucide-react";
+import { Menu, X, Calendar, ArrowUpRight, ChevronDown, UserRound } from "lucide-react";
 import { SERVICES_DATA } from "@/data/servicesData";
 
 export function Navbar() {
@@ -32,15 +32,15 @@ export function Navbar() {
       <TopInfoBar />
 
       <div className="max-w-7xl mx-auto px-5 max-[360px]:px-3 sm:px-8 py-3.5">
-        <div className="flex items-center justify-between gap-4 max-[360px]:gap-2">
+        <div className="flex items-center justify-between gap-3 max-[360px]:gap-2">
           <Link
             href="/"
-            className="flex items-center gap-2.5 shrink-0 focus:outline-none"
+            className="flex items-center gap-2.5 shrink-0 max-[375px]:shrink max-[375px]:min-w-0 max-[375px]:[&_.leading-tight]:min-w-0 focus:outline-none"
           >
             <BrandLogo variant="dark" />
           </Link>
 
-          <nav className="hidden min-[1150px]:flex items-center gap-6">
+          <nav className="hidden min-[1280px]:flex items-center gap-4">
             <Link
               href="/"
               className="font-display text-xs font-semibold tracking-[0.08em] uppercase text-[#07375C] hover:text-[#00A3E0] transition-colors"
@@ -105,31 +105,34 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <Link href="/acceso" aria-label="Iniciar sesión · Acceso privado" title="Iniciar sesión" className="inline-flex items-center gap-1.5 rounded-xl border border-[#07375C]/15 px-2.5 max-[375px]:px-2 py-2.5 text-[#07375C] hover:bg-[#EBF7FD] transition-colors font-display text-xs font-semibold whitespace-nowrap">
+              <UserRound className="w-4 h-4"/><span className="hidden sm:inline">Acceso privado</span>
+            </Link>
             <Link
               href="/#agenda"
-              className="inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-[0.1em] px-5 py-2.5 rounded-xl bg-[#07375C] hover:bg-[#00A3E0] text-white shadow-sm transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-[0.1em] px-4 py-2.5 rounded-xl bg-[#07375C] hover:bg-[#00A3E0] text-white shadow-sm transition-colors"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Agendar Cita</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
-          </div>
-
+          
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileMenuOpen}
             aria-controls="tsv-mobile-menu"
-            className="min-[1150px]:hidden p-2 rounded-xl border border-[#07375C]/15 text-[#07375C] hover:bg-[#07375C]/5 transition-colors"
+            className="min-[1280px]:hidden p-2 rounded-xl border border-[#07375C]/15 text-[#07375C] hover:bg-[#07375C]/5 transition-colors"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
+          </div>
         </div>
 
         {mobileMenuOpen && (
-          <div id="tsv-mobile-menu" className="tsv-menu-enter min-[1150px]:hidden mt-3 pt-3 border-t border-[#07375C]/10 space-y-1.5">
+          <div id="tsv-mobile-menu" className="tsv-menu-enter min-[1280px]:hidden mt-3 pt-3 border-t border-[#07375C]/10 space-y-1.5">
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
@@ -182,6 +185,7 @@ export function Navbar() {
             >
               Contacto
             </Link>
+            <Link href="/acceso" onClick={()=>setMobileMenuOpen(false)} className="flex items-center gap-2 py-2 px-3 rounded-xl font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] hover:bg-[#EBF7FD]"><UserRound size={16}/> Iniciar sesión · Acceso privado</Link>
             <div className="pt-2">
               <Link
                 href="/#agenda"

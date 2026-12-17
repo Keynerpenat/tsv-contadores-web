@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import {Plus,Pencil,Archive,RotateCcw,FileDown,Upload,CalendarDays,ArrowUpRight,Link2,Filter} from "lucide-react";
 import {type Actor,type Entry,type RecordKey,configs,statuses,can,isExternal,areas,areaAllowed,colombiaISO,colombiaLocal,dateTime,money} from "@/panel/model";
-import {Button,Badge,Card,Empty,ErrorBox,Field,Modal,Pager,SearchBox,CsvButton,useTable,Loading} from "./ui";
+import {Button,ValidatedForm,Badge,Card,Empty,ErrorBox,Field,Modal,Pager,SearchBox,CsvButton,useTable,Loading} from "./ui";
 export type Api=(path:string,method?:string,data?:unknown,download?:boolean)=>Promise<any>;
 type Lookup={organizations:{id:string;name:string;type:string}[];assignees:{id:string;name:string;role:string}[]};
 function defaultVal(field:any){if(field.type==="number")return field.key==="duracion"?60:0;if(field.type==="select")return field.options[0];return "";}
@@ -60,7 +60,7 @@ function RecordForm({module,actor,row,lookups,disabled,onClose,onSave}:{module:R
  const [busy,setBusy]=useState(false),[error,setError]=useState("");
  async function save(e:React.FormEvent){e.preventDefault();if(disabled||busy)return;setBusy(true);setError("");try{const data={...values};for(const f of config.fields)if(f.type==="datetime"&&data[f.key])data[f.key]=colombiaISO(data[f.key]);await onSave({orgId:org||null,assigneeId:assignee||null,area,visibility,data,...(row?{version:row.version}:{})});}catch(e:any){setError(e.message);}finally{setBusy(false);}}
  return <Modal title={disabled?`Detalle de ${config.singular}`:row?`Editar ${config.singular}`:`Nueva ${config.singular}`} subtitle={disabled?"Consulta del registro":"Completa los datos de gestión."} onClose={()=>!busy&&onClose()} wide>
- <form onSubmit={save}><div className="tsv-p-modal-body tsv-p-form-grid">
+ <ValidatedForm onSubmit={save}><div className="tsv-p-modal-body tsv-p-form-grid">
  {!ext&&<><Field label={config.orgRequired?"Cliente / Empresa *":"Cliente / Empresa"}><select disabled={disabled} required={config.orgRequired} value={org} onChange={e=>setOrg(e.target.value)}><option value="">Sin asignar</option>{lookups.organizations.map(o=><option value={o.id} key={o.id}>{o.name}</option>)}</select></Field><Field label="Profesional responsable"><select disabled={disabled} value={assignee} onChange={e=>setAssignee(e.target.value)}><option value="">Sin asignar</option>{lookups.assignees.map(u=><option value={u.id} key={u.id}>{u.name}</option>)}</select></Field></>}
  <Field label="Área de servicio"><select disabled={disabled} value={area} onChange={e=>setArea(e.target.value)}>{areas.filter(x=>areaAllowed(actor,x)&&(!ext||x!=="Administrativa")).map(x=><option key={x}>{x}</option>)}</select></Field>
  {!ext&&!["ingresos","oportunidades","tareas","canales"].includes(module)&&<Field label="Visibilidad"><select disabled={disabled} value={visibility} onChange={e=>setVisibility(e.target.value)}><option>Interno</option><option>Cliente</option></select></Field>}
@@ -71,5 +71,5 @@ function RecordForm({module,actor,row,lookups,disabled,onClose,onSave}:{module:R
  </Field>)}
  {ext&&!disabled&&module==="agenda"&&<input type="hidden" value={actor.email} readOnly/>}
  <div className="wide"><ErrorBox message={error}/></div>
- </div><div className="tsv-p-modal-footer"><Button variant="secondary" onClick={onClose} disabled={busy}>{disabled?"Cerrar":"Cancelar"}</Button>{!disabled&&<Button type="submit" disabled={busy}>{busy?"Guardando...":"Guardar registro"}</Button>}</div></form></Modal>;
+ </div><div className="tsv-p-modal-footer"><Button variant="secondary" onClick={onClose} disabled={busy}>{disabled?"Cerrar":"Cancelar"}</Button>{!disabled&&<Button type="submit" loading={busy}>{busy?"Guardando...":"Guardar registro"}</Button>}</div></ValidatedForm></Modal>;
 }

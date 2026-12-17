@@ -2,8 +2,8 @@
 import React,{useEffect,useRef,useState} from "react";
 import {AlertCircle,CheckCircle2,X,LoaderCircle,Search,Inbox,ChevronLeft,ChevronRight,Download} from "lucide-react";
 export const cx=(...s:(string|false|null|undefined)[])=>s.filter(Boolean).join(" ");
-export function Button({children,variant="primary",className="",...props}:React.ButtonHTMLAttributes<HTMLButtonElement>&{variant?:"primary"|"secondary"|"danger"|"ghost"}){
- return <button type="button" className={cx("tsv-p-btn",`tsv-p-btn-${variant}`,className)} {...props}>{children}</button>;
+export function Button({children,variant="primary",className="",loading=false,disabled,...props}:React.ButtonHTMLAttributes<HTMLButtonElement>&{variant?:"primary"|"secondary"|"danger"|"ghost";loading?:boolean}){
+ return <button type="button" className={cx("tsv-p-btn",`tsv-p-btn-${variant}`,className)} disabled={disabled||loading} aria-busy={loading||undefined} {...props}>{loading&&<LoaderCircle className="tsv-p-spin" size={16} aria-hidden="true"/>}{children}</button>;
 }
 export function Badge({value}:{value:string}){
  const green=["Confirmada","Ganada","Aceptada","Finalizado","Completada","Pagado","Activo","Enviado","Revisado","Realizada","Recibido","Activa","Respondida","Cerrada"];
@@ -13,7 +13,11 @@ export function Badge({value}:{value:string}){
 }
 export function Card({children,className=""}:{children:React.ReactNode;className?:string}){return <div className={cx("tsv-p-card",className)}>{children}</div>;}
 export function Empty({message="No hay registros para mostrar"}:{message?:string}){return <div className="tsv-p-empty"><Inbox size={29}/><p>{message}</p></div>;}
-export function Loading(){return <div className="tsv-p-loading" role="status"><LoaderCircle className="animate-spin" size={20}/> Cargando información...</div>;}
+export function Loading({message="Cargando información..."}:{message?:string}){return <div className="tsv-p-loading" role="status" aria-live="polite"><LoaderCircle className="tsv-p-spin" size={20} aria-hidden="true"/> {message}</div>;}
+export function ValidatedForm({children,onSubmit,...props}:React.FormHTMLAttributes<HTMLFormElement>){
+ const [message,setMessage]=useState("");
+ return <form {...props} onChange={()=>setMessage("")} onInvalid={e=>{e.preventDefault();const field=e.target as HTMLInputElement;if(field.form?.querySelector(":invalid")===field){const label=field.closest("label")?.querySelector("span")?.textContent?.trim()||"Campo";setMessage(label+": "+(field.validity.valueMissing?"Completa este campo.":field.validity.typeMismatch?"Introduce un valor válido.":field.validity.tooShort?"El valor es demasiado corto.":field.validity.patternMismatch?"Revisa el formato indicado.":"Revisa este campo y sus límites."));field.focus();}}} onSubmit={e=>{setMessage("");onSubmit?.(e)}}>{message&&<div className="tsv-p-validation"><ErrorBox message={message}/></div>}{children}</form>;
+}
 export function ErrorBox({message}:{message:string}){return message?<div role="alert" className="tsv-p-error"><AlertCircle size={17} className="shrink-0"/><span>{message}</span></div>:null;}
 export function Toast({toast,onClose}:{toast:{kind:"success"|"error";text:string}|null;onClose:()=>void}){
  useEffect(()=>{if(toast){const i=setTimeout(onClose,5000);return()=>clearTimeout(i);}},[toast,onClose]);
