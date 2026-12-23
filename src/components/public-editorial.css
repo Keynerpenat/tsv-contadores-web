@@ -1,0 +1,13 @@
+/* Editorial photography: scoped to actual public components and home hero. */
+.tsv-institutional-card.tsv-institutional-card{overflow:hidden;padding:0;position:relative}
+.tsv-institutional-card::before{content:"";display:block;width:100%;height:clamp(170px,18vw,265px);background:#dce5eb url('/images/tsv-reunion-ejecutiva.webp') center 46%/cover no-repeat}
+.tsv-institutional-card>div{padding:clamp(24px,2.4vw,36px)}
+.tsv-institutional-card>div>p{font-size:clamp(17px,1.3vw,23px)}
+.tsv-institutional-card::after{content:"Imagen ilustrativa";position:absolute;top:10px;right:10px;font-size:10px;color:white;background:#07375cbb;border-radius:4px;padding:4px 7px}
+.tsv-editorial-card{transition:box-shadow .3s ease,border-color .3s ease}
+.tsv-editorial-card:hover{box-shadow:0 12px 30px #07375c13;border-color:#00a3e040}
+.tsv-editorial-image{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.tsv-editorial-card:hover .tsv-editorial-image{transform:scale(1.045)}
+.tsv-editorial-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#07375C;color:#fff;padding:11px 15px;border-radius:10px;font-size:12px;font-weight:600;transition:background .2s}
+.tsv-editorial-cta:hover{background:#0076A6}
+@media(prefers-reduced-motion:reduce){.tsv-editorial-image,.tsv-editorial-card,.tsv-editorial-cta{transition:none!important}.tsv-editorial-card:hover .tsv-editorial-image{transform:none}}

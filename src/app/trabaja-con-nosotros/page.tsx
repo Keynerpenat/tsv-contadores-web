@@ -16,7 +16,7 @@ export default function Page(){
           <h1 className="font-display font-light text-4xl sm:text-5xl leading-tight mt-4">Construye tu futuro <span className="text-[#0076A6]">con nosotros.</span></h1>
           <p className="text-[#2B4C65] mt-4 leading-relaxed">Comparte tu perfil para futuras oportunidades profesionales en la firma.</p>
           <figure className="mt-7">
-            <img src="/images/tsv-colaboracion.webp" width={1200} height={800} alt="Imagen ilustrativa de colaboración profesional" className="w-full aspect-[3/2] object-cover rounded-2xl border border-[#07375C]/10 shadow-sm" decoding="async"/>
+            <img src="/images/tsv-talento.webp" width={1200} height={800} alt="Imagen ilustrativa de colaboración profesional" className="w-full aspect-[3/2] object-cover rounded-2xl border border-[#07375C]/10 shadow-sm" decoding="async"/>
             <figcaption className="text-[11px] text-[#607888] mt-2">Imagen ilustrativa.</figcaption>
           </figure>
           <div className="flex items-start gap-3 bg-white/70 rounded-xl p-4 mt-4 border border-[#07375C]/10 text-sm text-[#2B4C65]"><ShieldCheck size={20} className="shrink-0 text-[#0076A6]"/><span>Tu candidatura se recibe en el espacio privado de selección, sin necesidad de crear una cuenta.</span></div>

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 import { TopInfoBar } from "./TopInfoBar";
+import "./public-editorial.css";
 import { Menu, X, Calendar, ArrowUpRight, ChevronDown, UserRound } from "lucide-react";
 import { SERVICES_DATA } from "@/data/servicesData";
 
@@ -23,7 +24,7 @@ export function Navbar() {
     { label: "Inicio", href: "/" },
     { label: "La Firma", href: "/nosotros" },
     { label: "Diagnóstico Fiscal", href: "/#diagnostico" },
-    { label: "Metodología & FAQ", href: "/#faq" },
+    { label: "Trabaja con nosotros", href: "/trabaja-con-nosotros" },
     { label: "Contacto", href: "/#contacto" },
   ];
 
@@ -85,7 +86,7 @@ export function Navbar() {
                           {srv.shortTitle}
                         </div>
                         <div className="text-[11px] text-[#2B4C65] line-clamp-1 mt-0.5">
-                          Pilar {srv.code} • Ver alcance y detalles
+                          Ver alcance y detalles
                         </div>
                       </Link>
                     ))}
@@ -106,8 +107,8 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <Link href="/acceso" aria-label="Iniciar sesión · Acceso privado" title="Iniciar sesión" className="inline-flex items-center gap-1.5 rounded-xl border border-[#07375C]/15 px-2.5 max-[375px]:px-2 py-2.5 text-[#07375C] hover:bg-[#EBF7FD] transition-colors font-display text-xs font-semibold whitespace-nowrap">
-              <UserRound className="w-4 h-4"/><span className="hidden sm:inline">Acceso privado</span>
+            <Link href="/acceso" aria-label="Iniciar sesión" title="Iniciar sesión" className="inline-flex items-center gap-1.5 rounded-xl border border-[#07375C]/15 px-2.5 max-[375px]:px-2 py-2.5 text-[#07375C] hover:bg-[#EBF7FD] transition-colors font-display text-xs font-semibold whitespace-nowrap">
+              <UserRound className="w-4 h-4"/><span className="hidden sm:inline">Iniciar sesión</span>
             </Link>
             <Link
               href="/#agenda"
@@ -172,13 +173,6 @@ export function Navbar() {
               Diagnóstico Fiscal
             </Link>
             <Link
-              href="/#faq"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-3 rounded-xl font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] hover:bg-[#EBF7FD]"
-            >
-              Metodología &amp; FAQ
-            </Link>
-            <Link
               href="/#contacto"
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 px-3 rounded-xl font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] hover:bg-[#EBF7FD]"
@@ -186,7 +180,7 @@ export function Navbar() {
               Contacto
             </Link>
             <Link href="/trabaja-con-nosotros" onClick={()=>setMobileMenuOpen(false)} className="block py-2 px-3 rounded-xl font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] hover:bg-[#EBF7FD]">Trabaja con nosotros</Link>
-            <Link href="/acceso" onClick={()=>setMobileMenuOpen(false)} className="flex items-center gap-2 py-2 px-3 rounded-xl font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] hover:bg-[#EBF7FD]"><UserRound size={16}/> Iniciar sesión · Acceso privado</Link>
+            <Link href="/acceso" onClick={()=>setMobileMenuOpen(false)} className="flex items-center gap-2 py-2 px-3 rounded-xl font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] hover:bg-[#EBF7FD]"><UserRound size={16}/> Iniciar sesión</Link>
             <div className="pt-2">
               <Link
                 href="/#agenda"

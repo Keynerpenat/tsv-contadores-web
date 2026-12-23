@@ -202,36 +202,12 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
             <h2 className="font-display text-3xl sm:text-4xl font-light text-[#07375C] leading-tight">
               Agenda tu <span className="font-normal text-[#00A3E0]">asesoría</span>
             </h2>
-            <p className="text-[#2B4C65] text-sm sm:text-base leading-relaxed">
-              Selecciona el servicio, elige fecha y hora en hora de Colombia y recibe confirmación tanto por correo como con comprobante listo para WhatsApp.
-            </p>
-
-            <div className="bg-white rounded-2xl p-6 border border-[#07375C]/12 shadow-[0_14px_30px_-14px_rgba(7,55,92,0.14)] space-y-4">
-              <div className="font-display text-xs font-semibold uppercase tracking-wider text-[#07375C]">
-                Modalidades y Confirmación Doble
-              </div>
-              <div className="space-y-3 text-xs sm:text-sm text-[#2B4C65]">
-                <div className="flex items-start gap-3">
-                  <Video className="w-4 h-4 text-[#00A3E0] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#07375C]">Asesoría Virtual:</strong> Videollamada ejecutiva para empresas en Cartagena, Barranquilla, Santa Marta y toda Colombia.
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Building2 className="w-4 h-4 text-[#00A3E0] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#07375C]">Asesoría Presencial:</strong> Centro Banco Cafetero, Of. 602, Cartagena de Indias.
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#07375C]">Correo + WhatsApp:</strong> Registro inmediato al correo de la firma y envío directo de tu resumen a WhatsApp.
-                  </div>
-                </div>
-              </div>
+            <p className="text-[#2B4C65] text-sm sm:text-base leading-relaxed">Elige un servicio, un día y una hora en Colombia. Nuestro equipo confirmará tu solicitud.</p>
+            <img src="/images/tsv-tax.webp" width={1200} height={800} alt="Imagen ilustrativa de una asesoría profesional" loading="lazy" decoding="async" className="w-full aspect-[1.7/1] object-cover rounded-2xl border border-[#07375C]/10"/>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="bg-white rounded-xl border border-[#07375C]/10 p-4 flex gap-3 items-center"><span className="rounded-lg bg-[#E8F4FB] p-3 text-[#0076A6]"><Video size={20}/></span><div><strong className="text-sm">Virtual</strong><p className="text-xs text-[#2B4C65] mt-1">Desde cualquier ciudad de Colombia.</p></div></div>
+              <div className="bg-white rounded-xl border border-[#07375C]/10 p-4 flex gap-3 items-center"><span className="rounded-lg bg-[#E8F4FB] p-3 text-[#0076A6]"><Building2 size={20}/></span><div><strong className="text-sm">Presencial</strong><p className="text-xs text-[#2B4C65] mt-1">Centro Banco Cafetero, Of. 602 · Cartagena.</p></div></div>
             </div>
-
             <div className="space-y-2.5 text-xs text-[#2B4C65]">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#00A3E0]" />
@@ -370,8 +346,9 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                             key={iso}
                             type="button"
                             disabled={!available}
+                            aria-pressed={isSelected}
                             aria-label={`${dayNum} de ${MONTHS_ES[month]} ${
-                              available ? "disponible" : "no disponible"
+                              available ? "habilitado para solicitar" : "no habilitado"
                             }`}
                             onClick={() => {
                               setSelectedDate(iso);
@@ -408,6 +385,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                           <button
                             key={slot}
                             type="button"
+                            aria-pressed={active}
                             onClick={() => setSelectedTime(slot)}
                             className={`py-2.5 px-3 rounded-xl border text-xs font-medium transition-all ${
                               active
@@ -548,7 +526,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     className="mt-0.5 rounded border-slate-300 text-[#00A3E0] focus:ring-[#00A3E0]"
                   />
                   <span>
-                    Autorizo a TSV a utilizar mis datos para gestionar esta solicitud mediante FormSubmit y el correo de contacto. No incluyas información financiera sensible.
+                    Autorizo a TSV a utilizar mis datos para gestionar esta solicitud. No incluyas información financiera sensible.
                   </span>
                 </label>
 
@@ -622,7 +600,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                     onClick={handleConfirmBooking}
                     className="flex-1 bg-[#07375C] hover:bg-[#00A3E0] text-white font-display text-xs font-semibold tracking-[0.14em] uppercase py-3.5 rounded-xl transition-colors"
                   >
-                    {submitting ? "Registrando cita..." : "Solicitar cita (Correo + WhatsApp)"}
+                    {submitting ? "Registrando cita..." : "Enviar solicitud de cita"}
                   </button>
                 </div>
               </div>
