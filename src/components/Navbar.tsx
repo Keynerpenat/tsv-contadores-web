@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 import { TopInfoBar } from "./TopInfoBar";
-import "./public-editorial.css";
 import { Menu, X, Calendar, ArrowUpRight, ChevronDown, UserRound } from "lucide-react";
 import { SERVICES_DATA } from "@/data/servicesData";
 
@@ -24,7 +23,6 @@ export function Navbar() {
     { label: "Inicio", href: "/" },
     { label: "La Firma", href: "/nosotros" },
     { label: "Diagnóstico Fiscal", href: "/#diagnostico" },
-    { label: "Trabaja con nosotros", href: "/trabaja-con-nosotros" },
     { label: "Contacto", href: "/#contacto" },
   ];
 

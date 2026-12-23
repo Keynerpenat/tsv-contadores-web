@@ -203,7 +203,6 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
               Agenda tu <span className="font-normal text-[#00A3E0]">asesoría</span>
             </h2>
             <p className="text-[#2B4C65] text-sm sm:text-base leading-relaxed">Elige un servicio, un día y una hora en Colombia. Nuestro equipo confirmará tu solicitud.</p>
-            <img src="/images/tsv-tax.webp" width={1200} height={800} alt="Imagen ilustrativa de una asesoría profesional" loading="lazy" decoding="async" className="w-full aspect-[1.7/1] object-cover rounded-2xl border border-[#07375C]/10"/>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               <div className="bg-white rounded-xl border border-[#07375C]/10 p-4 flex gap-3 items-center"><span className="rounded-lg bg-[#E8F4FB] p-3 text-[#0076A6]"><Video size={20}/></span><div><strong className="text-sm">Virtual</strong><p className="text-xs text-[#2B4C65] mt-1">Desde cualquier ciudad de Colombia.</p></div></div>
               <div className="bg-white rounded-xl border border-[#07375C]/10 p-4 flex gap-3 items-center"><span className="rounded-lg bg-[#E8F4FB] p-3 text-[#0076A6]"><Building2 size={20}/></span><div><strong className="text-sm">Presencial</strong><p className="text-xs text-[#2B4C65] mt-1">Centro Banco Cafetero, Of. 602 · Cartagena.</p></div></div>
@@ -218,6 +217,10 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                 <span>Sesión confidencial bajo reserva profesional de Contador Público</span>
               </div>
             </div>
+            <figure>
+              <img src="/images/tsv-real-asesoria.webp" width={1400} height={934} alt="Dos profesionales conversando y revisando documentos en una oficina" loading="lazy" decoding="async" className="w-full aspect-[1.7/1] object-cover rounded-2xl border border-[#07375C]/10"/>
+              <figcaption className="mt-2 text-[11px] text-[#526C7F]">Fotografía de referencia · Pexels</figcaption>
+            </figure>
           </div>
 
           <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-9 border border-[#07375C]/12 shadow-[0_20px_45px_-16px_rgba(7,55,92,0.16)]">

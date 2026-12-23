@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState, useEffect } from "react";
-import { Mail, Phone, Clock, Instagram } from "lucide-react";
+import { Mail, Phone, Clock, Instagram, BriefcaseBusiness } from "lucide-react";
 
 export function TopInfoBar() {
   const [statusLabel, setStatusLabel] = useState("Atención ejecutiva");
@@ -52,6 +53,10 @@ export function TopInfoBar() {
         </div>
 
         <div className="hidden md:flex items-center gap-4 shrink-0">
+          <Link href="/trabaja-con-nosotros" className="hidden min-[1200px]:inline-flex items-center gap-1.5 whitespace-nowrap font-semibold hover:text-[#38BDF8] transition-colors">
+            <BriefcaseBusiness className="w-3.5 h-3.5 text-[#38BDF8]" />
+            Trabaja con nosotros
+          </Link>
           <a
             href="mailto:tsvcontadorespublicossas2@gmail.com"
             className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition-colors"
