@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import {ArrowUpRight,CalendarDays,Building2,FolderKanban,TrendingUp,Wallet,ClipboardList,Inbox,Bell,ArrowRight,Clock,ShieldCheck} from "lucide-react";
+import {ArrowUpRight,CalendarDays,Building2,FolderKanban,TrendingUp,Wallet,ClipboardList,Inbox,FileText,BriefcaseBusiness,Bell,ArrowRight,Clock,ShieldCheck} from "lucide-react";
 import {type Actor,can,isExternal,money,dateTime,type ModuleKey} from "@/panel/model";
 import {Card,Badge,Empty} from "./ui";
 export function Dashboard({data,actor,href}:{data:any;actor:Actor;href:(m:string)=>string}){
@@ -24,6 +24,7 @@ export function Dashboard({data,actor,href}:{data:any;actor:Actor;href:(m:string
   <div className="tsv-p-kpis">
     {items.map(item=><Link className="tsv-p-kpi" href={href(item.module)} key={item.label}><div className="tsv-p-kpi-top"><span className="tsv-p-iconbox"><item.icon size={20}/></span><ArrowUpRight size={16} className="text-[#7495a8]"/></div><span className="tsv-p-kpi-label">{item.label}</span><strong>{item.value||item.label==="Documentación"?(item.value===""?"Ver":item.value):0}</strong><span className="tsv-p-kpi-note">{item.sub}</span></Link>)}
   </div>
+  {(can(actor,"informes","read")||can(actor,"candidatos","read"))&&<Card><div className="tsv-p-card-head"><div><h2>Herramientas de trabajo</h2><p>Accesos rápidos a tus módulos habilitados</p></div></div><div className="v19-type-grid">{can(actor,"informes","read")&&<Link className="v19-type" href={href("informes")}><FileText size={22}/><strong>Informes financieros</strong><span>{ext?"Consultar y descargar los informes aprobados":"Generar, revisar y descargar documentos ejecutivos"}</span><ArrowRight size={16}/></Link>}{can(actor,"candidatos","read")&&<Link className="v19-type" href={href("candidatos")}><BriefcaseBusiness size={22}/><strong>Candidaturas</strong><span>Gestionar las hojas de vida recibidas</span><ArrowRight size={16}/></Link>}</div></Card>}
   {can(actor,"ingresos","read")&&<div className="tsv-p-revenue"><div><span>Ingresos registrados · pagados</span><strong>{money(data.stats.paidTotal)}</strong></div><div><span>Participación tecnológica</span><strong>{money(data.stats.partnerTotal)}</strong></div><Link href={href("ingresos")}>Ver control de ingresos <ArrowRight size={16}/></Link></div>}
   <div className="tsv-p-dashboard-grid">
     {can(actor,"agenda","read")&&<Card className="tsv-p-agenda-card"><div className="tsv-p-card-head"><div><h2>Próximas reuniones</h2><p>Agenda y solicitudes de asesoría</p></div><Link className="tsv-p-text-link" href={href("agenda")}>Ver agenda <ArrowRight size={14}/></Link></div>

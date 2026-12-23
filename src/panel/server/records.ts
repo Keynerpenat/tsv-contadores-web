@@ -1,6 +1,6 @@
 import {randomUUID} from "node:crypto";
 import {z} from "zod";
-import {can,areaAllowed,rowVisible,isExternal,isManagement,recordSchema,schemaFor,configs,orgSchema,userInput,uuid,type Actor,type Entry,type RecordKey,type ModuleKey,type Action} from "../model";
+import {can,moduleKeys,actions,areaAllowed,rowVisible,isExternal,isManagement,recordSchema,schemaFor,configs,orgSchema,userInput,uuid,type Actor,type Entry,type RecordKey,type ModuleKey,type Action} from "../model";
 import {db,transaction,type Executor} from "./db";
 import {HttpError,audit} from "./auth";
 import {encrypt,decrypt,hashPassword,randomToken} from "./security";
@@ -128,7 +128,13 @@ export async function listUsers(a:Actor){
 }
 export function authorizeUserChange(a:Actor,old:any,p:any){
  if(!isManagement(a.role))throw new HttpError(403,"Permiso insuficiente.");
- if(a.role!=="superadmin" && (old?.role==="superadmin"||old?.role==="admin"||p.role==="superadmin"||p.role==="admin"||Object.keys(p.permissions||{}).length))throw new HttpError(403,"Solo el superadministrador puede modificar privilegios elevados.");
+ if(a.role!=="superadmin" && (old?.role==="superadmin"||old?.role==="admin"||p.role==="superadmin"||p.role==="admin"))throw new HttpError(403,"Solo el superadministrador puede modificar privilegios elevados.");
+ if(a.role!=="superadmin"){
+  for(const target of [old,p].filter(Boolean)){
+   const t:Actor={...a,role:target.role,permissions:target.permissions||{},orgId:target.orgId??target.org_id??null,mustChange:false};
+   for(const m of moduleKeys)for(const ac of actions)if(can(t,m,ac)&&!can(a,m,ac))throw new HttpError(403,"Solo el superadministrador puede gestionar una cuenta con permisos superiores a los tuyos.");
+  }
+ }
  if(old?.id===a.id&&(old.role!==p.role||!p.active||JSON.stringify(old.permissions)!==JSON.stringify(p.permissions)||old.email!==p.email))throw new HttpError(400,"No puedes reducir o modificar tus propios privilegios desde este módulo.");
 }
 export async function writeUser(a:Actor,input:unknown,id?:string){

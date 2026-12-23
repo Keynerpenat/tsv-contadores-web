@@ -1,3 +1,5 @@
+import {brandedMail} from "../v19/mail";
+import {logoBase64} from "../v19/brand";
 import nodemailer from "nodemailer";
 import {randomUUID} from "node:crypto";
 import {db,type Executor} from "./db";
@@ -13,7 +15,7 @@ export async function sendOne(id:string){
  try{
   const port=Number(process.env.SMTP_PORT||587);
   const mailer=nodemailer.createTransport({host:process.env.SMTP_HOST,port,secure:port===465,requireTLS:port!==465,auth:process.env.SMTP_USER?{user:process.env.SMTP_USER,pass:process.env.SMTP_PASSWORD}:undefined,connectionTimeout:5000,greetingTimeout:5000,socketTimeout:8000});
-  await mailer.sendMail({from:process.env.SMTP_FROM,to:item.recipient,subject:item.subject,text:item.body,messageId:`<${item.id}@tsv-notifications.local>`});
+  await mailer.sendMail({from:process.env.SMTP_FROM,to:item.recipient,subject:item.subject,text:item.body,html:brandedMail(item.subject,item.body),attachments:[{filename:"tsv-logo.jpg",content:Buffer.from(logoBase64,"base64"),cid:"tsv-logo",contentType:"image/jpeg"}],messageId:`<${item.id}@tsv-notifications.local>`});
   await db.query("UPDATE outbox SET status='Enviado',last_error=NULL,updated_at=now() WHERE id=$1",[id]);return true;
  }catch{await db.query("UPDATE outbox SET status='Error',last_error='No se confirmó la entrega SMTP',updated_at=now() WHERE id=$1",[id]);return false;}
 }

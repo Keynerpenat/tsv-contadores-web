@@ -6,7 +6,7 @@ export const roleNames: Record<Role,string> = {
   superadmin:"Super administrador", admin:"Administrador", contador:"Profesional contable",
   comercial:"Gestor comercial", tecnologia:"Gestor tecnológico", cliente:"Cliente", empresa:"Empresa"
 };
-export const moduleKeys = ["agenda","oportunidades","clientes","empresas","cotizaciones","proyectos","tareas","documentos","solicitudes","ingresos","canales","usuarios","notificaciones","auditoria"] as const;
+export const moduleKeys = ["agenda","oportunidades","clientes","empresas","cotizaciones","proyectos","tareas","documentos","solicitudes","ingresos","canales","informes","candidatos","usuarios","notificaciones","auditoria"] as const;
 export type ModuleKey = typeof moduleKeys[number];
 export const recordKeys = ["agenda","oportunidades","cotizaciones","proyectos","tareas","documentos","solicitudes","ingresos","canales"] as const;
 export type RecordKey = typeof recordKeys[number];
@@ -21,11 +21,11 @@ const readOnly: Action[] = ["read"];
 const edit: Action[] = ["read","create","update","delete","restore"];
 const limited:Action[] = ["read","create","update"];
 const policy:Partial<Record<Role,Partial<Record<ModuleKey,Action[]>>>> = {
-  contador: {agenda:limited,clientes:readOnly,empresas:readOnly,proyectos:limited,tareas:limited,documentos:limited,solicitudes:limited,cotizaciones:readOnly},
+  contador: {informes:limited,agenda:limited,clientes:readOnly,empresas:readOnly,proyectos:limited,tareas:limited,documentos:limited,solicitudes:limited,cotizaciones:readOnly},
   comercial: {agenda:limited,oportunidades:limited,clientes:limited,empresas:limited,cotizaciones:limited,proyectos:readOnly,tareas:limited,solicitudes:limited,canales:limited},
   tecnologia: {agenda:limited,oportunidades:limited,proyectos:limited,tareas:limited,solicitudes:limited,cotizaciones:readOnly,documentos:limited},
-  cliente: {agenda:["read","create"],cotizaciones:readOnly,proyectos:readOnly,documentos:["read","create"],solicitudes:["read","create"]},
-  empresa: {agenda:["read","create"],cotizaciones:readOnly,proyectos:readOnly,documentos:["read","create"],solicitudes:["read","create"]},
+  cliente: {informes:readOnly,agenda:["read","create"],cotizaciones:readOnly,proyectos:readOnly,documentos:["read","create"],solicitudes:["read","create"]},
+  empresa: {informes:readOnly,agenda:["read","create"],cotizaciones:readOnly,proyectos:readOnly,documentos:["read","create"],solicitudes:["read","create"]},
 };
 export function can(actor:Actor,module:ModuleKey,action:Action):boolean {
   if(actor.mustChange) return false;
@@ -33,6 +33,8 @@ export function can(actor:Actor,module:ModuleKey,action:Action):boolean {
   if(module==="notificaciones") return isManagement(actor.role) && ["read","update"].includes(action);
   if(module==="usuarios") return isManagement(actor.role) && edit.includes(action);
   if(actor.role==="superadmin") return true;
+  if(module==="candidatos"&&isExternal(actor.role))return false;
+  if(module==="informes"&&!areaAllowed(actor,"Contable"))return false;
   if(isExternal(actor.role)) return !!actor.orgId && !!policy[actor.role]?.[module]?.includes(action) && actor.permissions[`${module}:${action}`]!==false;
   const override=actor.permissions[`${module}:${action}`];
   if(typeof override==="boolean") return override;
@@ -100,7 +102,7 @@ export const configs:Record<RecordKey,{title:string;singular:string;description:
   ingresos:{title:"Ingresos y reparto",singular:"registro de ingreso",description:"Control comercial de montos acordados, recaudo y participación. No sustituye la contabilidad.",orgRequired:false,columns:["titulo","valor","participacion","fecha","estado"],fields:[title,num("valor","Monto total (COP)"),num("participacion","Participación tecnológica acordada (COP)"),date("fecha","Fecha de registro"),sel("estado","Estado",statuses.ingresos),txt("detalle","Acuerdo / referencia")]},
   canales:{title:"Canales y campañas",singular:"campaña",description:"Registra campañas y sus códigos para atribuir consultas.",orgRequired:false,columns:["titulo","origen","codigo","estado"],fields:[title,sel("origen","Canal",sourceOptions),t("codigo","Código de campaña",true,80),sel("estado","Estado",statuses.canales),txt("detalle","Objetivo")]},
 };
-export const moduleNames:Record<ModuleKey,string>={...Object.fromEntries(recordKeys.map(k=>[k,configs[k].title])),clientes:"Clientes",empresas:"Empresas",usuarios:"Usuarios y permisos",auditoria:"Auditoría",notificaciones:"Notificaciones"} as Record<ModuleKey,string>;
+export const moduleNames:Record<ModuleKey,string>={...Object.fromEntries(recordKeys.map(k=>[k,configs[k].title])),clientes:"Clientes",empresas:"Empresas",informes:"Informes financieros",candidatos:"Candidaturas",usuarios:"Usuarios y permisos",auditoria:"Auditoría",notificaciones:"Notificaciones"} as Record<ModuleKey,string>;
 export function schemaFor(key:RecordKey) {
   const shape:Record<string,z.ZodTypeAny>={};
   for(const field of configs[key].fields){

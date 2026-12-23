@@ -185,6 +185,7 @@ export function Navbar() {
             >
               Contacto
             </Link>
+            <Link href="/trabaja-con-nosotros" onClick={()=>setMobileMenuOpen(false)} className="block py-2 px-3 rounded-xl font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] hover:bg-[#EBF7FD]">Trabaja con nosotros</Link>
             <Link href="/acceso" onClick={()=>setMobileMenuOpen(false)} className="flex items-center gap-2 py-2 px-3 rounded-xl font-display text-xs font-semibold uppercase tracking-wider text-[#07375C] hover:bg-[#EBF7FD]"><UserRound size={16}/> Iniciar sesión · Acceso privado</Link>
             <div className="pt-2">
               <Link

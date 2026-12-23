@@ -5,6 +5,7 @@ import {useRouter} from "next/navigation";
 import {LayoutDashboard,CalendarDays,Users,Building2,Handshake,FileText,FolderKanban,ListChecks,FolderLock,MessagesSquare,Wallet,BarChart3,ShieldCheck,Settings,UserRoundCog,Bell,LogOut,Menu,X,ChevronDown,ChevronRight,Eye,ArrowUpRight,PanelLeftClose,LockKeyhole} from "lucide-react";
 import {BrandLogo} from "@/components/BrandLogo";
 import {can,isExternal,roleNames,roles,moduleNames,recordKeys,type Actor,type ModuleKey,type Role,type RecordKey} from "@/panel/model";
+import {FinancialModule,CandidateModule} from "./V19Modules";
 import {Dashboard} from "./Dashboard";
 import {RecordModule,type Api} from "./RecordModule";
 import {OrgModule,UserModule,LogModule,Profile} from "./EntityModules";
@@ -12,9 +13,9 @@ import {Button,Card,ErrorBox,Field,Loading,Modal,Toast,cx} from "./ui";
 
 const groups=[
  {name:"OPERACIÓN",items:[{key:"agenda",icon:CalendarDays},{key:"oportunidades",icon:Handshake},{key:"clientes",icon:Users},{key:"empresas",icon:Building2},{key:"cotizaciones",icon:FileText}]},
- {name:"SERVICIOS",items:[{key:"proyectos",icon:FolderKanban},{key:"tareas",icon:ListChecks},{key:"documentos",icon:FolderLock},{key:"solicitudes",icon:MessagesSquare}]},
+ {name:"SERVICIOS",items:[{key:"proyectos",icon:FolderKanban},{key:"tareas",icon:ListChecks},{key:"documentos",icon:FolderLock},{key:"informes",icon:BarChart3},{key:"solicitudes",icon:MessagesSquare}]},
  {name:"DESARROLLO COMERCIAL",items:[{key:"ingresos",icon:Wallet},{key:"canales",icon:BarChart3}]},
- {name:"ADMINISTRACIÓN",items:[{key:"usuarios",icon:UserRoundCog},{key:"notificaciones",icon:Bell},{key:"auditoria",icon:ShieldCheck}]},
+ {name:"ADMINISTRACIÓN",items:[{key:"usuarios",icon:UserRoundCog},{key:"candidatos",icon:Users},{key:"notificaciones",icon:Bell},{key:"auditoria",icon:ShieldCheck}]},
 ] as const;
 type Lookups={organizations:{id:string;name:string;type:string}[];assignees:{id:string;name:string;role:string}[]};
 export function PanelApp({actor:actual,viewActor,csrf,section,view,org,requiredMfa,portal}:{actor:Actor;viewActor:Actor;csrf:string;section:string;view?:Role;org?:string;requiredMfa:boolean;portal:boolean}){
@@ -71,6 +72,8 @@ export function PanelApp({actor:actual,viewActor,csrf,section,view,org,requiredM
   section==="perfil"?<Profile actor={actual} api={api} notify={notify} requiredMfa={requiredMfa} onRefresh={()=>router.refresh()} onComplete={()=>{router.replace(base);router.refresh()}}/>:
   recordKeys.includes(section as any)?<RecordModule key={section+qp} module={section as RecordKey} actor={actor} api={api} lookups={lookups} readonly={preview} notify={notify} refreshKey={refresh}/>:
   section==="clientes"||section==="empresas"?<OrgModule key={section+qp} module={section} actor={actor} api={api} readonly={preview} notify={notify} onChange={reload}/>:
+  section==="informes"?<FinancialModule key={section+qp} actor={actor} api={api} readonly={preview} notify={notify} organizations={lookups.organizations}/>: 
+  section==="candidatos"?<CandidateModule key={section+qp} actor={actor} api={api} readonly={preview} notify={notify}/>: 
   section==="usuarios"?<UserModule actor={actor} api={api} lookups={lookups} readonly={preview} notify={notify} onChange={reload}/>:
   section==="auditoria"||section==="notificaciones"?<LogModule key={section} module={section} api={api} readonly={preview} notify={notify}/>:<Card><ErrorBox message="La ruta no está disponible."/></Card>}
  <footer className="tsv-p-page-footer">TSV — Thomas Santoya Contadores Públicos S.A.S. <span>Plataforma empresarial privada</span></footer>

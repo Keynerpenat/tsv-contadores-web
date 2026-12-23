@@ -1,3 +1,4 @@
+import {reports,candidates} from "@/panel/v19/server";
 import {z} from "zod";
 import {randomUUID} from "node:crypto";
 import {roles,isExternal,isManagement,effectiveRole,moduleKeys,recordKeys,uuid,passwordSchema,can,type Actor,type RecordKey} from "@/panel/model";
@@ -68,6 +69,8 @@ async function handler(req:Request,context:Context){
  const url=new URL(req.url);
  if(isMutation&&(url.searchParams.has("view")||url.searchParams.has("org")))throw new HttpError(403,"Las vistas de rol son de solo lectura.");
  const a=await preview(req,s.actor);
+ if(group==="informes")return await reports(req,a,param,sub);
+ if(group==="candidatos")return await candidates(req,a,param,sub);
  if(group==="dashboard"&&method==="GET"&&!param)return json(await dashboard(a));
  if(group==="lookups"&&method==="GET"&&!param)return json(await lookup(a));
  if(group==="records"&&param&&recordKeys.includes(param as any)){
