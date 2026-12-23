@@ -1,10 +1,11 @@
+import {canonicalAppOrigin} from "./origins";
 import {brandedMail} from "../v19/mail";
 import {logoBase64} from "../v19/brand";
 import nodemailer from "nodemailer";
 import {randomUUID} from "node:crypto";
 import {db,type Executor} from "./db";
 export const adminEmail=()=>process.env.TSV_ADMIN_EMAIL||"keynerpenatorres@gmail.com";
-export function appLink(path:string){return (process.env.APP_ORIGIN||"http://localhost:3000")+path;}
+export function appLink(path:string){return (canonicalAppOrigin()||"http://localhost:3000")+path;}
 export async function enqueue(q:Executor,recipient:string,subject:string,body:string){
  const id=randomUUID();await q.query("INSERT INTO outbox(id,recipient,subject,body) VALUES($1,$2,$3,$4)",[id,recipient,subject,body]);return id;
 }

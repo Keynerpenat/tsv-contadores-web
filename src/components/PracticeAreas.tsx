@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
   Calendar,
 } from "lucide-react";
+import { PublicCareersBanner } from "./PublicCareersBanner";
 import { SERVICES_DATA } from "@/data/servicesData";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -25,6 +26,7 @@ interface PracticeAreasProps {
 
 export function PracticeAreas({ onSelectServiceForBooking }: PracticeAreasProps) {
   return (
+    <>
     <section id="servicios" className="py-24 bg-[#F4EFE6] border-y border-[#07375C]/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
@@ -37,9 +39,10 @@ export function PracticeAreas({ onSelectServiceForBooking }: PracticeAreasProps)
               <span className="font-normal text-[#00A3E0]">blindar y escalar</span> su empresa.
             </h2>
           </div>
-          <p className="text-[#2B4C65] max-w-md text-base leading-relaxed">
-            Acompañamos a gerentes, juntas directivas y empresarios en cada etapa de crecimiento con rigor técnico y cercanía ejecutiva.
-          </p>
+          <div className="max-w-md lg:w-[360px] shrink-0 space-y-3">
+            <img src="/images/tsv-analisis-financiero.webp" alt="Documentos de análisis financiero y herramientas de trabajo contable" width={1200} height={800} loading="lazy" decoding="async" className="w-full aspect-[2.4/1] object-cover rounded-xl border border-[#07375C]/10"/>
+            <p className="text-[#2B4C65] text-sm leading-relaxed">Acompañamos a gerentes, juntas directivas y empresarios en cada etapa de crecimiento con rigor técnico y cercanía ejecutiva.</p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
@@ -80,7 +83,9 @@ export function PracticeAreas({ onSelectServiceForBooking }: PracticeAreasProps)
                 </div>
 
                 <div>
-                  <div className="border-t border-[#F4EFE6] pt-4 mb-6 space-y-2">
+                  <details className="border-t border-[#F4EFE6] pt-4 mb-6">
+                    <summary className="cursor-pointer text-xs font-display font-semibold text-[#07375C] focus-visible:outline-[#00A3E0]">Alcance del servicio</summary>
+                    <div className="space-y-2 mt-3">
                     {srv.scope.slice(0, 3).map((item) => (
                       <div
                         key={item}
@@ -90,7 +95,8 @@ export function PracticeAreas({ onSelectServiceForBooking }: PracticeAreasProps)
                         {item}
                       </div>
                     ))}
-                  </div>
+                    </div>
+                  </details>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F4EFE6]">
                     <Link
@@ -117,5 +123,7 @@ export function PracticeAreas({ onSelectServiceForBooking }: PracticeAreasProps)
         </div>
       </div>
     </section>
+    <PublicCareersBanner />
+    </>
   );
 }

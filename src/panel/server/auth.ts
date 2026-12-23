@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import type {Actor,Role,PermissionMap} from "../model";
 import { db, transaction, type Executor } from "./db";
+import {isAllowedRequestOrigin,localHttpEnabled} from "./origins";
 import { randomToken,hashToken,hashPassword,verifyPassword,equal,decrypt,verifyTotp } from "./security";
 
 export class HttpError extends Error {constructor(public status:number,message:string,public code?:string){super(message);}}
@@ -17,14 +18,12 @@ export function errorResponse(e:unknown){
   console.error("[TSV] internal request failure",e instanceof Error?e.name:"Unknown");
   return json({error:"No se pudo completar la operación. Verifica la conexión o inténtalo nuevamente."},503);
 }
-const localHttp=()=>!process.env.VERCEL&&process.env.TSV_ALLOW_HTTP==="true"&&!!process.env.TSV_LOCAL_DB&&!process.env.DATABASE_URL;
+const localHttp=()=>localHttpEnabled();
 const cookieName=()=>localHttp()?"tsv_local_session":"__Host-tsv_session";
 export const cookieOpts=()=>({httpOnly:true,secure:!localHttp(),sameSite:"strict" as const,path:"/",maxAge:8*60*60});
 export type Session={actor:Actor;csrf:string;hash:string};
 export function checkOrigin(req:Request){
-  const origin=req.headers.get("origin");
-  const expected=process.env.APP_ORIGIN || (localHttp()?new URL(req.url).origin:null);
-  if(!expected||!origin||origin!==expected||req.headers.get("sec-fetch-site")==="cross-site")throw new HttpError(403,"Origen de solicitud no permitido.");
+  if(!isAllowedRequestOrigin(req))throw new HttpError(403,"Origen de solicitud no permitido. Utiliza la dirección oficial del sitio o su enlace de vista previa autorizado.","origin_not_allowed");
 }
 export async function readJson(req:Request,max=50000){
   const content=req.headers.get("content-type")||"";
